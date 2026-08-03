@@ -229,3 +229,57 @@
     margin: 6mm;
   }
 }
+
+/* A6 printable service card */
+@media print {
+  .print-card {
+    display: block !important;
+  }
+  .print-a6 {
+    width: 100%;
+    color: #000;
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #d0021b;
+    padding-bottom: 6px;
+  }
+  .pc-title {
+    font-size: 15pt;
+    font-weight: 800;
+  }
+  .pc-sub {
+    font-size: 9pt;
+    color: #555;
+  }
+  .pc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pc-plate {
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .pc-line {
+    font-size: 9.5pt;
+  }
+  .pc-next {
+    font-weight: 700;
+    color: #d0021b;
+  }
+  .pc-foot {
+    margin-top: auto;
+    border-top: 1px solid #ccc;
+    padding-top: 4px;
+    font-size: 8pt;
+    color: #666;
+  }
+}
