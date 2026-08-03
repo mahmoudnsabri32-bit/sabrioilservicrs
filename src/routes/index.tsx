@@ -1,24 +1,137 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Droplets, Loader2, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "صبري لخدمة الزيوت — نظام إدارة المركز" },
+      {
+        name: "description",
+        content: "دخول فريق مركز صبري لخدمة الزيوت لإدارة العملاء والمركبات وسجلات تغيير الزيت والتذكيرات.",
+      },
+      { property: "og:title", content: "صبري لخدمة الزيوت — نظام إدارة المركز" },
+      { property: "og:description", content: "إدارة احترافية لخدمات تغيير الزيت والصيانة الدورية." },
+    ],
+  }),
+  component: AuthPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function AuthPage() {
+  const { t, lang, setLang } = useI18n();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void navigate({ to: "/dashboard", replace: true });
+    });
+  }, [navigate]);
+
+  async function signIn(): Promise<void> {
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setLoading(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    void navigate({ to: "/dashboard", replace: true });
+  }
+
+  async function signUp(): Promise<void> {
+    setLoading(true);
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin },
+    });
+    setLoading(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    if (data.session) {
+      void navigate({ to: "/dashboard", replace: true });
+      return;
+    }
+    toast.success("تم إنشاء الحساب، تحقق من بريدك الإلكتروني للتفعيل.");
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
+      <div className="carbon-panel absolute inset-0 opacity-95" />
+      <div className="red-gradient absolute -top-40 size-[420px] rounded-full opacity-25 blur-3xl ltr:-left-32 rtl:-right-32" />
+
+      <div className="stat-rise relative z-10 w-full max-w-md">
+        <div className="mb-8 text-center">
+          <div className="red-gradient glow-red mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl">
+            <Droplets className="size-8 text-primary-foreground" />
+          </div>
+          <h1 className="font-display text-3xl font-bold text-white">{t("appName")}</h1>
+          <p className="mt-1 text-sm text-white/50">{t("tagline")}</p>
+        </div>
+
+        <div className="surface-lux rounded-2xl p-6">
+          <Tabs defaultValue="login">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">{t("login")}</TabsTrigger>
+              <TabsTrigger value="signup">{t("signup")}</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="login" className="mt-5 space-y-4">
+              <div className="grid gap-2">
+                <Label>{t("email")}</Label>
+                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("password")}</Label>
+                <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
+              </div>
+              <Button className="w-full glow-red" onClick={signIn} disabled={loading}>
+                {loading ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+                {t("login")}
+              </Button>
+            </TabsContent>
+
+            <TabsContent value="signup" className="mt-5 space-y-4">
+              <div className="grid gap-2">
+                <Label>{t("fullName")}</Label>
+                <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("email")}</Label>
+                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("password")}</Label>
+                <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
+              </div>
+              <Button className="w-full glow-red" onClick={signUp} disabled={loading}>
+                {loading ? <Loader2 className="size-4 animate-spin" /> : null}
+                {t("signup")}
+              </Button>
+            </TabsContent>
+          </Tabs>
+        </div>
+
+        <button
+          className="mx-auto mt-6 block text-xs text-white/40 transition-colors hover:text-white"
+          onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+        >
+          {lang === "ar" ? "English" : "العربية"}
+        </button>
+      </div>
     </div>
   );
 }

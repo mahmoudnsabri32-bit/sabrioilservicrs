@@ -1,0 +1,188 @@
+import { useState } from "react";
+import { addMonths, format, parseISO } from "date-fns";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useSettings, useVehicles } from "@/lib/data";
+import type { Service } from "@/lib/service-status";
+import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Field } from "@/components/VehicleDialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+export function ServiceDialog({
+  service,
+  vehicleId,
+  trigger,
+}: {
+  service?: Service;
+  vehicleId?: string;
+  trigger: React.ReactNode;
+}) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const { data: vehicles } = useVehicles();
+  const { data: settings } = useSettings();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    vehicle_id: service?.vehicle_id ?? vehicleId ?? "",
+    service_date: service?.service_date ?? format(new Date(), "yyyy-MM-dd"),
+    mileage: service?.mileage?.toString() ?? "",
+    oil_brand: service?.oil_brand ?? "",
+    oil_viscosity: service?.oil_viscosity ?? "",
+    oil_quantity: service?.oil_quantity?.toString() ?? "",
+    oil_filter: service?.oil_filter ?? "",
+    air_filter: service?.air_filter ?? "",
+    cabin_filter: service?.cabin_filter ?? "",
+    fuel_filter: service?.fuel_filter ?? "",
+    coolant: service?.coolant ?? "",
+    brake_fluid: service?.brake_fluid ?? "",
+    transmission_oil: service?.transmission_oil ?? "",
+    differential_oil: service?.differential_oil ?? "",
+    mechanic: service?.mechanic ?? "",
+    notes: service?.notes ?? "",
+  });
+
+  const vehicle = (vehicles ?? []).find((v) => v.id === form.vehicle_id);
+
+  async function save() {
+    if (!form.vehicle_id) {
+      toast.error(t("vehicles"));
+      return;
+    }
+    setSaving(true);
+    const mileage = Number(form.mileage) || 0;
+    const intervalKm = vehicle?.interval_km ?? settings?.default_interval_km ?? 5000;
+    const intervalMonths = vehicle?.interval_months ?? settings?.default_interval_months ?? 6;
+    const payload = {
+      vehicle_id: form.vehicle_id,
+      service_date: form.service_date,
+      mileage,
+      oil_brand: form.oil_brand.slice(0, 60),
+      oil_viscosity: form.oil_viscosity.slice(0, 30),
+      oil_quantity: Number(form.oil_quantity) || 0,
+      oil_filter: form.oil_filter.slice(0, 60),
+      air_filter: form.air_filter.slice(0, 60),
+      cabin_filter: form.cabin_filter.slice(0, 60),
+      fuel_filter: form.fuel_filter.slice(0, 60),
+      coolant: form.coolant.slice(0, 60),
+      brake_fluid: form.brake_fluid.slice(0, 60),
+      transmission_oil: form.transmission_oil.slice(0, 60),
+      differential_oil: form.differential_oil.slice(0, 60),
+      mechanic: form.mechanic.slice(0, 60),
+      notes: form.notes.slice(0, 1000),
+      next_km: mileage + intervalKm,
+      next_date: format(addMonths(parseISO(form.service_date), intervalMonths), "yyyy-MM-dd"),
+    };
+    const { error } = service
+      ? await supabase.from("services").update(payload).eq("id", service.id)
+      : await supabase.from("services").insert(payload);
+    if (!error && mileage > 0) {
+      await supabase.from("vehicles").update({ mileage }).eq("id", form.vehicle_id);
+    }
+    setSaving(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(t("save"));
+    void qc.invalidateQueries();
+    setOpen(false);
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+        <DialogHeader>
+          <DialogTitle className="font-display text-xl">{service ? t("edit") : t("addService")}</DialogTitle>
+        </DialogHeader>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-2 sm:col-span-2">
+            <Label>{t("vehicles")}</Label>
+            <Select value={form.vehicle_id} onValueChange={(v) => setForm({ ...form, vehicle_id: v })}>
+              <SelectTrigger>
+                <SelectValue placeholder={t("vehicles")} />
+              </SelectTrigger>
+              <SelectContent>
+                {(vehicles ?? []).map((v) => (
+                  <SelectItem key={v.id} value={v.id}>
+                    {v.plate} — {v.brand} {v.model}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Field
+            label={t("serviceDate")}
+            type="date"
+            value={form.service_date}
+            onChange={(v) => setForm({ ...form, service_date: v })}
+          />
+          <Field label={t("mileage")} type="number" value={form.mileage} onChange={(v) => setForm({ ...form, mileage: v })} />
+          <div className="grid gap-2">
+            <Label>{t("oilBrand")}</Label>
+            <Input
+              list="oil-brands"
+              value={form.oil_brand}
+              onChange={(e) => setForm({ ...form, oil_brand: e.target.value })}
+            />
+            <datalist id="oil-brands">
+              {(settings?.oil_brands ?? []).map((b) => (
+                <option key={b} value={b} />
+              ))}
+            </datalist>
+          </div>
+          <Field label={t("viscosity")} value={form.oil_viscosity} onChange={(v) => setForm({ ...form, oil_viscosity: v })} />
+          <Field
+            label={t("quantity")}
+            type="number"
+            value={form.oil_quantity}
+            onChange={(v) => setForm({ ...form, oil_quantity: v })}
+          />
+          <Field label={t("oilFilter")} value={form.oil_filter} onChange={(v) => setForm({ ...form, oil_filter: v })} />
+          <Field label={t("airFilter")} value={form.air_filter} onChange={(v) => setForm({ ...form, air_filter: v })} />
+          <Field label={t("cabinFilter")} value={form.cabin_filter} onChange={(v) => setForm({ ...form, cabin_filter: v })} />
+          <Field label={t("fuelFilter")} value={form.fuel_filter} onChange={(v) => setForm({ ...form, fuel_filter: v })} />
+          <Field label={t("coolant")} value={form.coolant} onChange={(v) => setForm({ ...form, coolant: v })} />
+          <Field label={t("brakeFluid")} value={form.brake_fluid} onChange={(v) => setForm({ ...form, brake_fluid: v })} />
+          <Field
+            label={t("transmissionOil")}
+            value={form.transmission_oil}
+            onChange={(v) => setForm({ ...form, transmission_oil: v })}
+          />
+          <Field
+            label={t("differentialOil")}
+            value={form.differential_oil}
+            onChange={(v) => setForm({ ...form, differential_oil: v })}
+          />
+          <Field label={t("mechanic")} value={form.mechanic} onChange={(v) => setForm({ ...form, mechanic: v })} />
+          <div className="grid gap-2 sm:col-span-3">
+            <Label>{t("notes")}</Label>
+            <Textarea value={form.notes} maxLength={1000} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            {t("cancel")}
+          </Button>
+          <Button onClick={save} disabled={saving}>
+            {t("save")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

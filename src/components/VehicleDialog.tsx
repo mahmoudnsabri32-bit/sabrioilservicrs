@@ -1,0 +1,179 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useCustomers, useSettings, uploadImage } from "@/lib/data";
+import type { Vehicle } from "@/lib/service-status";
+import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const FUELS = ["بنزين", "ديزل", "هايبرد", "كهرباء"];
+
+export function VehicleDialog({
+  vehicle,
+  customerId,
+  trigger,
+}: {
+  vehicle?: Vehicle;
+  customerId?: string;
+  trigger: React.ReactNode;
+}) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const { data: customers } = useCustomers();
+  const { data: settings } = useSettings();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [form, setForm] = useState({
+    customer_id: vehicle?.customer_id ?? customerId ?? "",
+    brand: vehicle?.brand ?? "",
+    model: vehicle?.model ?? "",
+    year: vehicle?.year?.toString() ?? "",
+    plate: vehicle?.plate ?? "",
+    vin: vehicle?.vin ?? "",
+    mileage: vehicle?.mileage?.toString() ?? "0",
+    fuel_type: vehicle?.fuel_type ?? "بنزين",
+    interval_km: (vehicle?.interval_km ?? settings?.default_interval_km ?? 5000).toString(),
+    interval_months: (vehicle?.interval_months ?? settings?.default_interval_months ?? 6).toString(),
+  });
+
+  async function save() {
+    if (!form.customer_id || !form.brand.trim() || !form.plate.trim()) {
+      toast.error(`${t("customer")} / ${t("brand")} / ${t("plate")}`);
+      return;
+    }
+    setSaving(true);
+    try {
+      let image_url = vehicle?.image_url ?? null;
+      if (file) image_url = await uploadImage(file, "vehicles");
+      const payload = {
+        customer_id: form.customer_id,
+        brand: form.brand.trim().slice(0, 60),
+        model: form.model.trim().slice(0, 60),
+        year: form.year ? Number(form.year) : null,
+        plate: form.plate.trim().slice(0, 30),
+        vin: form.vin.trim().slice(0, 40),
+        mileage: Number(form.mileage) || 0,
+        fuel_type: form.fuel_type,
+        interval_km: Number(form.interval_km) || 5000,
+        interval_months: Number(form.interval_months) || 6,
+        image_url,
+      };
+      const { error } = vehicle
+        ? await supabase.from("vehicles").update(payload).eq("id", vehicle.id)
+        : await supabase.from("vehicles").insert(payload);
+      if (error) throw error;
+      toast.success(t("save"));
+      void qc.invalidateQueries();
+      setOpen(false);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle className="font-display text-xl">{vehicle ? t("edit") : t("addVehicle")}</DialogTitle>
+        </DialogHeader>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2 sm:col-span-2">
+            <Label>{t("customer")}</Label>
+            <Select value={form.customer_id} onValueChange={(v) => setForm({ ...form, customer_id: v })}>
+              <SelectTrigger>
+                <SelectValue placeholder={t("customer")} />
+              </SelectTrigger>
+              <SelectContent>
+                {(customers ?? []).map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.full_name} — {c.mobile}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Field label={t("brand")} value={form.brand} onChange={(v) => setForm({ ...form, brand: v })} />
+          <Field label={t("model")} value={form.model} onChange={(v) => setForm({ ...form, model: v })} />
+          <Field label={t("year")} value={form.year} type="number" onChange={(v) => setForm({ ...form, year: v })} />
+          <Field label={t("plate")} value={form.plate} onChange={(v) => setForm({ ...form, plate: v })} />
+          <Field label={t("vin")} value={form.vin} onChange={(v) => setForm({ ...form, vin: v })} />
+          <Field label={t("mileage")} value={form.mileage} type="number" onChange={(v) => setForm({ ...form, mileage: v })} />
+          <div className="grid gap-2">
+            <Label>{t("fuelType")}</Label>
+            <Select value={form.fuel_type} onValueChange={(v) => setForm({ ...form, fuel_type: v })}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {FUELS.map((f) => (
+                  <SelectItem key={f} value={f}>
+                    {f}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Field
+            label={t("intervalKm")}
+            value={form.interval_km}
+            type="number"
+            onChange={(v) => setForm({ ...form, interval_km: v })}
+          />
+          <Field
+            label={t("intervalMonths")}
+            value={form.interval_months}
+            type="number"
+            onChange={(v) => setForm({ ...form, interval_months: v })}
+          />
+          <div className="grid gap-2 sm:col-span-2">
+            <Label>{t("image")}</Label>
+            <Input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            {t("cancel")}
+          </Button>
+          <Button onClick={save} disabled={saving}>
+            {t("save")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function Field({
+  label,
+  value,
+  onChange,
+  type = "text",
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+}) {
+  return (
+    <div className="grid gap-2">
+      <Label>{label}</Label>
+      <Input type={type} value={value} onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
