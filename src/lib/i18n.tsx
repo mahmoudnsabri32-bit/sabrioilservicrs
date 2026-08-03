@@ -1,0 +1,137 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "ar" | "en";
+
+const dict = {
+  appName: { ar: "صبري لخدمة الزيوت", en: "Sabri Oil Service" },
+  tagline: { ar: "خدمة تغيير الزيت والصيانة الاحترافية", en: "Premium oil change & maintenance" },
+  login: { ar: "تسجيل الدخول", en: "Sign in" },
+  signup: { ar: "إنشاء حساب", en: "Create account" },
+  email: { ar: "البريد الإلكتروني", en: "Email" },
+  password: { ar: "كلمة المرور", en: "Password" },
+  fullName: { ar: "الاسم الكامل", en: "Full name" },
+  logout: { ar: "تسجيل الخروج", en: "Sign out" },
+  dashboard: { ar: "لوحة التحكم", en: "Dashboard" },
+  customers: { ar: "العملاء", en: "Customers" },
+  vehicles: { ar: "المركبات", en: "Vehicles" },
+  services: { ar: "الخدمات", en: "Services" },
+  reports: { ar: "التقارير", en: "Reports" },
+  settings: { ar: "الإعدادات", en: "Settings" },
+  totalCustomers: { ar: "إجمالي العملاء", en: "Total customers" },
+  totalVehicles: { ar: "إجمالي المركبات", en: "Total vehicles" },
+  todayServices: { ar: "خدمات اليوم", en: "Today's services" },
+  upcoming: { ar: "تغييرات زيت قادمة", en: "Upcoming oil changes" },
+  overdue: { ar: "خدمات متأخرة", en: "Overdue services" },
+  searchVehicle: { ar: "بحث عن مركبة", en: "Search vehicle" },
+  searchPlaceholder: {
+    ar: "ابحث برقم اللوحة، اسم العميل، الهاتف أو الموديل...",
+    en: "Search by plate, customer, phone or model...",
+  },
+  addCustomer: { ar: "إضافة عميل", en: "Add customer" },
+  addVehicle: { ar: "إضافة مركبة", en: "Add vehicle" },
+  addService: { ar: "تسجيل خدمة", en: "New service" },
+  mobile: { ar: "رقم الجوال", en: "Mobile" },
+  whatsapp: { ar: "واتساب", en: "WhatsApp" },
+  notes: { ar: "ملاحظات", en: "Notes" },
+  brand: { ar: "الماركة", en: "Brand" },
+  model: { ar: "الموديل", en: "Model" },
+  year: { ar: "سنة الصنع", en: "Year" },
+  plate: { ar: "رقم اللوحة", en: "Plate number" },
+  vin: { ar: "رقم الهيكل (VIN)", en: "VIN" },
+  mileage: { ar: "العداد الحالي", en: "Current mileage" },
+  fuelType: { ar: "نوع الوقود", en: "Fuel type" },
+  image: { ar: "صورة المركبة", en: "Vehicle image" },
+  customer: { ar: "العميل", en: "Customer" },
+  serviceDate: { ar: "تاريخ الخدمة", en: "Service date" },
+  oilBrand: { ar: "نوع الزيت", en: "Oil brand" },
+  viscosity: { ar: "اللزوجة", en: "Viscosity" },
+  quantity: { ar: "الكمية (لتر)", en: "Quantity (L)" },
+  oilFilter: { ar: "فلتر الزيت", en: "Oil filter" },
+  airFilter: { ar: "فلتر الهواء", en: "Air filter" },
+  cabinFilter: { ar: "فلتر المكيف", en: "Cabin filter" },
+  fuelFilter: { ar: "فلتر البنزين", en: "Fuel filter" },
+  coolant: { ar: "سائل التبريد", en: "Coolant" },
+  brakeFluid: { ar: "زيت الفرامل", en: "Brake fluid" },
+  transmissionOil: { ar: "زيت الجير", en: "Transmission oil" },
+  differentialOil: { ar: "زيت الديفرنشل", en: "Differential oil" },
+  mechanic: { ar: "اسم الفني", en: "Mechanic" },
+  save: { ar: "حفظ", en: "Save" },
+  cancel: { ar: "إلغاء", en: "Cancel" },
+  edit: { ar: "تعديل", en: "Edit" },
+  delete: { ar: "حذف", en: "Delete" },
+  print: { ar: "طباعة البطاقة", en: "Print card" },
+  qr: { ar: "رمز QR", en: "QR code" },
+  history: { ar: "سجل الخدمات", en: "Service history" },
+  lastService: { ar: "آخر تغيير زيت", en: "Last oil change" },
+  nextService: { ar: "التغيير القادم", en: "Next oil change" },
+  intervalKm: { ar: "كل (كم)", en: "Every (km)" },
+  intervalMonths: { ar: "كل (شهر)", en: "Every (months)" },
+  normal: { ar: "سليم", en: "Normal" },
+  dueSoon: { ar: "قريب الاستحقاق", en: "Due soon" },
+  overdueStatus: { ar: "متأخر", en: "Overdue" },
+  noData: { ar: "لا توجد بيانات", en: "No data yet" },
+  daily: { ar: "يومي", en: "Daily" },
+  weekly: { ar: "أسبوعي", en: "Weekly" },
+  monthly: { ar: "شهري", en: "Monthly" },
+  mostUsedOil: { ar: "أكثر الزيوت استخداماً", en: "Most used oil" },
+  topCustomers: { ar: "أكثر العملاء نشاطاً", en: "Most active customers" },
+  totalServices: { ar: "إجمالي الخدمات", en: "Total services" },
+  exportPdf: { ar: "تصدير PDF", en: "Export PDF" },
+  exportExcel: { ar: "تصدير Excel", en: "Export Excel" },
+  garageName: { ar: "اسم المركز", en: "Garage name" },
+  phone: { ar: "رقم الهاتف", en: "Phone" },
+  address: { ar: "العنوان", en: "Address" },
+  mapsLink: { ar: "رابط خرائط Google", en: "Google Maps link" },
+  logo: { ar: "شعار المركز", en: "Garage logo" },
+  oilBrands: { ar: "أنواع الزيوت", en: "Oil brands" },
+  filterBrands: { ar: "أنواع الفلاتر", en: "Filter brands" },
+  intervals: { ar: "فترات الصيانة الافتراضية", en: "Default service intervals" },
+  darkMode: { ar: "الوضع الليلي", en: "Dark mode" },
+  language: { ar: "اللغة", en: "Language" },
+  team: { ar: "فريق العمل", en: "Team" },
+  role: { ar: "الصلاحية", en: "Role" },
+  admin: { ar: "مدير", en: "Admin" },
+  employee: { ar: "موظف", en: "Employee" },
+  vehicleCard: { ar: "بطاقة الخدمة", en: "Service card" },
+  callUs: { ar: "اتصل بنا", en: "Call us" },
+  location: { ar: "الموقع", en: "Location" },
+  km: { ar: "كم", en: "km" },
+  results: { ar: "نتيجة", en: "results" },
+  backup: { ar: "نسخة احتياطية", en: "Backup" },
+  downloadBackup: { ar: "تنزيل نسخة احتياطية", en: "Download backup" },
+} as const;
+
+export type TKey = keyof typeof dict;
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: TKey) => string; dir: "rtl" | "ltr" };
+
+const I18nContext = createContext<Ctx>({ lang: "ar", setLang: () => {}, t: (k) => dict[k].ar, dir: "rtl" });
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("ar");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("sabri-lang") as Lang | null;
+    if (stored === "en" || stored === "ar") setLangState(stored);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    window.localStorage.setItem("sabri-lang", l);
+  }, []);
+
+  const t = useCallback((k: TKey) => dict[k][lang], [lang]);
+
+  return (
+    <I18nContext.Provider value={{ lang, setLang, t, dir: lang === "ar" ? "rtl" : "ltr" }}>
+      {children}
+    </I18nContext.Provider>
+  );
+}
+
+export const useI18n = () => useContext(I18nContext);
