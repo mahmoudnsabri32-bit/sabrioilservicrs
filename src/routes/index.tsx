@@ -38,15 +38,18 @@ function AuthPage() {
     });
   }, [navigate]);
 
-  async function signIn() {
+  async function signIn(): Promise<void> {
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setLoading(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     void navigate({ to: "/dashboard", replace: true });
   }
 
-  async function signUp() {
+  async function signUp(): Promise<void> {
     setLoading(true);
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -54,8 +57,14 @@ function AuthPage() {
       options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin },
     });
     setLoading(false);
-    if (error) return toast.error(error.message);
-    if (data.session) return void navigate({ to: "/dashboard", replace: true });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    if (data.session) {
+      void navigate({ to: "/dashboard", replace: true });
+      return;
+    }
     toast.success("تم إنشاء الحساب، تحقق من بريدك الإلكتروني للتفعيل.");
   }
 
