@@ -71,23 +71,24 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
-          <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
-            {settings?.logo_url ? (
+          {settings?.logo_url ? (
+            <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
               <StorageImage
                 path={settings.logo_url}
                 alt="logo"
                 className="size-11 rounded-xl object-cover"
-                fallback={<Droplets className="size-6 text-primary-foreground" />}
+                fallback={<BrandLogo className="size-11" glow={false} />}
               />
-            ) : (
-              <Droplets className="size-6 text-primary-foreground" />
-            )}
-          </div>
+            </div>
+          ) : (
+            <BrandLogo className="size-11" glow={false} />
+          )}
           <div className="leading-tight">
             <p className="font-display text-lg font-bold">{settings?.name || t("appName")}</p>
             <p className="text-xs text-white/50">{t("tagline")}</p>
           </div>
         </div>
+
 
         <nav className="flex-1 space-y-1 px-3 py-5">
           {nav.map(({ to, key, icon: Icon }) => {
