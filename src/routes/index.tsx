@@ -31,11 +31,13 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [accountExists, setAccountExists] = useState<boolean | null>(null);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session) void navigate({ to: "/dashboard", replace: true });
     });
+    void supabase.rpc("account_exists").then(({ data }) => setAccountExists(Boolean(data)));
   }, [navigate]);
 
   async function signIn(): Promise<void> {
@@ -51,6 +53,13 @@ function AuthPage() {
 
   async function signUp(): Promise<void> {
     setLoading(true);
+    const { data: exists } = await supabase.rpc("account_exists");
+    if (exists) {
+      setAccountExists(true);
+      setLoading(false);
+      toast.error("هذا النظام مخصص لمستخدم واحد فقط، الحساب موجود مسبقًا.");
+      return;
+    }
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -84,10 +93,12 @@ function AuthPage() {
 
         <div className="surface-lux rounded-2xl p-6">
           <Tabs defaultValue="login">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login">{t("login")}</TabsTrigger>
-              <TabsTrigger value="signup">{t("signup")}</TabsTrigger>
-            </TabsList>
+            {accountExists === false ? (
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="login">{t("login")}</TabsTrigger>
+                <TabsTrigger value="signup">{t("signup")}</TabsTrigger>
+              </TabsList>
+            ) : null}
 
             <TabsContent value="login" className="mt-5 space-y-4">
               <div className="grid gap-2">
@@ -102,28 +113,34 @@ function AuthPage() {
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
                 {t("login")}
               </Button>
+              {accountExists ? (
+                <p className="text-center text-xs text-muted-foreground">نظام بمستخدم واحد — لا يمكن إنشاء حسابات جديدة</p>
+              ) : null}
             </TabsContent>
 
-            <TabsContent value="signup" className="mt-5 space-y-4">
-              <div className="grid gap-2">
-                <Label>{t("fullName")}</Label>
-                <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
-              </div>
-              <div className="grid gap-2">
-                <Label>{t("email")}</Label>
-                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
-              </div>
-              <div className="grid gap-2">
-                <Label>{t("password")}</Label>
-                <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
-              </div>
-              <Button className="w-full glow-red" onClick={signUp} disabled={loading}>
-                {loading ? <Loader2 className="size-4 animate-spin" /> : null}
-                {t("signup")}
-              </Button>
-            </TabsContent>
+            {accountExists === false ? (
+              <TabsContent value="signup" className="mt-5 space-y-4">
+                <div className="grid gap-2">
+                  <Label>{t("fullName")}</Label>
+                  <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
+                </div>
+                <div className="grid gap-2">
+                  <Label>{t("email")}</Label>
+                  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
+                </div>
+                <div className="grid gap-2">
+                  <Label>{t("password")}</Label>
+                  <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
+                </div>
+                <Button className="w-full glow-red" onClick={signUp} disabled={loading}>
+                  {loading ? <Loader2 className="size-4 animate-spin" /> : null}
+                  {t("signup")}
+                </Button>
+              </TabsContent>
+            ) : null}
           </Tabs>
         </div>
+
 
         <button
           className="mx-auto mt-6 block text-xs text-white/40 transition-colors hover:text-white"
