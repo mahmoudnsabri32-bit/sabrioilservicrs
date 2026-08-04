@@ -53,6 +53,13 @@ function AuthPage() {
 
   async function signUp(): Promise<void> {
     setLoading(true);
+    const { data: exists } = await supabase.rpc("account_exists");
+    if (exists) {
+      setAccountExists(true);
+      setLoading(false);
+      toast.error("هذا النظام مخصص لمستخدم واحد فقط، الحساب موجود مسبقًا.");
+      return;
+    }
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
