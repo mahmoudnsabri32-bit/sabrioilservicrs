@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type TKey } from "@/lib/i18n";
 import { useSettings } from "@/lib/data";
 import { StorageImage } from "@/components/StorageImage";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -147,7 +148,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </Button>
-          <Gauge className="size-5 text-primary" />
+          <BrandLogo className="size-8 lg:hidden" glow={false} />
+          <Gauge className="hidden size-5 text-primary lg:block" />
           <span className="font-display text-sm font-semibold tracking-wide text-muted-foreground">
             {settings?.name || t("appName")}
           </span>
