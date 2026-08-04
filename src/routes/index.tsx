@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Droplets, Loader2, ShieldCheck } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
@@ -84,12 +85,11 @@ function AuthPage() {
 
       <div className="stat-rise relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="red-gradient glow-red mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl">
-            <Droplets className="size-8 text-primary-foreground" />
-          </div>
+          <BrandLogo className="mx-auto mb-4 size-24" />
           <h1 className="font-display text-3xl font-bold text-white">{t("appName")}</h1>
           <p className="mt-1 text-sm text-white/50">{t("tagline")}</p>
         </div>
+
 
         <div className="surface-lux rounded-2xl p-6">
           <Tabs defaultValue="login">

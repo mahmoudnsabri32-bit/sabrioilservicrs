@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type TKey } from "@/lib/i18n";
 import { useSettings } from "@/lib/data";
 import { StorageImage } from "@/components/StorageImage";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -71,23 +72,24 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
-          <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
-            {settings?.logo_url ? (
+          {settings?.logo_url ? (
+            <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
               <StorageImage
                 path={settings.logo_url}
                 alt="logo"
                 className="size-11 rounded-xl object-cover"
-                fallback={<Droplets className="size-6 text-primary-foreground" />}
+                fallback={<BrandLogo className="size-11" glow={false} />}
               />
-            ) : (
-              <Droplets className="size-6 text-primary-foreground" />
-            )}
-          </div>
+            </div>
+          ) : (
+            <BrandLogo className="size-11" glow={false} />
+          )}
           <div className="leading-tight">
             <p className="font-display text-lg font-bold">{settings?.name || t("appName")}</p>
             <p className="text-xs text-white/50">{t("tagline")}</p>
           </div>
         </div>
+
 
         <nav className="flex-1 space-y-1 px-3 py-5">
           {nav.map(({ to, key, icon: Icon }) => {
@@ -146,7 +148,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </Button>
-          <Gauge className="size-5 text-primary" />
+          <BrandLogo className="size-8 lg:hidden" glow={false} />
+          <Gauge className="hidden size-5 text-primary lg:block" />
           <span className="font-display text-sm font-semibold tracking-wide text-muted-foreground">
             {settings?.name || t("appName")}
           </span>
