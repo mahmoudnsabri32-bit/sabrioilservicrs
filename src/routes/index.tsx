@@ -31,11 +31,13 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [accountExists, setAccountExists] = useState<boolean | null>(null);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session) void navigate({ to: "/dashboard", replace: true });
     });
+    void supabase.rpc("account_exists").then(({ data }) => setAccountExists(Boolean(data)));
   }, [navigate]);
 
   async function signIn(): Promise<void> {
