@@ -30,10 +30,12 @@ function Dashboard() {
   const rows = useMemo(() => {
     const list = vehicles ?? [];
     return list.map((v) => {
-      const last = (services ?? []).find((s) => s.vehicle_id === v.id) ?? null;
-      return { vehicle: v, last, next: computeNext(v, last) };
+      const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
+      const last = history[0] ?? null;
+      return { vehicle: v, last, next: computeNext(v, last, history) };
     });
   }, [vehicles, services]);
+
 
   const today = format(new Date(), "yyyy-MM-dd");
   const todayCount = (services ?? []).filter((s) => s.service_date === today).length;
