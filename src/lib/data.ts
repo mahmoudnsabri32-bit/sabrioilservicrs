@@ -98,3 +98,36 @@ export async function signedUrl(path: string | null | undefined) {
   const { data } = await supabase.storage.from("garage").createSignedUrl(path, 60 * 60 * 24);
   return data?.signedUrl ?? null;
 }
+
+export type ReminderLog = {
+  id: string;
+  vehicle_id: string;
+  channel: string;
+  message: string;
+  due_date: string | null;
+  sent_at: string;
+};
+
+export function useReminderLogs() {
+  return useQuery({
+    queryKey: ["reminder_logs"],
+    queryFn: async (): Promise<ReminderLog[]> => {
+      const { data, error } = await supabase
+        .from("reminder_logs")
+        .select("*")
+        .order("sent_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as ReminderLog[];
+    },
+  });
+}
+
+export async function logReminder(input: { vehicle_id: string; message: string; due_date: string | null }) {
+  const { error } = await supabase.from("reminder_logs").insert({
+    vehicle_id: input.vehicle_id,
+    message: input.message,
+    due_date: input.due_date,
+    channel: "whatsapp",
+  });
+  if (error) throw error;
+}
