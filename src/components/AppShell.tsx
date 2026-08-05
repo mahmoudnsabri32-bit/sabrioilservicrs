@@ -11,6 +11,7 @@ import {
   Sun,
   Users,
   FileBarChart,
+  BellRing,
   Languages,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -27,6 +28,7 @@ const nav: { to: string; key: TKey; icon: typeof Car }[] = [
   { to: "/customers", key: "customers", icon: Users },
   { to: "/vehicles", key: "vehicles", icon: Car },
   { to: "/services", key: "services", icon: Droplets },
+  { to: "/reminders", key: "reminders", icon: BellRing },
   { to: "/reports", key: "reports", icon: FileBarChart },
   { to: "/settings", key: "settings", icon: SettingsIcon },
 ];
