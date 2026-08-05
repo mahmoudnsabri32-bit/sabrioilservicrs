@@ -14,17 +14,74 @@ export type NextService = {
   nextDate: string | null;
   daysLeft: number | null;
   kmLeft: number | null;
+  /** معدل الاستخدام التقديري (كم/يوم) محسوب من سجل الخدمات */
+  kmPerDay: number | null;
+  /** التاريخ المتوقع للوصول لعداد التغيير القادم بناءً على معدل الاستخدام */
+  estimatedDate: string | null;
+  /** هل التاريخ النهائي مأخوذ من الاحتساب التقديري بدل الفترة الثابتة */
+  isEstimated: boolean;
 };
+
+type ServiceLike = Pick<Service, "service_date" | "mileage" | "next_km" | "next_date">;
+
+/** يحسب معدل الكيلومترات اليومي من سجل خدمات نفس المركبة */
+export function computeKmPerDay(history?: ServiceLike[] | null, currentMileage?: number | null): number | null {
+  const list = (history ?? []).filter((s) => s && s.mileage > 0);
+  if (list.length === 0) return null;
+
+  const sorted = [...list].sort((a, b) => (a.service_date < b.service_date ? -1 : 1));
+  const points = sorted.map((s) => ({ date: parseISO(s.service_date), km: s.mileage }));
+
+  // نضيف قراءة العداد الحالية كنقطة أخيرة إذا كانت أعلى من آخر خدمة
+  const lastPoint = points[points.length - 1]!;
+  if (currentMileage && currentMileage > lastPoint.km) points.push({ date: new Date(), km: currentMileage });
+
+  if (points.length < 2) return null;
+
+  const first = points[0]!;
+  const lastP = points[points.length - 1]!;
+  const days = differenceInCalendarDays(lastP.date, first.date);
+  const km = lastP.km - first.km;
+  if (days < 14 || km <= 0) return null; // نحتاج مدة كافية لاحتساب موثوق
+
+  const rate = km / days;
+  if (!Number.isFinite(rate) || rate <= 0) return null;
+  return rate;
+}
 
 export function computeNext(
   vehicle: Pick<Vehicle, "mileage" | "interval_km" | "interval_months">,
-  last?: Pick<Service, "service_date" | "mileage" | "next_km" | "next_date"> | null,
+  last?: ServiceLike | null,
+  history?: ServiceLike[] | null,
 ): NextService {
-  if (!last) return { status: "unknown", nextKm: null, nextDate: null, daysLeft: null, kmLeft: null };
+  if (!last)
+    return {
+      status: "unknown",
+      nextKm: null,
+      nextDate: null,
+      daysLeft: null,
+      kmLeft: null,
+      kmPerDay: null,
+      estimatedDate: null,
+      isEstimated: false,
+    };
 
   const nextKm = last.next_km ?? last.mileage + (vehicle.interval_km || 5000);
-  const nextDate =
+  const intervalDate =
     last.next_date ?? format(addMonths(parseISO(last.service_date), vehicle.interval_months || 6), "yyyy-MM-dd");
+
+  const kmPerDay = computeKmPerDay(history ?? [last], vehicle.mileage);
+
+  let estimatedDate: string | null = null;
+  if (kmPerDay) {
+    const remaining = nextKm - (vehicle.mileage || 0);
+    const daysToGo = Math.round(remaining / kmPerDay);
+    estimatedDate = format(new Date(Date.now() + daysToGo * 86400000), "yyyy-MM-dd");
+  }
+
+  // نأخذ الأقرب بين الفترة الثابتة والتقدير حسب الاستخدام الفعلي
+  const isEstimated = !!estimatedDate && estimatedDate < intervalDate;
+  const nextDate = isEstimated ? estimatedDate! : intervalDate;
 
   const daysLeft = differenceInCalendarDays(parseISO(nextDate), new Date());
   const kmLeft = nextKm - (vehicle.mileage || 0);
@@ -33,8 +90,9 @@ export function computeNext(
   if (daysLeft < 0 || kmLeft <= 0) status = "overdue";
   else if (daysLeft <= 21 || kmLeft <= 500) status = "soon";
 
-  return { status, nextKm, nextDate, daysLeft, kmLeft };
+  return { status, nextKm, nextDate, daysLeft, kmLeft, kmPerDay, estimatedDate, isEstimated };
 }
+
 
 export const statusTone: Record<ServiceStatus, string> = {
   normal: "bg-success/15 text-success border-success/30",

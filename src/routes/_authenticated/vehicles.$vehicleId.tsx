@@ -35,7 +35,8 @@ function VehicleDetail() {
   if (!vehicle) return <p className="py-20 text-center text-muted-foreground">{t("noData")}</p>;
 
   const last = services?.[0] ?? null;
-  const next = computeNext(vehicle, last);
+  const next = computeNext(vehicle, last, services ?? []);
+
   const statusLabel: Record<ServiceStatus, string> = {
     normal: t("normal"),
     soon: t("dueSoon"),
@@ -106,6 +107,19 @@ function VehicleDetail() {
               <Info label={t("customer")} value={vehicle.customers?.full_name ?? "—"} />
               <Info label={t("mobile")} value={vehicle.customers?.mobile ?? "—"} mono />
               <Info label={t("lastService")} value={last ? last.service_date : t("noData")} />
+              <Info
+                label={t("usageRate")}
+                value={
+                  next.kmPerDay
+                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}`
+                    : t("noData")
+                }
+              />
+              <Info
+                label={next.isEstimated ? t("estimatedNext") : t("nextService")}
+                value={next.nextDate ? `${next.nextDate} · ${formatNumber(next.nextKm)} ${t("km")}` : t("noData")}
+              />
+
             </div>
           </div>
         </div>
