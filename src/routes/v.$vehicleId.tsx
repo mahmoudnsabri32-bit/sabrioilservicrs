@@ -1,9 +1,10 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Car, Droplets, Gauge, MapPin, Phone, User, Wrench } from "lucide-react";
+import { Car, Gauge, MapPin, Phone, User, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { computeNext, formatNumber, type Service, type Vehicle } from "@/lib/service-status";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const Route = createFileRoute("/v/$vehicleId")({
   ssr: false,
@@ -67,8 +68,8 @@ function PublicCard() {
 
       <main className="relative z-10 mx-auto w-full max-w-md space-y-5">
         <header className="text-center">
-          <div className="red-gradient glow-red mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl">
-            <Droplets className="size-7 text-primary-foreground" />
+          <div className="mx-auto mb-4 flex justify-center">
+            <BrandLogo className="size-20" />
           </div>
           <h1 className="font-display text-2xl font-bold text-white">{data?.garage?.name || "صبري لخدمة الزيوت"}</h1>
           <p className="text-sm text-white/50">بطاقة الخدمة الرقمية</p>
