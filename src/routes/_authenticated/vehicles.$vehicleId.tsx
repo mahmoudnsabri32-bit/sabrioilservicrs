@@ -35,7 +35,8 @@ function VehicleDetail() {
   if (!vehicle) return <p className="py-20 text-center text-muted-foreground">{t("noData")}</p>;
 
   const last = services?.[0] ?? null;
-  const next = computeNext(vehicle, last);
+  const next = computeNext(vehicle, last, services ?? []);
+
   const statusLabel: Record<ServiceStatus, string> = {
     normal: t("normal"),
     soon: t("dueSoon"),

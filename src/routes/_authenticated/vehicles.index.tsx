@@ -39,9 +39,11 @@ function VehiclesPage() {
     () =>
       (vehicles ?? [])
         .map((v) => {
-          const last = (services ?? []).find((s) => s.vehicle_id === v.id) ?? null;
-          return { v, last, next: computeNext(v, last) };
+          const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
+          const last = history[0] ?? null;
+          return { v, last, next: computeNext(v, last, history) };
         })
+
         .filter(({ v }) =>
           q.trim()
             ? `${v.plate} ${v.brand} ${v.model} ${v.customers?.full_name ?? ""} ${v.customers?.mobile ?? ""}`

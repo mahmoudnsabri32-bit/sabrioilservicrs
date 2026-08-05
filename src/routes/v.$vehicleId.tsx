@@ -40,8 +40,18 @@ function PublicCard() {
   const services = data?.services ?? [];
   const last = services[0] ?? null;
   const next = vehicle
-    ? computeNext(vehicle, last)
-    : { status: "unknown" as const, nextKm: null, nextDate: null, daysLeft: null, kmLeft: null };
+    ? computeNext(vehicle, last, services)
+    : {
+        status: "unknown" as const,
+        nextKm: null,
+        nextDate: null,
+        daysLeft: null,
+        kmLeft: null,
+        kmPerDay: null,
+        estimatedDate: null,
+        isEstimated: false,
+      };
+
 
   const statusText: Record<string, string> = {
     normal: "الصيانة سليمة",
