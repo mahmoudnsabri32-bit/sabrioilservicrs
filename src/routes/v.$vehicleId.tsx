@@ -118,6 +118,13 @@ function PublicCard() {
               <p className="mt-2 text-sm text-muted-foreground">
                 التغيير القادم: {next.nextKm ? `${formatNumber(next.nextKm)} كم` : "—"} · {next.nextDate ?? "—"}
               </p>
+              {next.kmPerDay ? (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  معدل استخدامك: {formatNumber(Math.round(next.kmPerDay * 30))} كم شهرياً
+                  {next.isEstimated ? " · الموعد محسوب تقديرياً حسب استخدامك" : ""}
+                </p>
+              ) : null}
+
             </section>
 
             <section className="surface-lux stat-rise rounded-2xl p-6">
