@@ -107,6 +107,19 @@ function VehicleDetail() {
               <Info label={t("customer")} value={vehicle.customers?.full_name ?? "—"} />
               <Info label={t("mobile")} value={vehicle.customers?.mobile ?? "—"} mono />
               <Info label={t("lastService")} value={last ? last.service_date : t("noData")} />
+              <Info
+                label={t("usageRate")}
+                value={
+                  next.kmPerDay
+                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}`
+                    : t("noData")
+                }
+              />
+              <Info
+                label={next.isEstimated ? t("estimatedNext") : t("nextService")}
+                value={next.nextDate ? `${next.nextDate} · ${formatNumber(next.nextKm)} ${t("km")}` : t("noData")}
+              />
+
             </div>
           </div>
         </div>

@@ -70,6 +70,15 @@ const dict = {
   dueSoon: { ar: "قريب الاستحقاق", en: "Due soon" },
   overdueStatus: { ar: "متأخر", en: "Overdue" },
   noData: { ar: "لا توجد بيانات", en: "No data yet" },
+  usageRate: { ar: "معدل الاستخدام", en: "Usage rate" },
+  kmPerDay: { ar: "كم/يوم", en: "km/day" },
+  kmPerMonth: { ar: "كم/شهر", en: "km/month" },
+  estimatedNext: { ar: "التغيير القادم (تقديري)", en: "Next change (estimated)" },
+  estimateNote: {
+    ar: "محسوب تلقائياً حسب استخدام السيارة الفعلي",
+    en: "Auto-calculated from the vehicle's actual usage",
+  },
+
   daily: { ar: "يومي", en: "Daily" },
   weekly: { ar: "أسبوعي", en: "Weekly" },
   monthly: { ar: "شهري", en: "Monthly" },
