@@ -14,10 +14,12 @@ import {
   BellRing,
   Languages,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type TKey } from "@/lib/i18n";
-import { useSettings } from "@/lib/data";
+import { useServices, useSettings, useVehicles } from "@/lib/data";
+import { computeNext } from "@/lib/service-status";
+import { isDue } from "@/lib/reminders";
 import { StorageImage } from "@/components/StorageImage";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
@@ -54,6 +56,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useI18n();
   const { dark, toggle } = useTheme();
   const { data: settings } = useSettings();
+  const { data: vehicles } = useVehicles();
+  const { data: services } = useServices();
+  const dueCount = useMemo(() => {
+    const daysBefore = settings?.reminder_days_before ?? 7;
+    return (vehicles ?? []).filter((v) => {
+      const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
+      return isDue(computeNext(v, history[0] ?? null, history), daysBefore);
+    }).length;
+  }, [vehicles, services, settings]);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
@@ -109,6 +120,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <Icon className={cn("size-5 transition-transform group-hover:scale-110")} />
                 {t(key)}
+                {key === "reminders" && dueCount > 0 && (
+                  <span
+                    className={cn(
+                      "ms-auto rounded-full px-2 py-0.5 text-xs font-bold",
+                      active ? "bg-white/20 text-primary-foreground" : "bg-primary text-primary-foreground",
+                    )}
+                  >
+                    {dueCount}
+                  </span>
+                )}
               </Link>
             );
           })}
