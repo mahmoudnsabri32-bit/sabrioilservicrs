@@ -53,6 +53,8 @@ export type Database = {
           name: string
           oil_brands: string[]
           phone: string
+          reminder_days_before: number
+          reminder_template: string
           updated_at: string
           whatsapp: string
         }
@@ -67,6 +69,8 @@ export type Database = {
           name?: string
           oil_brands?: string[]
           phone?: string
+          reminder_days_before?: number
+          reminder_template?: string
           updated_at?: string
           whatsapp?: string
         }
@@ -81,6 +85,8 @@ export type Database = {
           name?: string
           oil_brands?: string[]
           phone?: string
+          reminder_days_before?: number
+          reminder_template?: string
           updated_at?: string
           whatsapp?: string
         }
@@ -103,6 +109,41 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      reminder_logs: {
+        Row: {
+          channel: string
+          due_date: string | null
+          id: string
+          message: string
+          sent_at: string
+          vehicle_id: string
+        }
+        Insert: {
+          channel?: string
+          due_date?: string | null
+          id?: string
+          message?: string
+          sent_at?: string
+          vehicle_id: string
+        }
+        Update: {
+          channel?: string
+          due_date?: string | null
+          id?: string
+          message?: string
+          sent_at?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminder_logs_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       services: {
         Row: {

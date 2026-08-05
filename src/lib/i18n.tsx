@@ -107,6 +107,22 @@ const dict = {
   km: { ar: "كم", en: "km" },
   results: { ar: "نتيجة", en: "results" },
   backup: { ar: "نسخة احتياطية", en: "Backup" },
+  reminders: { ar: "التنبيهات", en: "Reminders" },
+  remindersDesc: { ar: "عملاء اقترب موعد صيانتهم", en: "Customers whose service is due" },
+  daysBeforeShort: { ar: "يوم قبل الموعد", en: "days before due" },
+  noReminders: { ar: "لا توجد تنبيهات حالياً", en: "No reminders right now" },
+  sendWhatsapp: { ar: "إرسال واتساب", en: "Send WhatsApp" },
+  reminderSent: { ar: "تم تسجيل إرسال التنبيه", en: "Reminder logged as sent" },
+  lastReminder: { ar: "آخر تنبيه", en: "Last reminder" },
+  notSentYet: { ar: "لم يتم الإرسال بعد", en: "Not sent yet" },
+  noPhone: { ar: "لا يوجد رقم واتساب للعميل", en: "Customer has no WhatsApp number" },
+  reminderSettings: { ar: "إعدادات التنبيه", en: "Reminder settings" },
+  reminderDaysBefore: { ar: "التنبيه قبل (أيام)", en: "Notify before (days)" },
+  reminderTemplate: { ar: "نص رسالة واتساب", en: "WhatsApp message template" },
+  templateVars: {
+    ar: "متغيرات: {customer} {garage} {vehicle} {plate} {date} {next_km} {mileage} {phone} {days}",
+    en: "Variables: {customer} {garage} {vehicle} {plate} {date} {next_km} {mileage} {phone} {days}",
+  },
   downloadBackup: { ar: "تنزيل نسخة احتياطية", en: "Download backup" },
 } as const;
 

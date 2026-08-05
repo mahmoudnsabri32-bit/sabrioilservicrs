@@ -6,12 +6,14 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadImage, useSettings } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
+import { DEFAULT_REMINDER_TEMPLATE } from "@/lib/reminders";
 import { useTheme } from "@/components/AppShell";
 import { StorageImage } from "@/components/StorageImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -42,6 +44,8 @@ function SettingsPage() {
     default_interval_months: "6",
     oil_brands: [] as string[],
     filter_brands: [] as string[],
+    reminder_days_before: "7",
+    reminder_template: "",
   });
 
   useEffect(() => {
@@ -56,6 +60,8 @@ function SettingsPage() {
       default_interval_months: String(settings.default_interval_months ?? 6),
       oil_brands: settings.oil_brands ?? [],
       filter_brands: settings.filter_brands ?? [],
+      reminder_days_before: String(settings.reminder_days_before ?? 7),
+      reminder_template: settings.reminder_template ?? DEFAULT_REMINDER_TEMPLATE,
     });
   }, [settings]);
 
@@ -75,6 +81,8 @@ function SettingsPage() {
         default_interval_months: Number(form.default_interval_months) || 6,
         oil_brands: form.oil_brands,
         filter_brands: form.filter_brands,
+        reminder_days_before: Number(form.reminder_days_before) || 7,
+        reminder_template: form.reminder_template || DEFAULT_REMINDER_TEMPLATE,
         logo_url,
       });
       if (error) throw error;
@@ -137,6 +145,28 @@ function SettingsPage() {
                 value={form.default_interval_months}
                 onChange={(e) => setForm({ ...form, default_interval_months: e.target.value })}
               />
+            </div>
+          </div>
+
+          <h2 className="font-display pt-2 text-lg font-semibold">{t("reminderSettings")}</h2>
+          <div className="grid gap-4">
+            <div className="grid gap-2 sm:max-w-48">
+              <Label>{t("reminderDaysBefore")}</Label>
+              <Input
+                type="number"
+                dir="ltr"
+                value={form.reminder_days_before}
+                onChange={(e) => setForm({ ...form, reminder_days_before: e.target.value })}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>{t("reminderTemplate")}</Label>
+              <Textarea
+                rows={5}
+                value={form.reminder_template}
+                onChange={(e) => setForm({ ...form, reminder_template: e.target.value })}
+              />
+              <p className="text-xs text-muted-foreground">{t("templateVars")}</p>
             </div>
           </div>
 
