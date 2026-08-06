@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings, useVehicles } from "@/lib/data";
+import { consumeInventory } from "@/lib/inventory";
 import type { Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -91,6 +92,22 @@ export function ServiceDialog({
       : await supabase.from("services").insert(payload);
     if (!error && mileage > 0) {
       await supabase.from("vehicles").update({ mileage }).eq("id", form.vehicle_id);
+    }
+    if (!error && !service) {
+      const low = await consumeInventory({
+        oil_brand: payload.oil_brand,
+        oil_viscosity: payload.oil_viscosity,
+        oil_quantity: payload.oil_quantity,
+        oil_filter: payload.oil_filter,
+        air_filter: payload.air_filter,
+        cabin_filter: payload.cabin_filter,
+        fuel_filter: payload.fuel_filter,
+      });
+      for (const item of low) {
+        toast.warning(
+          `${t("lowStockAlert")}: ${item.name}${item.variant ? ` ${item.variant}` : ""} — ${Number(item.quantity)} ${item.unit}`,
+        );
+      }
     }
     setSaving(false);
     if (error) {

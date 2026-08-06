@@ -1,5 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  Boxes,
   Car,
   Droplets,
   Gauge,
