@@ -101,7 +101,7 @@ export function CustomerDialog({
   );
 }
 
-export function DeleteButton({ table, id, label }: { table: "customers" | "vehicles" | "services"; id: string; label: string }) {
+export function DeleteButton({ table, id, label }: { table: "customers" | "vehicles" | "services" | "inventory_items"; id: string; label: string }) {
   const qc = useQueryClient();
   const navigate = useNavigate();
   return (
