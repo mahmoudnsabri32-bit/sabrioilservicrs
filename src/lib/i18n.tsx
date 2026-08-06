@@ -124,7 +124,30 @@ const dict = {
     en: "Variables: {customer} {garage} {vehicle} {plate} {date} {next_km} {mileage} {phone} {days}",
   },
   downloadBackup: { ar: "تنزيل نسخة احتياطية", en: "Download backup" },
+  inventory: { ar: "المخزون", en: "Inventory" },
+  inventoryDesc: { ar: "أنواع الزيوت والفلاتر والكميات المتوفرة", en: "Oils, filters and available quantities" },
+  addItem: { ar: "إضافة صنف", en: "Add item" },
+  itemName: { ar: "الاسم / النوع", en: "Name / brand" },
+  itemKind: { ar: "الصنف", en: "Category" },
+  itemVariant: { ar: "اللزوجة / الموديل", en: "Viscosity / model" },
+  itemUnit: { ar: "الوحدة", en: "Unit" },
+  itemQty: { ar: "الكمية", en: "Quantity" },
+  lowThreshold: { ar: "حد التنبيه", en: "Low-stock alert at" },
+  lowStock: { ar: "مخزون منخفض", en: "Low stock" },
+  outOfStock: { ar: "نفد المخزون", en: "Out of stock" },
+  inStock: { ar: "متوفر", en: "In stock" },
+  lowStockAlert: { ar: "تنبيه: كمية قليلة متبقية", en: "Alert: low quantity remaining" },
+  stockDeducted: { ar: "تم خصم الكمية من المخزون", en: "Stock deducted automatically" },
+  kindOil: { ar: "زيت", en: "Oil" },
+  kindOilFilter: { ar: "فلتر زيت", en: "Oil filter" },
+  kindAirFilter: { ar: "فلتر هواء", en: "Air filter" },
+  kindCabinFilter: { ar: "فلتر مكيف", en: "Cabin filter" },
+  kindFuelFilter: { ar: "فلتر بنزين", en: "Fuel filter" },
+  kindOther: { ar: "أخرى", en: "Other" },
+  addStock: { ar: "إضافة كمية", en: "Add stock" },
+  allItems: { ar: "كل الأصناف", en: "All items" },
 } as const;
+
 
 export type TKey = keyof typeof dict;
 

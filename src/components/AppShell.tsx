@@ -1,5 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  Boxes,
   Car,
   Droplets,
   Gauge,
@@ -30,6 +31,7 @@ const nav: { to: string; key: TKey; icon: typeof Car }[] = [
   { to: "/customers", key: "customers", icon: Users },
   { to: "/vehicles", key: "vehicles", icon: Car },
   { to: "/services", key: "services", icon: Droplets },
+  { to: "/inventory", key: "inventory", icon: Boxes },
   { to: "/reminders", key: "reminders", icon: BellRing },
   { to: "/reports", key: "reports", icon: FileBarChart },
   { to: "/settings", key: "settings", icon: SettingsIcon },

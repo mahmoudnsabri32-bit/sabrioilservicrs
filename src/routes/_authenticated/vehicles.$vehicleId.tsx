@@ -196,39 +196,61 @@ function VehicleDetail() {
         </div>
       </div>
 
-      {/* A6 printable service card */}
+      {/* A6 printable sticker */}
       <div className="print-card hidden">
         <div className="print-a6">
-          <div className="pc-head">
-            <div>
-              <p className="pc-title">{settings?.name || t("appName")}</p>
-              <p className="pc-sub">{settings?.phone || ""}</p>
-            </div>
-            <QrCode value={publicUrl} size={78} />
-          </div>
-          <div className="pc-body">
-            <p className="pc-plate">{vehicle.plate}</p>
-            <p className="pc-line">
+          <div className="pc-top">
+            <p className="pc-garage">{settings?.name || t("appName")}</p>
+            <p className="pc-customer">{vehicle.customers?.full_name ?? "—"}</p>
+            <p className="pc-vehicle">
               {vehicle.brand} {vehicle.model} {vehicle.year ?? ""}
             </p>
-            <p className="pc-line">
-              {t("customer")}: {vehicle.customers?.full_name ?? "—"}
-            </p>
-            <p className="pc-line">
-              {t("lastService")}: {last?.service_date ?? "—"} · {formatNumber(last?.mileage)} {t("km")}
-            </p>
-            <p className="pc-line pc-next">
-              {t("nextService")}: {next.nextKm ? formatNumber(next.nextKm) : "—"} {t("km")} · {next.nextDate ?? "—"}
-            </p>
-            <p className="pc-line">
-              {t("oilBrand")}: {last?.oil_brand ?? "—"} {last?.oil_viscosity ?? ""}
-            </p>
+            <p className="pc-plate">{vehicle.plate}</p>
           </div>
-          <p className="pc-foot">
-            {settings?.address || ""} · {format(new Date(), "yyyy-MM-dd")}
-          </p>
+
+          <div className="pc-qr">
+            <QrCode value={publicUrl} size={128} />
+            <p className="pc-scan">امسح الكود لعرض سجل الصيانة</p>
+          </div>
+
+          <div className="pc-grid">
+            <div className="pc-cell">
+              <span className="pc-k">{t("lastService")}</span>
+              <span className="pc-v">{last?.service_date ?? "—"}</span>
+            </div>
+            <div className="pc-cell">
+              <span className="pc-k">{t("mileage")}</span>
+              <span className="pc-v">
+                {formatNumber(last?.mileage ?? vehicle.mileage)} {t("km")}
+              </span>
+            </div>
+            <div className="pc-cell pc-hl">
+              <span className="pc-k">{t("nextService")}</span>
+              <span className="pc-v">
+                {next.nextKm ? formatNumber(next.nextKm) : "—"} {t("km")}
+              </span>
+            </div>
+            <div className="pc-cell pc-hl">
+              <span className="pc-k">{t("estimatedNext")}</span>
+              <span className="pc-v">{next.nextDate ?? "—"}</span>
+            </div>
+            <div className="pc-cell pc-wide">
+              <span className="pc-k">{t("oilBrand")}</span>
+              <span className="pc-v">
+                {last?.oil_brand || "—"} {last?.oil_viscosity ?? ""}
+              </span>
+            </div>
+          </div>
+
+          <div className="pc-foot">
+            <span>{settings?.phone || ""}</span>
+            <span className="pc-dot">•</span>
+            <span>{settings?.address || ""}</span>
+            <span className="pc-date">{format(new Date(), "yyyy-MM-dd")}</span>
+          </div>
         </div>
       </div>
+
     </div>
   );
 }
