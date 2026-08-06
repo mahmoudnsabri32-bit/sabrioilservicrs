@@ -92,6 +92,42 @@ export type Database = {
         }
         Relationships: []
       }
+      inventory_items: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          low_threshold: number
+          name: string
+          notes: string
+          quantity: number
+          unit: string
+          variant: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          low_threshold?: number
+          name: string
+          notes?: string
+          quantity?: number
+          unit?: string
+          variant?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          low_threshold?: number
+          name?: string
+          notes?: string
+          quantity?: number
+          unit?: string
+          variant?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
