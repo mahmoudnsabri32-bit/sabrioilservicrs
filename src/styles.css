@@ -222,7 +222,7 @@
   }
   .print-card {
     box-shadow: none !important;
-    border: 1px solid #ddd !important;
+    height: 100vh;
   }
   @page {
     size: A6;
