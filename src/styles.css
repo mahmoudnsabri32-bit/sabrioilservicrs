@@ -230,56 +230,127 @@
   }
 }
 
-/* A6 printable service card */
+/* A6 printable sticker */
 @media print {
   .print-card {
     display: block !important;
   }
   .print-a6 {
     width: 100%;
-    color: #000;
+    height: 100%;
+    color: #0a0a0a;
+    background: #fff;
     font-family: var(--font-sans);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-  }
-  .pc-head {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    border-bottom: 2px solid #d0021b;
-    padding-bottom: 6px;
+    text-align: center;
+    gap: 5px;
+    padding: 6px 8px 4px;
+    border: 2px solid #0a0a0a;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
   }
-  .pc-title {
-    font-size: 15pt;
+  .print-a6::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 5px;
+    background: #d0021b;
+  }
+  .pc-top {
+    margin-top: 5px;
+    width: 100%;
+  }
+  .pc-garage {
+    font-size: 10pt;
     font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #d0021b;
+    text-transform: uppercase;
   }
-  .pc-sub {
-    font-size: 9pt;
-    color: #555;
+  .pc-customer {
+    font-size: 13pt;
+    font-weight: 800;
+    margin-top: 2px;
   }
-  .pc-body {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  .pc-vehicle {
+    font-size: 10pt;
+    color: #333;
   }
   .pc-plate {
-    font-size: 20pt;
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 12px;
+    border: 1.5px solid #0a0a0a;
+    border-radius: 6px;
+    font-size: 14pt;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    direction: ltr;
   }
-  .pc-line {
-    font-size: 9.5pt;
+  .pc-qr {
+    padding: 6px 6px 4px;
+    border: 1px dashed #bbb;
+    border-radius: 10px;
   }
-  .pc-next {
+  .pc-scan {
+    margin-top: 3px;
+    font-size: 7pt;
+    color: #666;
+  }
+  .pc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    width: 100%;
+  }
+  .pc-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    padding: 3px 6px;
+  }
+  .pc-wide {
+    grid-column: span 2;
+  }
+  .pc-hl {
+    border-color: #d0021b;
+    background: #fff2f3;
+  }
+  .pc-k {
+    font-size: 6.5pt;
+    color: #777;
+  }
+  .pc-v {
+    font-size: 9pt;
     font-weight: 700;
+  }
+  .pc-hl .pc-v {
     color: #d0021b;
   }
   .pc-foot {
     margin-top: auto;
-    border-top: 1px solid #ccc;
-    padding-top: 4px;
-    font-size: 8pt;
-    color: #666;
+    width: 100%;
+    border-top: 1px solid #0a0a0a;
+    padding-top: 3px;
+    font-size: 7.5pt;
+    color: #444;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .pc-dot {
+    color: #d0021b;
+  }
+  .pc-date {
+    color: #999;
   }
 }
+
