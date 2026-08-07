@@ -52,3 +52,32 @@ export function isDue(next: NextService, daysBefore: number): boolean {
   if (next.daysLeft === null) return false;
   return next.daysLeft <= daysBefore;
 }
+
+/** يبني رسالة ترحيبية للعميل الجديد مع رابط بطاقة QR الخاصة بسيارته */
+export function buildWelcomeMessage(input: {
+  customerName: string;
+  vehicleLabel?: string;
+  plate?: string;
+  cardUrl?: string | null;
+  settings?: GarageSettings | null;
+}): string {
+  const garage = input.settings?.name || "صبري لخدمة الزيوت";
+  const lines = [
+    `مرحباً ${input.customerName || ""}، أهلاً بك في ${garage} 🎉`,
+    input.vehicleLabel
+      ? `تم تسجيل سيارتك ${input.vehicleLabel}${input.plate ? ` (${input.plate})` : ""} في نظامنا.`
+      : "تم تسجيل بياناتك في نظامنا.",
+  ];
+  if (input.cardUrl) {
+    lines.push(
+      "",
+      "هذا رابط بطاقة الخدمة الخاصة بسيارتك (نفس رمز QR):",
+      input.cardUrl,
+      "تقدر تشوف من خلاله سجل الصيانة وموعد تغيير الزيت القادم في أي وقت.",
+    );
+  }
+  const phone = input.settings?.phone || input.settings?.whatsapp;
+  if (phone) lines.push("", `للحجز أو الاستفسار: ${phone}`);
+  if (input.settings?.address) lines.push(`العنوان: ${input.settings.address}`);
+  return lines.join("\n");
+}
