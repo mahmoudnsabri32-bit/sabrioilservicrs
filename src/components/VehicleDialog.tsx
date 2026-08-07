@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useCustomers, useSettings, uploadImage } from "@/lib/data";
+import { buildWelcomeMessage, whatsappLink } from "@/lib/reminders";
 import type { Vehicle } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -71,11 +72,29 @@ export function VehicleDialog({
         interval_months: Number(form.interval_months) || 6,
         image_url,
       };
-      const { error } = vehicle
-        ? await supabase.from("vehicles").update(payload).eq("id", vehicle.id)
-        : await supabase.from("vehicles").insert(payload);
-      if (error) throw error;
-      toast.success(t("save"));
+      if (vehicle) {
+        const { error } = await supabase.from("vehicles").update(payload).eq("id", vehicle.id);
+        if (error) throw error;
+        toast.success(t("save"));
+      } else {
+        const { data: created, error } = await supabase.from("vehicles").insert(payload).select("id").single();
+        if (error) throw error;
+        const cust = (customers ?? []).find((c) => c.id === form.customer_id);
+        const msg = buildWelcomeMessage({
+          customerName: cust?.full_name ?? "",
+          vehicleLabel: `${payload.brand} ${payload.model}`.trim(),
+          plate: payload.plate,
+          cardUrl: `${window.location.origin}/v/${created.id}`,
+          settings: settings ?? null,
+        });
+        const link = whatsappLink(cust?.whatsapp || cust?.mobile, msg);
+        toast.success(t("save"), {
+          action: link
+            ? { label: t("sendWelcome"), onClick: () => window.open(link, "_blank", "noopener") }
+            : undefined,
+          duration: 10000,
+        });
+      }
       void qc.invalidateQueries();
       setOpen(false);
     } catch (e) {
