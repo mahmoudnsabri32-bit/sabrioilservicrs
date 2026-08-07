@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useSettings } from "@/lib/data";
+import { buildWelcomeMessage, whatsappLink } from "@/lib/reminders";
 import { Customer } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -98,6 +101,46 @@ export function CustomerDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function WelcomeButton({
+  customer,
+  vehicle,
+}: {
+  customer: Pick<Customer, "full_name" | "mobile" | "whatsapp">;
+  vehicle?: { id: string; brand: string; model: string; plate: string } | undefined;
+}) {
+  const { t } = useI18n();
+  const { data: settings } = useSettings();
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => {
+        if (!vehicle) {
+          toast.error(t("welcomeNeedsVehicle"));
+          return;
+        }
+        const url = `${window.location.origin}/v/${vehicle.id}`;
+        const msg = buildWelcomeMessage({
+          customerName: customer.full_name,
+          vehicleLabel: `${vehicle.brand} ${vehicle.model}`.trim(),
+          plate: vehicle.plate,
+          cardUrl: url,
+          settings: settings ?? null,
+        });
+        const link = whatsappLink(customer.whatsapp || customer.mobile, msg);
+        if (!link) {
+          toast.error(t("noPhone"));
+          return;
+        }
+        window.open(link, "_blank", "noopener");
+      }}
+    >
+      <MessageCircle className="size-3.5" />
+      {t("welcome")}
+    </Button>
   );
 }
 

@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { MessageCircle, Phone, Plus, Search, UserPlus } from "lucide-react";
 import { useCustomers, useVehicles } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
-import { CustomerDialog, DeleteButton } from "@/components/CustomerDialog";
+import { CustomerDialog, DeleteButton, WelcomeButton } from "@/components/CustomerDialog";
 import { VehicleDialog } from "@/components/VehicleDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -108,6 +108,7 @@ function CustomersPage() {
                       </Button>
                     }
                   />
+                  <WelcomeButton customer={c} vehicle={cars[0]} />
                   <DeleteButton table="customers" id={c.id} label={t("delete")} />
                 </div>
                 <VehicleDialog
