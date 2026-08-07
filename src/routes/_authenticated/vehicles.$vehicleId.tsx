@@ -9,6 +9,7 @@ import { VehicleDialog } from "@/components/VehicleDialog";
 import { DeleteButton } from "@/components/CustomerDialog";
 import { StorageImage } from "@/components/StorageImage";
 import { QrCode } from "@/components/QrCode";
+import logoAsset from "@/assets/sabri-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -196,57 +197,62 @@ function VehicleDetail() {
         </div>
       </div>
 
-      {/* A6 printable sticker */}
+      {/* Small stick-on sticker (60x90mm) */}
       <div className="print-card hidden">
-        <div className="print-a6">
-          <div className="pc-top">
-            <p className="pc-garage">{settings?.name || t("appName")}</p>
-            <p className="pc-customer">{vehicle.customers?.full_name ?? "—"}</p>
-            <p className="pc-vehicle">
+        <div className="print-sticker">
+          <div className="ps-head">
+            <img src={logoAsset.url} alt="" className="ps-logo" />
+            <div className="ps-head-txt">
+              <p className="ps-garage">{settings?.name || t("appName")}</p>
+              <p className="ps-tag">{settings?.phone || settings?.whatsapp || ""}</p>
+            </div>
+          </div>
+
+          <div className="ps-id">
+            <p className="ps-customer">{vehicle.customers?.full_name ?? "—"}</p>
+            <p className="ps-vehicle">
               {vehicle.brand} {vehicle.model} {vehicle.year ?? ""}
             </p>
-            <p className="pc-plate">{vehicle.plate}</p>
+            <p className="ps-plate">{vehicle.plate}</p>
           </div>
 
-          <div className="pc-qr">
-            <QrCode value={publicUrl} size={128} />
-            <p className="pc-scan">امسح الكود لعرض سجل الصيانة</p>
+          <div className="ps-qr">
+            <QrCode value={publicUrl} size={112} />
           </div>
+          <p className="ps-scan">امسح الكود لعرض سجل الصيانة</p>
 
-          <div className="pc-grid">
-            <div className="pc-cell">
-              <span className="pc-k">{t("lastService")}</span>
-              <span className="pc-v">{last?.service_date ?? "—"}</span>
+          <div className="ps-rows">
+            <div className="ps-row">
+              <span>{t("lastService")}</span>
+              <b>{last?.service_date ?? "—"}</b>
             </div>
-            <div className="pc-cell">
-              <span className="pc-k">{t("mileage")}</span>
-              <span className="pc-v">
+            <div className="ps-row">
+              <span>{t("mileage")}</span>
+              <b dir="ltr">
                 {formatNumber(last?.mileage ?? vehicle.mileage)} {t("km")}
-              </span>
+              </b>
             </div>
-            <div className="pc-cell pc-hl">
-              <span className="pc-k">{t("nextService")}</span>
-              <span className="pc-v">
+            <div className="ps-row ps-hl">
+              <span>{t("nextService")}</span>
+              <b dir="ltr">
                 {next.nextKm ? formatNumber(next.nextKm) : "—"} {t("km")}
-              </span>
+              </b>
             </div>
-            <div className="pc-cell pc-hl">
-              <span className="pc-k">{t("estimatedNext")}</span>
-              <span className="pc-v">{next.nextDate ?? "—"}</span>
+            <div className="ps-row ps-hl">
+              <span>{t("estimatedNext")}</span>
+              <b>{next.nextDate ?? "—"}</b>
             </div>
-            <div className="pc-cell pc-wide">
-              <span className="pc-k">{t("oilBrand")}</span>
-              <span className="pc-v">
+            <div className="ps-row">
+              <span>{t("oilBrand")}</span>
+              <b>
                 {last?.oil_brand || "—"} {last?.oil_viscosity ?? ""}
-              </span>
+              </b>
             </div>
           </div>
 
-          <div className="pc-foot">
-            <span>{settings?.phone || ""}</span>
-            <span className="pc-dot">•</span>
-            <span>{settings?.address || ""}</span>
-            <span className="pc-date">{format(new Date(), "yyyy-MM-dd")}</span>
+          <div className="ps-foot">
+            <span className="ps-addr">{settings?.address || ""}</span>
+            <span className="ps-date" dir="ltr">{format(new Date(), "yyyy-MM-dd")}</span>
           </div>
         </div>
       </div>
