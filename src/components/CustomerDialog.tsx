@@ -128,7 +128,7 @@ export function WelcomeButton({
           vehicleLabel: `${vehicle.brand} ${vehicle.model}`.trim(),
           plate: vehicle.plate,
           cardUrl: url,
-          settings,
+          settings: settings ?? null,
         });
         const link = whatsappLink(customer.whatsapp || customer.mobile, msg);
         if (!link) {
