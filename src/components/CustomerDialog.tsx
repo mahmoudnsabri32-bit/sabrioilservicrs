@@ -101,6 +101,46 @@ export function CustomerDialog({
   );
 }
 
+export function WelcomeButton({
+  customer,
+  vehicle,
+}: {
+  customer: Pick<Customer, "full_name" | "mobile" | "whatsapp">;
+  vehicle?: { id: string; brand: string; model: string; plate: string } | undefined;
+}) {
+  const { t } = useI18n();
+  const { data: settings } = useSettings();
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => {
+        if (!vehicle) {
+          toast.error(t("welcomeNeedsVehicle"));
+          return;
+        }
+        const url = `${window.location.origin}/v/${vehicle.id}`;
+        const msg = buildWelcomeMessage({
+          customerName: customer.full_name,
+          vehicleLabel: `${vehicle.brand} ${vehicle.model}`.trim(),
+          plate: vehicle.plate,
+          cardUrl: url,
+          settings,
+        });
+        const link = whatsappLink(customer.whatsapp || customer.mobile, msg);
+        if (!link) {
+          toast.error(t("noPhone"));
+          return;
+        }
+        window.open(link, "_blank", "noopener");
+      }}
+    >
+      <MessageCircle className="size-3.5" />
+      {t("welcome")}
+    </Button>
+  );
+}
+
 export function DeleteButton({ table, id, label }: { table: "customers" | "vehicles" | "services" | "inventory_items"; id: string; label: string }) {
   const qc = useQueryClient();
   const navigate = useNavigate();
