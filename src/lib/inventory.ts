@@ -43,20 +43,33 @@ export function isLowStock(item: Pick<InventoryItem, "quantity" | "low_threshold
   return Number(item.quantity) <= Number(item.low_threshold);
 }
 
-const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+const norm = (s: string) => (s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+/** "5W-30" / "5w 30" / "5w30" -> "5w30" */
+const normVar = (s: string) => norm(s).replace(/[\s\-_/]/g, "");
 
 function findItem(items: InventoryItem[], kind: InventoryKind, name: string, variant?: string) {
   const n = norm(name);
   if (!n) return null;
-  const pool = items.filter((i) => i.kind === kind && norm(i.name) === n);
-  if (pool.length === 0) return null;
-  if (variant) {
-    const v = norm(variant);
-    const exact = pool.find((i) => norm(i.variant) === v);
-    if (exact) return exact;
+  // exact name match first, then partial (either direction) so "Mobil 1 Advanced" still hits "Mobil 1"
+  let pool = items.filter((i) => i.kind === kind && norm(i.name) === n);
+  if (pool.length === 0) {
+    pool = items.filter((i) => {
+      const inv = norm(i.name);
+      return i.kind === kind && inv.length > 1 && (n.includes(inv) || inv.includes(n));
+    });
   }
-  return pool[0] ?? null;
+  if (pool.length === 0) return null;
+  const v = normVar(variant ?? "");
+  if (v) {
+    const exact = pool.find((i) => normVar(i.variant) === v);
+    if (exact) return exact;
+    const partial = pool.find((i) => normVar(i.variant) && normVar(i.variant).includes(v));
+    if (partial) return partial;
+  }
+  // prefer an item that still has stock
+  return pool.find((i) => Number(i.quantity) > 0) ?? pool[0] ?? null;
 }
+
 
 export type ConsumeInput = {
   oil_brand: string;
