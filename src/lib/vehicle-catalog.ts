@@ -208,7 +208,7 @@ export const vehicleCatalog: BrandSpec[] = [
     brand: "Mazda",
     ar: "مازدا",
     models: [
-      { model: "Mazda 2", ar: "مازda 2", engines: [{ engine: "1.5 Skyactiv", litres: 4.2, viscosity: "0W-20" }] },
+      { model: "Mazda 2", ar: "مازدا 2", engines: [{ engine: "1.5 Skyactiv", litres: 4.2, viscosity: "0W-20" }] },
       { model: "Mazda 3", ar: "مازدا 3", engines: [{ engine: "1.6", litres: 4.3, viscosity: "5W-30" }, { engine: "2.0 Skyactiv", litres: 4.5, viscosity: "0W-20" }] },
       { model: "Mazda 6", ar: "مازدا 6", engines: [{ engine: "2.0 Skyactiv", litres: 4.5, viscosity: "0W-20" }, { engine: "2.5 Skyactiv", litres: 5.1, viscosity: "0W-20" }] },
       { model: "CX-5", ar: "CX-5", engines: [{ engine: "2.0 Skyactiv", litres: 4.5, viscosity: "0W-20" }, { engine: "2.5 Skyactiv", litres: 5.1, viscosity: "0W-20" }] },
