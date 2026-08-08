@@ -191,6 +191,38 @@ export function ServiceDialog({
             value={form.oil_quantity}
             onChange={(v) => setForm({ ...form, oil_quantity: v })}
           />
+          {vehicle ? (
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm sm:col-span-3">
+              {specs.length > 0 ? (
+                <>
+                  <p className="font-semibold text-primary">
+                    {vehicle.brand} {vehicle.model} — {t("oilCapacity")}: {specs[0]?.litres} {t("litre")} ·{" "}
+                    {specs[0]?.viscosity}
+                  </p>
+                  {specs.length > 1 ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {specs.map((s) => (
+                        <button
+                          key={s.engine}
+                          type="button"
+                          onClick={() => applySpec(s.litres, s.viscosity)}
+                          className="rounded-full border border-border px-3 py-1 text-xs transition-colors hover:border-primary hover:text-primary"
+                        >
+                          {s.engine} · {s.litres} {t("litre")} · {s.viscosity}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {t("autoFilled")} — {t("catalogHint")}
+                  </p>
+                </>
+              ) : (
+                <p className="text-xs text-muted-foreground">{t("notInCatalog")}</p>
+              )}
+            </div>
+          ) : null}
+
           <Field label={t("oilFilter")} value={form.oil_filter} onChange={(v) => setForm({ ...form, oil_filter: v })} />
           <Field label={t("airFilter")} value={form.air_filter} onChange={(v) => setForm({ ...form, air_filter: v })} />
           <Field label={t("cabinFilter")} value={form.cabin_filter} onChange={(v) => setForm({ ...form, cabin_filter: v })} />
