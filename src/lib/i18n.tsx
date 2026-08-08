@@ -149,7 +149,14 @@ const dict = {
   kindOther: { ar: "أخرى", en: "Other" },
   addStock: { ar: "إضافة كمية", en: "Add stock" },
   allItems: { ar: "كل الأصناف", en: "All items" },
+  engine: { ar: "المحرك", en: "Engine" },
+  oilCapacity: { ar: "سعة الزيت", en: "Oil capacity" },
+  catalogHint: { ar: "حسب كتالوج الشركة (شامل الفلتر)", en: "Per manufacturer data (incl. filter)" },
+  litre: { ar: "لتر", en: "L" },
+  notInCatalog: { ar: "غير موجود في الكتالوج — أدخل الكمية يدوياً", en: "Not in catalog — enter quantity manually" },
+  autoFilled: { ar: "تمت التعبئة تلقائياً حسب نوع السيارة", en: "Auto-filled from the vehicle type" },
 } as const;
+
 
 
 export type TKey = keyof typeof dict;
