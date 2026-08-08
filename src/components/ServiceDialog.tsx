@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings, useVehicles } from "@/lib/data";
+import { oilSpecsFor } from "@/lib/vehicle-catalog";
 import { consumeInventory } from "@/lib/inventory";
 import type { Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
@@ -57,6 +58,26 @@ export function ServiceDialog({
   });
 
   const vehicle = (vehicles ?? []).find((v) => v.id === form.vehicle_id);
+  const specs = oilSpecsFor(vehicle?.brand ?? "", vehicle?.model ?? "");
+
+  /** Pick a vehicle and auto-fill oil quantity + viscosity from the car catalog. */
+  function pickVehicle(id: string) {
+    const v = (vehicles ?? []).find((x) => x.id === id);
+    const spec = oilSpecsFor(v?.brand ?? "", v?.model ?? "")[0];
+    setForm((f) => ({
+      ...f,
+      vehicle_id: id,
+      mileage: f.mileage || (v?.mileage ? String(v.mileage) : ""),
+      oil_quantity: spec ? String(spec.litres) : f.oil_quantity,
+      oil_viscosity: spec ? spec.viscosity : f.oil_viscosity,
+    }));
+  }
+
+  function applySpec(litres: number, viscosity: string) {
+    setForm((f) => ({ ...f, oil_quantity: String(litres), oil_viscosity: viscosity }));
+  }
+
+
 
   async function save() {
     if (!form.vehicle_id) {
@@ -129,7 +150,7 @@ export function ServiceDialog({
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="grid gap-2 sm:col-span-2">
             <Label>{t("vehicles")}</Label>
-            <Select value={form.vehicle_id} onValueChange={(v) => setForm({ ...form, vehicle_id: v })}>
+            <Select value={form.vehicle_id} onValueChange={pickVehicle}>
               <SelectTrigger>
                 <SelectValue placeholder={t("vehicles")} />
               </SelectTrigger>
@@ -142,6 +163,7 @@ export function ServiceDialog({
               </SelectContent>
             </Select>
           </div>
+
           <Field
             label={t("serviceDate")}
             type="date"
@@ -169,6 +191,38 @@ export function ServiceDialog({
             value={form.oil_quantity}
             onChange={(v) => setForm({ ...form, oil_quantity: v })}
           />
+          {vehicle ? (
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm sm:col-span-3">
+              {specs.length > 0 ? (
+                <>
+                  <p className="font-semibold text-primary">
+                    {vehicle.brand} {vehicle.model} — {t("oilCapacity")}: {specs[0]?.litres} {t("litre")} ·{" "}
+                    {specs[0]?.viscosity}
+                  </p>
+                  {specs.length > 1 ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {specs.map((s) => (
+                        <button
+                          key={s.engine}
+                          type="button"
+                          onClick={() => applySpec(s.litres, s.viscosity)}
+                          className="rounded-full border border-border px-3 py-1 text-xs transition-colors hover:border-primary hover:text-primary"
+                        >
+                          {s.engine} · {s.litres} {t("litre")} · {s.viscosity}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {t("autoFilled")} — {t("catalogHint")}
+                  </p>
+                </>
+              ) : (
+                <p className="text-xs text-muted-foreground">{t("notInCatalog")}</p>
+              )}
+            </div>
+          ) : null}
+
           <Field label={t("oilFilter")} value={form.oil_filter} onChange={(v) => setForm({ ...form, oil_filter: v })} />
           <Field label={t("airFilter")} value={form.air_filter} onChange={(v) => setForm({ ...form, air_filter: v })} />
           <Field label={t("cabinFilter")} value={form.cabin_filter} onChange={(v) => setForm({ ...form, cabin_filter: v })} />

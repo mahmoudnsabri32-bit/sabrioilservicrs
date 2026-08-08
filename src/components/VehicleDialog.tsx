@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useCustomers, useSettings, uploadImage } from "@/lib/data";
+import { modelsForBrand, oilSpecsFor, vehicleCatalog } from "@/lib/vehicle-catalog";
 import { buildWelcomeMessage, whatsappLink } from "@/lib/reminders";
 import type { Vehicle } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
@@ -49,6 +50,10 @@ export function VehicleDialog({
     interval_km: (vehicle?.interval_km ?? settings?.default_interval_km ?? 5000).toString(),
     interval_months: (vehicle?.interval_months ?? settings?.default_interval_months ?? 6).toString(),
   });
+
+  const specs = oilSpecsFor(form.brand, form.model);
+
+
 
   async function save() {
     if (!form.customer_id || !form.brand.trim() || !form.plate.trim()) {
@@ -127,12 +132,51 @@ export function VehicleDialog({
               </SelectContent>
             </Select>
           </div>
-          <Field label={t("brand")} value={form.brand} onChange={(v) => setForm({ ...form, brand: v })} />
-          <Field label={t("model")} value={form.model} onChange={(v) => setForm({ ...form, model: v })} />
+          <div className="grid gap-2">
+            <Label>{t("brand")}</Label>
+            <Input
+              list="veh-brands"
+              value={form.brand}
+              onChange={(e) => setForm({ ...form, brand: e.target.value, model: "" })}
+            />
+            <datalist id="veh-brands">
+              {vehicleCatalog.map((b) => (
+                <option key={b.brand} value={b.brand}>
+                  {b.ar}
+                </option>
+              ))}
+            </datalist>
+          </div>
+          <div className="grid gap-2">
+            <Label>{t("model")}</Label>
+            <Input list="veh-models" value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} />
+            <datalist id="veh-models">
+              {modelsForBrand(form.brand).map((m) => (
+                <option key={m.model} value={m.model}>
+                  {m.ar}
+                </option>
+              ))}
+            </datalist>
+          </div>
           <Field label={t("year")} value={form.year} type="number" onChange={(v) => setForm({ ...form, year: v })} />
           <Field label={t("plate")} value={form.plate} onChange={(v) => setForm({ ...form, plate: v })} />
           <Field label={t("vin")} value={form.vin} onChange={(v) => setForm({ ...form, vin: v })} />
           <Field label={t("mileage")} value={form.mileage} type="number" onChange={(v) => setForm({ ...form, mileage: v })} />
+          {specs[0] ? (
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm sm:col-span-2">
+              <p className="font-semibold text-primary">
+                {t("oilCapacity")}: {specs[0].litres} {t("litre")} · {specs[0].viscosity}
+
+              </p>
+              {specs.length > 1 ? (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {specs.map((s) => `${s.engine}: ${s.litres} ${t("litre")} (${s.viscosity})`).join(" · ")}
+                </p>
+              ) : null}
+              <p className="mt-1 text-[11px] text-muted-foreground">{t("catalogHint")}</p>
+            </div>
+          ) : null}
+
           <div className="grid gap-2">
             <Label>{t("fuelType")}</Label>
             <Select value={form.fuel_type} onValueChange={(v) => setForm({ ...form, fuel_type: v })}>
