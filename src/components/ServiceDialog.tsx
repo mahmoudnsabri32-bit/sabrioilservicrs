@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings, useVehicles } from "@/lib/data";
+import { oilSpecsFor } from "@/lib/vehicle-catalog";
 import { consumeInventory } from "@/lib/inventory";
 import type { Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
@@ -57,6 +58,26 @@ export function ServiceDialog({
   });
 
   const vehicle = (vehicles ?? []).find((v) => v.id === form.vehicle_id);
+  const specs = oilSpecsFor(vehicle?.brand ?? "", vehicle?.model ?? "");
+
+  /** Pick a vehicle and auto-fill oil quantity + viscosity from the car catalog. */
+  function pickVehicle(id: string) {
+    const v = (vehicles ?? []).find((x) => x.id === id);
+    const spec = oilSpecsFor(v?.brand ?? "", v?.model ?? "")[0];
+    setForm((f) => ({
+      ...f,
+      vehicle_id: id,
+      mileage: f.mileage || (v?.mileage ? String(v.mileage) : ""),
+      oil_quantity: spec ? String(spec.litres) : f.oil_quantity,
+      oil_viscosity: spec ? spec.viscosity : f.oil_viscosity,
+    }));
+  }
+
+  function applySpec(litres: number, viscosity: string) {
+    setForm((f) => ({ ...f, oil_quantity: String(litres), oil_viscosity: viscosity }));
+  }
+
+
 
   async function save() {
     if (!form.vehicle_id) {
@@ -129,7 +150,7 @@ export function ServiceDialog({
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="grid gap-2 sm:col-span-2">
             <Label>{t("vehicles")}</Label>
-            <Select value={form.vehicle_id} onValueChange={(v) => setForm({ ...form, vehicle_id: v })}>
+            <Select value={form.vehicle_id} onValueChange={pickVehicle}>
               <SelectTrigger>
                 <SelectValue placeholder={t("vehicles")} />
               </SelectTrigger>
@@ -142,6 +163,7 @@ export function ServiceDialog({
               </SelectContent>
             </Select>
           </div>
+
           <Field
             label={t("serviceDate")}
             type="date"
