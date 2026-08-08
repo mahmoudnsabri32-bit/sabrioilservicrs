@@ -51,6 +51,10 @@ export function VehicleDialog({
     interval_months: (vehicle?.interval_months ?? settings?.default_interval_months ?? 6).toString(),
   });
 
+  const specs = oilSpecsFor(form.brand, form.model);
+
+
+
   async function save() {
     if (!form.customer_id || !form.brand.trim() || !form.plate.trim()) {
       toast.error(`${t("customer")} / ${t("brand")} / ${t("plate")}`);
