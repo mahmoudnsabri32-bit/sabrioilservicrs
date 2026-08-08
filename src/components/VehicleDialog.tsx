@@ -162,10 +162,11 @@ export function VehicleDialog({
           <Field label={t("plate")} value={form.plate} onChange={(v) => setForm({ ...form, plate: v })} />
           <Field label={t("vin")} value={form.vin} onChange={(v) => setForm({ ...form, vin: v })} />
           <Field label={t("mileage")} value={form.mileage} type="number" onChange={(v) => setForm({ ...form, mileage: v })} />
-          {specs.length > 0 ? (
+          {specs[0] ? (
             <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm sm:col-span-2">
               <p className="font-semibold text-primary">
                 {t("oilCapacity")}: {specs[0].litres} {t("litre")} · {specs[0].viscosity}
+
               </p>
               {specs.length > 1 ? (
                 <p className="mt-1 text-xs text-muted-foreground">
