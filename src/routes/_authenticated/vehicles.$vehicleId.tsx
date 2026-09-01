@@ -199,62 +199,7 @@ function VehicleDetail() {
 
       {/* Small stick-on sticker (60x90mm) */}
       <div className="print-card hidden">
-        <div className="print-sticker">
-          <div className="ps-head">
-            <img src={logoAsset.url} alt="" className="ps-logo" />
-            <div className="ps-head-txt">
-              <p className="ps-garage">{settings?.name || t("appName")}</p>
-              <p className="ps-tag">{settings?.phone || settings?.whatsapp || ""}</p>
-            </div>
-          </div>
-
-          <div className="ps-id">
-            <p className="ps-customer">{vehicle.customers?.full_name ?? "—"}</p>
-            <p className="ps-vehicle">
-              {vehicle.brand} {vehicle.model} {vehicle.year ?? ""}
-            </p>
-            <p className="ps-plate">{vehicle.plate}</p>
-          </div>
-
-          <div className="ps-qr">
-            <QrCode value={publicUrl} size={112} />
-          </div>
-          <p className="ps-scan">امسح الكود لعرض سجل الصيانة</p>
-
-          <div className="ps-rows">
-            <div className="ps-row">
-              <span>{t("lastService")}</span>
-              <b>{last?.service_date ?? "—"}</b>
-            </div>
-            <div className="ps-row">
-              <span>{t("mileage")}</span>
-              <b dir="ltr">
-                {formatNumber(last?.mileage ?? vehicle.mileage)} {t("km")}
-              </b>
-            </div>
-            <div className="ps-row ps-hl">
-              <span>{t("nextService")}</span>
-              <b dir="ltr">
-                {next.nextKm ? formatNumber(next.nextKm) : "—"} {t("km")}
-              </b>
-            </div>
-            <div className="ps-row ps-hl">
-              <span>{t("estimatedNext")}</span>
-              <b>{next.nextDate ?? "—"}</b>
-            </div>
-            <div className="ps-row">
-              <span>{t("oilBrand")}</span>
-              <b>
-                {last?.oil_brand || "—"} {last?.oil_viscosity ?? ""}
-              </b>
-            </div>
-          </div>
-
-          <div className="ps-foot">
-            <span className="ps-addr">{settings?.address || ""}</span>
-            <span className="ps-date" dir="ltr">{format(new Date(), "yyyy-MM-dd")}</span>
-          </div>
-        </div>
+        <ServiceSticker data={stickerData} />
       </div>
 
     </div>
