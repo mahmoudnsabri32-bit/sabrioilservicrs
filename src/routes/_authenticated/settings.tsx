@@ -85,6 +85,7 @@ function SettingsPage() {
         filter_brands: form.filter_brands,
         reminder_days_before: Number(form.reminder_days_before) || 7,
         reminder_template: form.reminder_template || DEFAULT_REMINDER_TEMPLATE,
+        welcome_template: form.welcome_template || DEFAULT_WELCOME_TEMPLATE,
         logo_url,
       });
       if (error) throw error;
