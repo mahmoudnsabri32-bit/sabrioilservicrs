@@ -53,7 +53,10 @@ export function isDue(next: NextService, daysBefore: number): boolean {
   return next.daysLeft <= daysBefore;
 }
 
-/** يبني رسالة ترحيبية للعميل الجديد مع رابط بطاقة QR الخاصة بسيارته */
+export const DEFAULT_WELCOME_TEMPLATE =
+  "مرحباً {customer}، أهلاً بك في {garage} 🎉\nتم تسجيل سيارتك {vehicle} ({plate}) في نظامنا.\n\nهذا رابط بطاقة الخدمة الخاصة بسيارتك (نفس رمز QR):\n{link}\nتقدر تشوف من خلاله سجل الصيانة وموعد تغيير الزيت القادم في أي وقت.\n\nللحجز أو الاستفسار: {phone}\nالعنوان: {address}";
+
+/** يبني رسالة ترحيبية للعميل الجديد مع رابط بطاقة QR الخاصة بسيارته (قابلة للتعديل من الإعدادات) */
 export function buildWelcomeMessage(input: {
   customerName: string;
   vehicleLabel?: string;
@@ -61,23 +64,21 @@ export function buildWelcomeMessage(input: {
   cardUrl?: string | null;
   settings?: GarageSettings | null;
 }): string {
-  const garage = input.settings?.name || "صبري لخدمة الزيوت";
-  const lines = [
-    `مرحباً ${input.customerName || ""}، أهلاً بك في ${garage} 🎉`,
-    input.vehicleLabel
-      ? `تم تسجيل سيارتك ${input.vehicleLabel}${input.plate ? ` (${input.plate})` : ""} في نظامنا.`
-      : "تم تسجيل بياناتك في نظامنا.",
-  ];
-  if (input.cardUrl) {
-    lines.push(
-      "",
-      "هذا رابط بطاقة الخدمة الخاصة بسيارتك (نفس رمز QR):",
-      input.cardUrl,
-      "تقدر تشوف من خلاله سجل الصيانة وموعد تغيير الزيت القادم في أي وقت.",
-    );
-  }
-  const phone = input.settings?.phone || input.settings?.whatsapp;
-  if (phone) lines.push("", `للحجز أو الاستفسار: ${phone}`);
-  if (input.settings?.address) lines.push(`العنوان: ${input.settings.address}`);
-  return lines.join("\n");
+  const template = input.settings?.welcome_template?.trim() || DEFAULT_WELCOME_TEMPLATE;
+  const map: Record<string, string> = {
+    "{customer}": input.customerName || "",
+    "{garage}": input.settings?.name || "صبري لخدمة الزيوت",
+    "{vehicle}": input.vehicleLabel || "",
+    "{plate}": input.plate || "",
+    "{link}": input.cardUrl || "",
+    "{phone}": input.settings?.phone || input.settings?.whatsapp || "",
+    "{address}": input.settings?.address || "",
+  };
+  const text = Object.entries(map).reduce((acc, [k, v]) => acc.split(k).join(v), template);
+  return text
+    .replace(/\(\s*\)/g, "")
+    .split("\n")
+    .filter((line, i, arr) => line.trim() !== "" || (arr[i - 1]?.trim() ?? "") !== "")
+    .join("\n")
+    .trim();
 }
