@@ -9,7 +9,7 @@ import { VehicleDialog } from "@/components/VehicleDialog";
 import { DeleteButton } from "@/components/CustomerDialog";
 import { StorageImage } from "@/components/StorageImage";
 import { QrCode } from "@/components/QrCode";
-import logoAsset from "@/assets/sabri-logo.png.asset.json";
+import { PrintPreviewDialog, ServiceSticker, type StickerData } from "@/components/ServiceSticker";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
