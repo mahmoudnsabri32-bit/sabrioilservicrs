@@ -46,6 +46,22 @@ function VehicleDetail() {
   };
   const publicUrl = typeof window !== "undefined" ? `${window.location.origin}/v/${vehicle.id}` : "";
 
+  const stickerData: StickerData = {
+    customerName: vehicle.customers?.full_name ?? "—",
+    brand: vehicle.brand,
+    model: vehicle.model,
+    year: vehicle.year,
+    plate: vehicle.plate,
+    mileage: vehicle.mileage,
+    lastDate: last?.service_date ?? null,
+    lastMileage: last?.mileage ?? null,
+    oilBrand: last?.oil_brand ?? null,
+    oilViscosity: last?.oil_viscosity ?? null,
+    publicUrl,
+    next,
+    settings,
+  };
+
   return (
     <div className="space-y-6">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
@@ -56,10 +72,15 @@ function VehicleDetail() {
         <div className="flex flex-wrap gap-2">
           <VehicleDialog vehicle={vehicle} trigger={<Button variant="outline">{t("edit")}</Button>} />
           <DeleteButton table="vehicles" id={vehicle.id} label={t("delete")} />
-          <Button variant="outline" onClick={() => window.print()}>
-            <Printer className="size-4" />
-            {t("print")}
-          </Button>
+          <PrintPreviewDialog
+            data={stickerData}
+            trigger={
+              <Button variant="outline">
+                <Printer className="size-4" />
+                {t("printPreview")}
+              </Button>
+            }
+          />
           <ServiceDialog
             vehicleId={vehicle.id}
             trigger={
