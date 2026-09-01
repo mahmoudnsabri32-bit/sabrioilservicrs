@@ -17,16 +17,16 @@ export type StickerData = {
   customerName: string;
   brand: string;
   model: string;
-  year?: number | null;
+  year?: number | null | undefined;
   plate: string;
   mileage: number;
-  lastDate?: string | null;
-  lastMileage?: number | null;
-  oilBrand?: string | null;
-  oilViscosity?: string | null;
+  lastDate?: string | null | undefined;
+  lastMileage?: number | null | undefined;
+  oilBrand?: string | null | undefined;
+  oilViscosity?: string | null | undefined;
   publicUrl: string;
   next: NextService;
-  settings?: GarageSettings | null;
+  settings?: GarageSettings | null | undefined;
 };
 
 /** ستيكر الخدمة بمقاس 60×90 مم (نفس التصميم في الطباعة والمعاينة) */
