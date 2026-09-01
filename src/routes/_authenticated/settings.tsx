@@ -46,6 +46,7 @@ function SettingsPage() {
     filter_brands: [] as string[],
     reminder_days_before: "7",
     reminder_template: "",
+    welcome_template: "",
   });
 
   useEffect(() => {
