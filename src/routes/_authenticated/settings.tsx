@@ -63,6 +63,7 @@ function SettingsPage() {
       filter_brands: settings.filter_brands ?? [],
       reminder_days_before: String(settings.reminder_days_before ?? 7),
       reminder_template: settings.reminder_template ?? DEFAULT_REMINDER_TEMPLATE,
+      welcome_template: settings.welcome_template ?? DEFAULT_WELCOME_TEMPLATE,
     });
   }, [settings]);
 
