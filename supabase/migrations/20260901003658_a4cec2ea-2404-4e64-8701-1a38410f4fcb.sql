@@ -1,0 +1,1 @@
+ALTER TABLE public.garage_settings ADD COLUMN IF NOT EXISTS welcome_template text;

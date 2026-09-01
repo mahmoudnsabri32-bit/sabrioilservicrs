@@ -56,6 +56,7 @@ export type Database = {
           reminder_days_before: number
           reminder_template: string
           updated_at: string
+          welcome_template: string | null
           whatsapp: string
         }
         Insert: {
@@ -72,6 +73,7 @@ export type Database = {
           reminder_days_before?: number
           reminder_template?: string
           updated_at?: string
+          welcome_template?: string | null
           whatsapp?: string
         }
         Update: {
@@ -88,6 +90,7 @@ export type Database = {
           reminder_days_before?: number
           reminder_template?: string
           updated_at?: string
+          welcome_template?: string | null
           whatsapp?: string
         }
         Relationships: []
