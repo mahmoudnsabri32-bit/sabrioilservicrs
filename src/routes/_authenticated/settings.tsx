@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadImage, useSettings } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
-import { DEFAULT_REMINDER_TEMPLATE } from "@/lib/reminders";
+import { DEFAULT_REMINDER_TEMPLATE, DEFAULT_WELCOME_TEMPLATE } from "@/lib/reminders";
 import { useTheme } from "@/components/AppShell";
 import { StorageImage } from "@/components/StorageImage";
 import { Button } from "@/components/ui/button";
