@@ -171,6 +171,15 @@ function SettingsPage() {
               />
               <p className="text-xs text-muted-foreground">{t("templateVars")}</p>
             </div>
+            <div className="grid gap-2">
+              <Label>{t("welcomeTemplate")}</Label>
+              <Textarea
+                rows={7}
+                value={form.welcome_template}
+                onChange={(e) => setForm({ ...form, welcome_template: e.target.value })}
+              />
+              <p className="text-xs text-muted-foreground">{t("welcomeVars")}</p>
+            </div>
           </div>
 
           <TagEditor
