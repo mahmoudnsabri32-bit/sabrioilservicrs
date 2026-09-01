@@ -228,8 +228,15 @@
     display: block !important;
     box-shadow: none !important;
   }
+  .sticker-preview .print-sticker {
+    transform: none !important;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
+  }
+}
 
-  /* Modern stick-on service sticker */
+/* Modern stick-on service sticker (print + on-screen preview) */
+@layer components {
   .print-sticker {
     width: 60mm;
     height: 90mm;
@@ -373,4 +380,16 @@
   .ps-date {
     color: #aaa;
   }
+
+/* معاينة الستيكر على الشاشة */
+.sticker-preview {
+  display: flex;
+  justify-content: center;
+}
+.sticker-preview .print-sticker {
+  transform: scale(1.45);
+  transform-origin: top center;
+  margin-bottom: 42mm;
+  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.55);
+}
 }

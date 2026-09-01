@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadImage, useSettings } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
-import { DEFAULT_REMINDER_TEMPLATE } from "@/lib/reminders";
+import { DEFAULT_REMINDER_TEMPLATE, DEFAULT_WELCOME_TEMPLATE } from "@/lib/reminders";
 import { useTheme } from "@/components/AppShell";
 import { StorageImage } from "@/components/StorageImage";
 import { Button } from "@/components/ui/button";
@@ -46,6 +46,7 @@ function SettingsPage() {
     filter_brands: [] as string[],
     reminder_days_before: "7",
     reminder_template: "",
+    welcome_template: "",
   });
 
   useEffect(() => {
@@ -62,6 +63,7 @@ function SettingsPage() {
       filter_brands: settings.filter_brands ?? [],
       reminder_days_before: String(settings.reminder_days_before ?? 7),
       reminder_template: settings.reminder_template ?? DEFAULT_REMINDER_TEMPLATE,
+      welcome_template: settings.welcome_template ?? DEFAULT_WELCOME_TEMPLATE,
     });
   }, [settings]);
 
@@ -83,6 +85,7 @@ function SettingsPage() {
         filter_brands: form.filter_brands,
         reminder_days_before: Number(form.reminder_days_before) || 7,
         reminder_template: form.reminder_template || DEFAULT_REMINDER_TEMPLATE,
+        welcome_template: form.welcome_template || DEFAULT_WELCOME_TEMPLATE,
         logo_url,
       });
       if (error) throw error;
@@ -167,6 +170,15 @@ function SettingsPage() {
                 onChange={(e) => setForm({ ...form, reminder_template: e.target.value })}
               />
               <p className="text-xs text-muted-foreground">{t("templateVars")}</p>
+            </div>
+            <div className="grid gap-2">
+              <Label>{t("welcomeTemplate")}</Label>
+              <Textarea
+                rows={7}
+                value={form.welcome_template}
+                onChange={(e) => setForm({ ...form, welcome_template: e.target.value })}
+              />
+              <p className="text-xs text-muted-foreground">{t("welcomeVars")}</p>
             </div>
           </div>
 

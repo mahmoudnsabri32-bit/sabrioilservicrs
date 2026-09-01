@@ -67,16 +67,33 @@ function Dashboard() {
   ] as const;
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="font-display text-3xl font-bold">{t("dashboard")}</h1>
+    <div className="mx-auto max-w-[1600px] space-y-8">
+      <div className="surface-lux relative overflow-hidden rounded-3xl p-6 lg:p-8">
+        <div className="red-gradient pointer-events-none absolute -top-24 opacity-20 blur-3xl ltr:-right-16 rtl:-left-16 size-64 rounded-full" />
+        <h1 className="font-display text-3xl font-bold lg:text-4xl">{t("dashboard")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("tagline")}</p>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {quickLinks.map((q) => (
+            <Link
+              key={q.to}
+              to={q.to}
+              className="group flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[var(--shadow-red)]"
+            >
+              <span className="red-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-110">
+                <q.icon className="size-4" />
+              </span>
+              <span className="min-w-0 truncate text-sm font-semibold">{t(q.key)}</span>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((s, i) => (
-          <div
+          <Link
             key={s.key}
+            to={s.to}
             className="stat-rise speed-line surface-lux group rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
             style={{ animationDelay: `${i * 60}ms` }}
           >
@@ -85,7 +102,7 @@ function Dashboard() {
               <s.icon className={cn("size-5 transition-transform duration-300 group-hover:scale-110", s.tone)} />
             </div>
             <p className="font-display mt-3 text-4xl font-bold">{formatNumber(s.value)}</p>
-          </div>
+          </Link>
         ))}
       </div>
 
