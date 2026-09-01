@@ -155,6 +155,20 @@ const dict = {
   litre: { ar: "لتر", en: "L" },
   notInCatalog: { ar: "غير موجود في الكتالوج — أدخل الكمية يدوياً", en: "Not in catalog — enter quantity manually" },
   autoFilled: { ar: "تمت التعبئة تلقائياً حسب نوع السيارة", en: "Auto-filled from the vehicle type" },
+  welcomeTemplate: { ar: "نص رسالة الترحيب", en: "Welcome message template" },
+  welcomeVars: {
+    ar: "متغيرات: {customer} {garage} {vehicle} {plate} {link} {phone} {address}",
+    en: "Variables: {customer} {garage} {vehicle} {plate} {link} {phone} {address}",
+  },
+  printPreview: { ar: "معاينة الطباعة", en: "Print preview" },
+  printNow: { ar: "طباعة الآن", en: "Print now" },
+  close: { ar: "إغلاق", en: "Close" },
+  quickAccess: { ar: "وصول سريع", en: "Quick access" },
+  openSection: { ar: "فتح", en: "Open" },
+  stickerNote: {
+    ar: "الستيكر بمقاس 60×90 مم — تأكد من ضبط حجم الورق في نافذة الطباعة",
+    en: "Sticker size 60×90 mm — check the paper size in the print dialog",
+  },
 } as const;
 
 
