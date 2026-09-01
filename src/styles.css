@@ -228,8 +228,15 @@
     display: block !important;
     box-shadow: none !important;
   }
+  .sticker-preview .print-sticker {
+    transform: none !important;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
+  }
+}
 
-  /* Modern stick-on service sticker */
+/* Modern stick-on service sticker (print + on-screen preview) */
+@layer components {
   .print-sticker {
     width: 60mm;
     height: 90mm;
