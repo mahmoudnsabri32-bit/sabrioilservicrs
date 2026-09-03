@@ -152,8 +152,10 @@ function VehicleDetail() {
               <QrIcon className="size-4 text-primary" />
               {t("qr")}
             </div>
-            <div className="mx-auto w-fit rounded-xl bg-white p-3">
-              <QrCode value={publicUrl} size={170} />
+            <div className="red-gradient glow-red mx-auto w-fit rounded-3xl p-[2px]">
+              <div className="rounded-[calc(1.5rem-1px)] bg-white p-3">
+                <QrCode value={publicUrl} size={170} />
+              </div>
             </div>
             <p className="mt-3 break-all text-xs text-muted-foreground" dir="ltr">
               {publicUrl}
