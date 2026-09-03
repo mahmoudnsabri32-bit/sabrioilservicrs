@@ -1,12 +1,33 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { format } from "date-fns";
-import { AlertTriangle, Car, CalendarClock, Droplets, Search, Users } from "lucide-react";
+import {
+  AlertTriangle,
+  BellRing,
+  Boxes,
+  Car,
+  CalendarClock,
+  Droplets,
+  FileBarChart,
+  Search,
+  Settings as SettingsIcon,
+  Users,
+} from "lucide-react";
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
 import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+
+const quickLinks = [
+  { to: "/customers", key: "customers", icon: Users },
+  { to: "/vehicles", key: "vehicles", icon: Car },
+  { to: "/services", key: "services", icon: Droplets },
+  { to: "/inventory", key: "inventory", icon: Boxes },
+  { to: "/reminders", key: "reminders", icon: BellRing },
+  { to: "/reports", key: "reports", icon: FileBarChart },
+  { to: "/settings", key: "settings", icon: SettingsIcon },
+] as const;
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -59,11 +80,11 @@ function Dashboard() {
     : [];
 
   const stats = [
-    { key: "totalCustomers", value: customers?.length ?? 0, icon: Users, tone: "text-foreground" },
-    { key: "totalVehicles", value: vehicles?.length ?? 0, icon: Car, tone: "text-foreground" },
-    { key: "todayServices", value: todayCount, icon: Droplets, tone: "text-primary" },
-    { key: "upcoming", value: soon.length, icon: CalendarClock, tone: "text-warning" },
-    { key: "overdue", value: overdue.length, icon: AlertTriangle, tone: "text-primary" },
+    { key: "totalCustomers", value: customers?.length ?? 0, icon: Users, tone: "text-foreground", to: "/customers" },
+    { key: "totalVehicles", value: vehicles?.length ?? 0, icon: Car, tone: "text-foreground", to: "/vehicles" },
+    { key: "todayServices", value: todayCount, icon: Droplets, tone: "text-primary", to: "/services" },
+    { key: "upcoming", value: soon.length, icon: CalendarClock, tone: "text-warning", to: "/reminders" },
+    { key: "overdue", value: overdue.length, icon: AlertTriangle, tone: "text-primary", to: "/reminders" },
   ] as const;
 
   return (
@@ -74,16 +95,16 @@ function Dashboard() {
         <p className="mt-1 text-sm text-muted-foreground">{t("tagline")}</p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-          {quickLinks.map((q) => (
+          {quickLinks.map((item) => (
             <Link
-              key={q.to}
-              to={q.to}
+              key={item.to}
+              to={item.to}
               className="group flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[var(--shadow-red)]"
             >
               <span className="red-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-110">
-                <q.icon className="size-4" />
+                <item.icon className="size-4" />
               </span>
-              <span className="min-w-0 truncate text-sm font-semibold">{t(q.key)}</span>
+              <span className="min-w-0 truncate text-sm font-semibold">{t(item.key)}</span>
             </Link>
           ))}
         </div>
