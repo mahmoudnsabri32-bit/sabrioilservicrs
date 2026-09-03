@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { format } from "date-fns";
 import { Printer } from "lucide-react";
+import { printElement } from "@/lib/print";
 import { useI18n } from "@/lib/i18n";
 import { formatNumber, type GarageSettings, type NextService } from "@/lib/service-status";
 import { QrCode } from "@/components/QrCode";
@@ -98,6 +100,7 @@ export function ServiceSticker({ data }: { data: StickerData }) {
 /** نافذة معاينة الطباعة مع زر طباعة مباشر */
 export function PrintPreviewDialog({ data, trigger }: { data: StickerData; trigger: React.ReactNode }) {
   const { t } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
@@ -106,10 +109,12 @@ export function PrintPreviewDialog({ data, trigger }: { data: StickerData; trigg
           <DialogTitle>{t("printPreview")}</DialogTitle>
         </DialogHeader>
         <div className="sticker-preview rounded-2xl bg-secondary/60 p-6">
-          <ServiceSticker data={data} />
+          <div ref={ref}>
+            <ServiceSticker data={data} />
+          </div>
         </div>
         <p className="text-center text-xs text-muted-foreground">{t("stickerNote")}</p>
-        <Button className="glow-red w-full" onClick={() => window.print()}>
+        <Button className="glow-red w-full" onClick={() => printElement(ref.current)}>
           <Printer className="size-4" />
           {t("printNow")}
         </Button>
