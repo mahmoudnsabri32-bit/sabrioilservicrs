@@ -1,7 +1,18 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { format } from "date-fns";
-import { AlertTriangle, Car, CalendarClock, Droplets, Search, Users } from "lucide-react";
+import {
+  AlertTriangle,
+  BellRing,
+  Boxes,
+  Car,
+  CalendarClock,
+  Droplets,
+  FileBarChart,
+  Search,
+  Settings as SettingsIcon,
+  Users,
+} from "lucide-react";
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
 import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
