@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside
         className={cn(
           "carbon-panel fixed inset-y-0 z-50 flex w-72 flex-col border-border/40 transition-transform duration-300 ltr:left-0 ltr:border-r rtl:right-0 rtl:border-l lg:translate-x-0",
-          open ? "translate-x-0" : "ltr:-translate-x-full rtl:translate-x-full",
+          open ? "translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",
         )}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
