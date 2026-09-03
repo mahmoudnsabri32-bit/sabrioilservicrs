@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { format } from "date-fns";
 import { Printer } from "lucide-react";
+import { printElement } from "@/lib/print";
 import { useI18n } from "@/lib/i18n";
 import { formatNumber, type GarageSettings, type NextService } from "@/lib/service-status";
 import { QrCode } from "@/components/QrCode";
