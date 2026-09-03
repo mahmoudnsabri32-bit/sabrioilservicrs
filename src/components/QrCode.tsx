@@ -103,11 +103,10 @@ export function QrCode({ value, size = 160, className, dark = "#0b0b0d", logo = 
         ctx.fillStyle = "#ffffff";
         roundRect(ctx, x - unit * 0.4, x - unit * 0.4, s + unit * 0.8, s + unit * 0.8, s * 0.28);
         ctx.fill();
-        ctx.save();
-        roundRect(ctx, x, x, s, s, s * 0.24);
-        ctx.clip();
-        ctx.drawImage(img, x, x, s, s);
-        ctx.restore();
+        const ratio = img.naturalWidth / (img.naturalHeight || 1);
+        const w = ratio >= 1 ? s : s * ratio;
+        const h = ratio >= 1 ? s / ratio : s;
+        ctx.drawImage(img, x + (s - w) / 2, x + (s - h) / 2, w, h);
       };
       img.src = logoAsset.url;
     }
