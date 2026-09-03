@@ -70,11 +70,11 @@ function Dashboard() {
     : [];
 
   const stats = [
-    { key: "totalCustomers", value: customers?.length ?? 0, icon: Users, tone: "text-foreground" },
-    { key: "totalVehicles", value: vehicles?.length ?? 0, icon: Car, tone: "text-foreground" },
-    { key: "todayServices", value: todayCount, icon: Droplets, tone: "text-primary" },
-    { key: "upcoming", value: soon.length, icon: CalendarClock, tone: "text-warning" },
-    { key: "overdue", value: overdue.length, icon: AlertTriangle, tone: "text-primary" },
+    { key: "totalCustomers", value: customers?.length ?? 0, icon: Users, tone: "text-foreground", to: "/customers" },
+    { key: "totalVehicles", value: vehicles?.length ?? 0, icon: Car, tone: "text-foreground", to: "/vehicles" },
+    { key: "todayServices", value: todayCount, icon: Droplets, tone: "text-primary", to: "/services" },
+    { key: "upcoming", value: soon.length, icon: CalendarClock, tone: "text-warning", to: "/reminders" },
+    { key: "overdue", value: overdue.length, icon: AlertTriangle, tone: "text-primary", to: "/reminders" },
   ] as const;
 
   return (
@@ -85,10 +85,10 @@ function Dashboard() {
         <p className="mt-1 text-sm text-muted-foreground">{t("tagline")}</p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-          {quickLinks.map((q) => (
+          {quickLinks.map((item) => (
             <Link
-              key={q.to}
-              to={q.to}
+              key={item.to}
+              to={item.to}
               className="group flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[var(--shadow-red)]"
             >
               <span className="red-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-110">
