@@ -169,17 +169,29 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="ltr:lg:pl-72 rtl:lg:pr-72">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-xl lg:px-8">
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/70 px-4 py-3 backdrop-blur-xl lg:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </Button>
           <BrandLogo className="size-8 lg:hidden" glow={false} />
           <Gauge className="hidden size-5 text-primary lg:block" />
-          <span className="font-display text-sm font-semibold tracking-wide text-muted-foreground">
-            {settings?.name || t("appName")}
-          </span>
+          <div className="min-w-0 leading-tight">
+            <p className="font-display truncate text-sm font-semibold tracking-wide">
+              {t(nav.find((n) => pathname.startsWith(n.to))?.key ?? "dashboard")}
+            </p>
+            <p className="truncate text-[11px] text-muted-foreground">{settings?.name || t("appName")}</p>
+          </div>
+          {dueCount > 0 ? (
+            <Link
+              to="/reminders"
+              className="ms-auto flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
+            >
+              <BellRing className="size-3.5" />
+              {dueCount}
+            </Link>
+          ) : null}
         </header>
-        <main className="p-4 lg:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1600px] p-4 lg:p-8">{children}</main>
       </div>
     </div>
   );
