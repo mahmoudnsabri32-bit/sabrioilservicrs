@@ -88,18 +88,20 @@ function Dashboard() {
   ] as const;
 
   return (
-    <div className="mx-auto max-w-[1600px] space-y-8">
-      <div className="surface-lux relative overflow-hidden rounded-3xl p-6 lg:p-8">
-        <div className="red-gradient pointer-events-none absolute -top-24 opacity-20 blur-3xl ltr:-right-16 rtl:-left-16 size-64 rounded-full" />
-        <h1 className="font-display text-3xl font-bold lg:text-4xl">{t("dashboard")}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t("tagline")}</p>
+    <div className="mx-auto max-w-[1600px] space-y-6">
+      <section className="glass-panel relative overflow-hidden rounded-[2rem] p-6 lg:p-10">
+        <div className="red-gradient pointer-events-none absolute -top-28 size-72 rounded-full opacity-20 blur-3xl ltr:-right-20 rtl:-left-20" />
+        <div className="red-gradient pointer-events-none absolute -bottom-32 size-64 rounded-full opacity-10 blur-3xl ltr:-left-24 rtl:-right-24" />
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Sabri Oil Service</p>
+        <h1 className="font-display gold-text mt-2 text-4xl font-extrabold lg:text-5xl">{t("dashboard")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("tagline")}</p>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-7">
           {quickLinks.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="group flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[var(--shadow-red)]"
+              className="group hover-lift flex items-center gap-3 rounded-2xl border border-border bg-card/60 px-3.5 py-3"
             >
               <span className="red-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-110">
                 <item.icon className="size-4" />
@@ -108,50 +110,66 @@ function Dashboard() {
             </Link>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      {/* Bento grid */}
+      <div className="grid auto-rows-auto gap-4 lg:grid-cols-6">
         {stats.map((s, i) => (
           <Link
             key={s.key}
             to={s.to}
-            className="stat-rise speed-line surface-lux group rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
+            className={cn(
+              "stat-rise surface-lux hover-lift group relative overflow-hidden rounded-3xl p-5",
+              i === 0 ? "lg:col-span-2 lg:row-span-1" : "lg:col-span-1",
+              i === 1 ? "lg:col-span-2" : "",
+              i === 2 ? "lg:col-span-2" : "",
+              i >= 3 ? "lg:col-span-3" : "",
+            )}
             style={{ animationDelay: `${i * 60}ms` }}
           >
+            <div className="red-gradient pointer-events-none absolute -top-10 size-24 rounded-full opacity-[0.12] blur-2xl ltr:-right-6 rtl:-left-6" />
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{t(s.key)}</span>
               <s.icon className={cn("size-5 transition-transform duration-300 group-hover:scale-110", s.tone)} />
             </div>
-            <p className="font-display mt-3 text-4xl font-bold">{formatNumber(s.value)}</p>
+            <p className="font-display mt-3 text-4xl font-extrabold lg:text-5xl">{formatNumber(s.value)}</p>
           </Link>
         ))}
-      </div>
 
-      <div className="surface-lux rounded-2xl p-5">
-        <div className="mb-4 flex items-center gap-2">
-          <Search className="size-5 text-primary" />
-          <h2 className="font-display text-lg font-semibold">{t("searchVehicle")}</h2>
-        </div>
-        <Input placeholder={t("searchPlaceholder")} value={q} onChange={(e) => setQ(e.target.value)} />
-        {q.trim() ? (
-          <div className="mt-4 space-y-2">
-            <p className="text-xs text-muted-foreground">
-              {filtered.length} {t("results")}
-            </p>
-            {filtered.slice(0, 8).map((r) => (
-              <VehicleRow key={r.vehicle.id} row={r} />
-            ))}
+        <div className="glass-panel rounded-3xl p-5 lg:col-span-6">
+          <div className="mb-4 flex items-center gap-2">
+            <Search className="size-5 text-primary" />
+            <h2 className="font-display text-lg font-semibold">{t("searchVehicle")}</h2>
           </div>
-        ) : null}
-      </div>
+          <Input
+            className="h-12 rounded-2xl"
+            placeholder={t("searchPlaceholder")}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          {q.trim() ? (
+            <div className="mt-4 space-y-2">
+              <p className="text-xs text-muted-foreground">
+                {filtered.length} {t("results")}
+              </p>
+              {filtered.slice(0, 8).map((r) => (
+                <VehicleRow key={r.vehicle.id} row={r} />
+              ))}
+            </div>
+          ) : null}
+        </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <ReminderList title={t("overdue")} rows={overdue} status="overdue" />
-        <ReminderList title={t("upcoming")} rows={soon} status="soon" />
+        <div className="lg:col-span-3">
+          <ReminderList title={t("overdue")} rows={overdue} status="overdue" />
+        </div>
+        <div className="lg:col-span-3">
+          <ReminderList title={t("upcoming")} rows={soon} status="soon" />
+        </div>
       </div>
     </div>
   );
 }
+
 
 type Row = { vehicle: ReturnType<typeof useVehicles>["data"] extends (infer T)[] | undefined ? T : never; last: unknown; next: ReturnType<typeof computeNext> };
 
