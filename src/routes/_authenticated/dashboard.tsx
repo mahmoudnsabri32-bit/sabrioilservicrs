@@ -203,7 +203,7 @@ function VehicleRow({ row }: { row: Row }) {
 function ReminderList({ title, rows, status }: { title: string; rows: Row[]; status: ServiceStatus }) {
   const { t } = useI18n();
   return (
-    <div className="surface-lux rounded-2xl p-5">
+    <div className="glass-panel h-full rounded-3xl p-5">
       <div className="mb-4 flex items-center gap-2">
         <span
           className={cn(
