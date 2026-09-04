@@ -1,6 +1,6 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Car, Gauge, MapPin, Phone, User, Wrench } from "lucide-react";
+import { CalendarClock, Car, Gauge, MapPin, Phone, ShieldCheck, User, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { computeNext, formatNumber, type Service, type Vehicle } from "@/lib/service-status";
 import { cn } from "@/lib/utils";
