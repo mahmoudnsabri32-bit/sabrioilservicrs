@@ -166,6 +166,32 @@
   box-shadow: var(--shadow-lux);
 }
 
+@utility glass-panel {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 16%, var(--border));
+  box-shadow: var(--shadow-lux);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility gold-text {
+  background-image: var(--gradient-red);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hover-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    box-shadow: var(--shadow-red);
+  }
+}
+
+
 @utility carbon-panel {
   background-image: var(--gradient-carbon);
   color: oklch(0.97 0.002 260);
