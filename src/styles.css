@@ -262,7 +262,7 @@
     inset-inline: 0;
     top: 0;
     height: 1.6mm;
-    background: linear-gradient(90deg, #d0021b, #7a0010);
+    background: linear-gradient(90deg, #c9a227, #8a6b12);
   }
   .ps-head {
     margin-top: 1.4mm;
@@ -287,7 +287,7 @@
   }
   .ps-tag {
     font-size: 7pt;
-    color: #d0021b;
+    color: #8a6b12;
     font-weight: 700;
     direction: ltr;
   }
@@ -357,10 +357,10 @@
     font-weight: 800;
   }
   .ps-hl {
-    background: #fff1f2;
+    background: #fbf5e6;
   }
   .ps-hl b {
-    color: #d0021b;
+    color: #8a6b12;
   }
   .ps-foot {
     margin-top: auto;
