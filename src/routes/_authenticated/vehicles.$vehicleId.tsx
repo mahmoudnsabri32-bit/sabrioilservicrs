@@ -31,12 +31,23 @@ function VehicleDetail() {
   const { data: vehicle, isLoading } = useVehicle(vehicleId);
   const { data: services } = useServices(vehicleId);
   const { data: settings } = useSettings();
+  const { data: allVehicles } = useVehicles();
+  const { data: allServices } = useServices();
 
   if (isLoading) return <p className="py-20 text-center text-muted-foreground">…</p>;
   if (!vehicle) return <p className="py-20 text-center text-muted-foreground">{t("noData")}</p>;
 
   const last = services?.[0] ?? null;
-  const next = computeNext(vehicle, last, services ?? []);
+  const customerRate = (() => {
+    const siblings = (allVehicles ?? []).filter((v) => v.customer_id === vehicle.customer_id);
+    return computeCustomerKmPerDay(
+      siblings.map((v) => ({
+        history: (allServices ?? []).filter((s) => s.vehicle_id === v.id),
+        mileage: v.mileage,
+      })),
+    );
+  })();
+  const next = computeNext(vehicle, last, services ?? [], customerRate);
 
   const statusLabel: Record<ServiceStatus, string> = {
     normal: t("normal"),
