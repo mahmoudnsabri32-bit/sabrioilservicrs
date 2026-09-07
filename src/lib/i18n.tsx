@@ -74,6 +74,7 @@ const dict = {
   kmPerDay: { ar: "كم/يوم", en: "km/day" },
   kmPerMonth: { ar: "كم/شهر", en: "km/month" },
   estimatedNext: { ar: "التغيير القادم (تقديري)", en: "Next change (estimated)" },
+  fromCustomerHistory: { ar: "من سجل العميل", en: "from customer's history" },
   estimateNote: {
     ar: "محسوب تلقائياً حسب استخدام السيارة الفعلي",
     en: "Auto-calculated from the vehicle's actual usage",

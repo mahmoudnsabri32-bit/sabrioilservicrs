@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Car, Gauge, Plus, Search } from "lucide-react";
 import { useServices, useVehicles } from "@/lib/data";
-import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { VehicleDialog } from "@/components/VehicleDialog";
 import { StorageImage } from "@/components/StorageImage";
@@ -36,12 +36,14 @@ function VehiclesPage() {
   };
 
   const rows = useMemo(
-    () =>
-      (vehicles ?? [])
+    () => {
+      const list = vehicles ?? [];
+      const rates = buildCustomerRates(list, services ?? []);
+      return list
         .map((v) => {
           const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
           const last = history[0] ?? null;
-          return { v, last, next: computeNext(v, last, history) };
+          return { v, last, next: computeNext(v, last, history, rates.get(v.customer_id) ?? null) };
         })
 
         .filter(({ v }) =>
@@ -50,7 +52,8 @@ function VehiclesPage() {
                 .toLowerCase()
                 .includes(q.trim().toLowerCase())
             : true,
-        ),
+        );
+    },
     [vehicles, services, q],
   );
 

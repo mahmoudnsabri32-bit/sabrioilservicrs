@@ -19,7 +19,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type TKey } from "@/lib/i18n";
 import { useServices, useSettings, useVehicles } from "@/lib/data";
-import { computeNext } from "@/lib/service-status";
+import { buildCustomerRates, computeNext } from "@/lib/service-status";
 import { isDue } from "@/lib/reminders";
 import { StorageImage } from "@/components/StorageImage";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -62,9 +62,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { data: services } = useServices();
   const dueCount = useMemo(() => {
     const daysBefore = settings?.reminder_days_before ?? 7;
+    const rates = buildCustomerRates(vehicles ?? [], services ?? []);
     return (vehicles ?? []).filter((v) => {
       const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
-      return isDue(computeNext(v, history[0] ?? null, history), daysBefore);
+      return isDue(computeNext(v, history[0] ?? null, history, rates.get(v.customer_id) ?? null), daysBefore);
     }).length;
   }, [vehicles, services, settings]);
   const navigate = useNavigate();

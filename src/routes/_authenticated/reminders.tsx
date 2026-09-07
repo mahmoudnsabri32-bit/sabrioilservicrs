@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { BellRing, CalendarClock, Car, Check, MessageCircle, PhoneOff } from "lucide-react";
 import { toast } from "sonner";
 import { logReminder, useReminderLogs, useServices, useSettings, useVehicles } from "@/lib/data";
-import { computeNext, formatNumber, statusTone } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone } from "@/lib/service-status";
 import { buildReminderMessage, isDue, whatsappLink } from "@/lib/reminders";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -38,9 +38,10 @@ function RemindersPage() {
   const daysBefore = settings?.reminder_days_before ?? 7;
 
   const rows = useMemo(() => {
+    const rates = buildCustomerRates(vehicles ?? [], services ?? []);
     const list = (vehicles ?? []).map((v) => {
       const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
-      const next = computeNext(v, history[0] ?? null, history);
+      const next = computeNext(v, history[0] ?? null, history, rates.get(v.customer_id) ?? null);
       const lastLog = (logs ?? []).find((l) => l.vehicle_id === v.id) ?? null;
       return { vehicle: v, next, lastLog };
     });

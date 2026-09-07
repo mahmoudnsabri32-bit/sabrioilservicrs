@@ -16,6 +16,8 @@ export type NextService = {
   kmLeft: number | null;
   /** معدل الاستخدام التقديري (كم/يوم) محسوب من سجل الخدمات */
   kmPerDay: number | null;
+  /** مصدر المعدل: سجل هذه المركبة أو سجل العميل الكلي (عند تغيير السيارة) */
+  kmPerDaySource: "vehicle" | "customer" | null;
   /** التاريخ المتوقع للوصول لعداد التغيير القادم بناءً على معدل الاستخدام */
   estimatedDate: string | null;
   /** هل التاريخ النهائي مأخوذ من الاحتساب التقديري بدل الفترة الثابتة */
@@ -49,10 +51,60 @@ export function computeKmPerDay(history?: ServiceLike[] | null, currentMileage?:
   return rate;
 }
 
+/**
+ * معدل الاستخدام الكلي للعميل (كم/يوم) محسوب من كل مركباته مجتمعة.
+ * يُستخدم عندما تكون المركبة الحالية جديدة وبدون سجل كافٍ (العميل غيّر سيارته).
+ */
+export function computeCustomerKmPerDay(
+  perVehicle: { history?: ServiceLike[] | null; mileage?: number | null | undefined }[],
+): number | null {
+  let totalKm = 0;
+  let totalDays = 0;
+  for (const v of perVehicle) {
+    const points = (v.history ?? [])
+      .filter((s) => s && s.mileage > 0)
+      .sort((a, b) => (a.service_date < b.service_date ? -1 : 1))
+      .map((s) => ({ date: parseISO(s.service_date), km: s.mileage }));
+    if (points.length === 0) continue;
+    const lastPoint = points[points.length - 1]!;
+    if (v.mileage && v.mileage > lastPoint.km) points.push({ date: new Date(), km: v.mileage });
+    if (points.length < 2) continue;
+    const days = differenceInCalendarDays(points[points.length - 1]!.date, points[0]!.date);
+    const km = points[points.length - 1]!.km - points[0]!.km;
+    if (days < 14 || km <= 0) continue;
+    totalKm += km;
+    totalDays += days;
+  }
+  if (totalDays < 14 || totalKm <= 0) return null;
+  const rate = totalKm / totalDays;
+  return Number.isFinite(rate) && rate > 0 ? rate : null;
+}
+
+/** يبني خريطة معدل الاستخدام التقديري لكل عميل من كل مركباته وخدماته */
+export function buildCustomerRates(
+  vehicles: { id: string; customer_id: string; mileage?: number | null }[],
+  services: (ServiceLike & { vehicle_id: string })[],
+): Map<string, number> {
+  const byCustomer = new Map<string, { history: ServiceLike[]; mileage?: number | null | undefined }[]>();
+  for (const v of vehicles) {
+    const list = byCustomer.get(v.customer_id) ?? [];
+    list.push({ history: services.filter((s) => s.vehicle_id === v.id), mileage: v.mileage });
+    byCustomer.set(v.customer_id, list);
+  }
+  const out = new Map<string, number>();
+  for (const [cid, per] of byCustomer) {
+    const r = computeCustomerKmPerDay(per);
+    if (r != null) out.set(cid, r);
+  }
+  return out;
+}
+
 export function computeNext(
   vehicle: Pick<Vehicle, "mileage" | "interval_km" | "interval_months">,
   last?: ServiceLike | null,
   history?: ServiceLike[] | null,
+  /** معدل العميل التقديري (كم/يوم) من كل مركباته — احتياطي عند غياب سجل المركبة */
+  customerKmPerDay?: number | null,
 ): NextService {
   if (!last)
     return {
@@ -62,6 +114,7 @@ export function computeNext(
       daysLeft: null,
       kmLeft: null,
       kmPerDay: null,
+      kmPerDaySource: null,
       estimatedDate: null,
       isEstimated: false,
     };
@@ -70,7 +123,9 @@ export function computeNext(
   const intervalDate =
     last.next_date ?? format(addMonths(parseISO(last.service_date), vehicle.interval_months || 6), "yyyy-MM-dd");
 
-  const kmPerDay = computeKmPerDay(history ?? [last], vehicle.mileage);
+  const ownRate = computeKmPerDay(history ?? [last], vehicle.mileage);
+  const kmPerDay = ownRate ?? customerKmPerDay ?? null;
+  const kmPerDaySource: NextService["kmPerDaySource"] = ownRate ? "vehicle" : kmPerDay ? "customer" : null;
 
   let estimatedDate: string | null = null;
   if (kmPerDay) {
@@ -90,7 +145,7 @@ export function computeNext(
   if (daysLeft < 0 || kmLeft <= 0) status = "overdue";
   else if (daysLeft <= 21 || kmLeft <= 500) status = "soon";
 
-  return { status, nextKm, nextDate, daysLeft, kmLeft, kmPerDay, estimatedDate, isEstimated };
+  return { status, nextKm, nextDate, daysLeft, kmLeft, kmPerDay, kmPerDaySource, estimatedDate, isEstimated };
 }
 
 

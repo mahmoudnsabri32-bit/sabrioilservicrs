@@ -1,8 +1,8 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { ArrowLeft, Car, Gauge, Phone, Plus, Printer, QrCode as QrIcon } from "lucide-react";
-import { useServices, useSettings, useVehicle } from "@/lib/data";
-import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
+import { useServices, useSettings, useVehicle, useVehicles } from "@/lib/data";
+import { buildCustomerRates, computeCustomerKmPerDay, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { ServiceDialog } from "@/components/ServiceDialog";
 import { VehicleDialog } from "@/components/VehicleDialog";
@@ -31,12 +31,23 @@ function VehicleDetail() {
   const { data: vehicle, isLoading } = useVehicle(vehicleId);
   const { data: services } = useServices(vehicleId);
   const { data: settings } = useSettings();
+  const { data: allVehicles } = useVehicles();
+  const { data: allServices } = useServices();
 
   if (isLoading) return <p className="py-20 text-center text-muted-foreground">…</p>;
   if (!vehicle) return <p className="py-20 text-center text-muted-foreground">{t("noData")}</p>;
 
   const last = services?.[0] ?? null;
-  const next = computeNext(vehicle, last, services ?? []);
+  const customerRate = (() => {
+    const siblings = (allVehicles ?? []).filter((v) => v.customer_id === vehicle.customer_id);
+    return computeCustomerKmPerDay(
+      siblings.map((v) => ({
+        history: (allServices ?? []).filter((s) => s.vehicle_id === v.id),
+        mileage: v.mileage,
+      })),
+    );
+  })();
+  const next = computeNext(vehicle, last, services ?? [], customerRate);
 
   const statusLabel: Record<ServiceStatus, string> = {
     normal: t("normal"),
@@ -133,7 +144,9 @@ function VehicleDetail() {
                 label={t("usageRate")}
                 value={
                   next.kmPerDay
-                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}`
+                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}${
+                        next.kmPerDaySource === "customer" ? ` · ${t("fromCustomerHistory")}` : ""
+                      }`
                     : t("noData")
                 }
               />

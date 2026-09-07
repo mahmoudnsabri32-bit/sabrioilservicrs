@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
-import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -50,10 +50,11 @@ function Dashboard() {
 
   const rows = useMemo(() => {
     const list = vehicles ?? [];
+    const rates = buildCustomerRates(list, services ?? []);
     return list.map((v) => {
       const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
       const last = history[0] ?? null;
-      return { vehicle: v, last, next: computeNext(v, last, history) };
+      return { vehicle: v, last, next: computeNext(v, last, history, rates.get(v.customer_id) ?? null) };
     });
   }, [vehicles, services]);
 

@@ -24,6 +24,7 @@ type Card = {
   customer_name?: string;
   garage?: { name: string; phone: string; whatsapp: string; address: string; maps_url: string };
   services?: Service[];
+  customer_km_per_day?: number | null;
 } | null;
 
 function PublicCard() {
@@ -41,7 +42,7 @@ function PublicCard() {
   const services = data?.services ?? [];
   const last = services[0] ?? null;
   const next = vehicle
-    ? computeNext(vehicle, last, services)
+    ? computeNext(vehicle, last, services, data?.customer_km_per_day ?? null)
     : {
         status: "unknown" as const,
         nextKm: null,
@@ -49,6 +50,7 @@ function PublicCard() {
         daysLeft: null,
         kmLeft: null,
         kmPerDay: null,
+        kmPerDaySource: null,
         estimatedDate: null,
         isEstimated: false,
       };
@@ -196,6 +198,7 @@ function PublicCard() {
               {next.kmPerDay ? (
                 <p className="mt-3 text-xs text-muted-foreground">
                   معدل استخدامك: {formatNumber(Math.round(next.kmPerDay * 30))} كم شهرياً
+                  {next.kmPerDaySource === "customer" ? " · محسوب من سجل سياراتك السابقة" : ""}
                   {next.isEstimated ? " · الموعد محسوب تقديرياً حسب استخدامك" : ""}
                 </p>
               ) : null}
