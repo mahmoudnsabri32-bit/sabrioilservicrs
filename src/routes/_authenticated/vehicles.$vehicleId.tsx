@@ -2,7 +2,7 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { ArrowLeft, Car, Gauge, Phone, Plus, Printer, QrCode as QrIcon } from "lucide-react";
 import { useServices, useSettings, useVehicle } from "@/lib/data";
-import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { ServiceDialog } from "@/components/ServiceDialog";
 import { VehicleDialog } from "@/components/VehicleDialog";

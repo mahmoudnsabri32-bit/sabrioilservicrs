@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
-import { computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

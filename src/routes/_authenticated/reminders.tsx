@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { BellRing, CalendarClock, Car, Check, MessageCircle, PhoneOff } from "lucide-react";
 import { toast } from "sonner";
 import { logReminder, useReminderLogs, useServices, useSettings, useVehicles } from "@/lib/data";
-import { computeNext, formatNumber, statusTone } from "@/lib/service-status";
+import { buildCustomerRates, computeNext, formatNumber, statusTone } from "@/lib/service-status";
 import { buildReminderMessage, isDue, whatsappLink } from "@/lib/reminders";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
