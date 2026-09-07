@@ -56,7 +56,7 @@ export function computeKmPerDay(history?: ServiceLike[] | null, currentMileage?:
  * يُستخدم عندما تكون المركبة الحالية جديدة وبدون سجل كافٍ (العميل غيّر سيارته).
  */
 export function computeCustomerKmPerDay(
-  perVehicle: { history?: ServiceLike[] | null; mileage?: number | null }[],
+  perVehicle: { history?: ServiceLike[] | null; mileage?: number | null | undefined }[],
 ): number | null {
   let totalKm = 0;
   let totalDays = 0;
