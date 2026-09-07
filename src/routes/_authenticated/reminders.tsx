@@ -38,9 +38,10 @@ function RemindersPage() {
   const daysBefore = settings?.reminder_days_before ?? 7;
 
   const rows = useMemo(() => {
+    const rates = buildCustomerRates(vehicles ?? [], services ?? []);
     const list = (vehicles ?? []).map((v) => {
       const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
-      const next = computeNext(v, history[0] ?? null, history);
+      const next = computeNext(v, history[0] ?? null, history, rates.get(v.customer_id) ?? null);
       const lastLog = (logs ?? []).find((l) => l.vehicle_id === v.id) ?? null;
       return { vehicle: v, next, lastLog };
     });

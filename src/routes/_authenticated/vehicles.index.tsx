@@ -52,7 +52,8 @@ function VehiclesPage() {
                 .toLowerCase()
                 .includes(q.trim().toLowerCase())
             : true,
-        ),
+        );
+    },
     [vehicles, services, q],
   );
 
