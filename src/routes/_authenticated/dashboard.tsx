@@ -50,10 +50,11 @@ function Dashboard() {
 
   const rows = useMemo(() => {
     const list = vehicles ?? [];
+    const rates = buildCustomerRates(list, services ?? []);
     return list.map((v) => {
       const history = (services ?? []).filter((s) => s.vehicle_id === v.id);
       const last = history[0] ?? null;
-      return { vehicle: v, last, next: computeNext(v, last, history) };
+      return { vehicle: v, last, next: computeNext(v, last, history, rates.get(v.customer_id) ?? null) };
     });
   }, [vehicles, services]);
 
