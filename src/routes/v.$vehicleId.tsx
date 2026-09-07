@@ -26,7 +26,21 @@ type Card = {
   services?: Service[];
   customer_km_per_day?: number | null;
 } | null;
-...
+
+function PublicCard() {
+  const { vehicleId } = useParams({ from: "/v/$vehicleId" });
+  const { data, isLoading } = useQuery({
+    queryKey: ["public-card", vehicleId],
+    queryFn: async (): Promise<Card> => {
+      const { data, error } = await supabase.rpc("public_vehicle_card", { _vehicle_id: vehicleId });
+      if (error) throw error;
+      return data as Card;
+    },
+  });
+
+  const vehicle = data?.vehicle;
+  const services = data?.services ?? [];
+  const last = services[0] ?? null;
   const next = vehicle
     ? computeNext(vehicle, last, services, data?.customer_km_per_day ?? null)
     : {
