@@ -144,7 +144,9 @@ function VehicleDetail() {
                 label={t("usageRate")}
                 value={
                   next.kmPerDay
-                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}`
+                    ? `${formatNumber(Math.round(next.kmPerDay * 30))} ${t("kmPerMonth")}${
+                        next.kmPerDaySource === "customer" ? ` · ${t("fromCustomerHistory")}` : ""
+                      }`
                     : t("noData")
                 }
               />
