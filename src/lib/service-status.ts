@@ -85,7 +85,7 @@ export function buildCustomerRates(
   vehicles: { id: string; customer_id: string; mileage?: number | null }[],
   services: (ServiceLike & { vehicle_id: string })[],
 ): Map<string, number> {
-  const byCustomer = new Map<string, { history: ServiceLike[]; mileage?: number | null }[]>();
+  const byCustomer = new Map<string, { history: ServiceLike[]; mileage?: number | null | undefined }[]>();
   for (const v of vehicles) {
     const list = byCustomer.get(v.customer_id) ?? [];
     list.push({ history: services.filter((s) => s.vehicle_id === v.id), mileage: v.mileage });
