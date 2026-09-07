@@ -104,7 +104,9 @@ export function computeNext(
   const intervalDate =
     last.next_date ?? format(addMonths(parseISO(last.service_date), vehicle.interval_months || 6), "yyyy-MM-dd");
 
-  const kmPerDay = computeKmPerDay(history ?? [last], vehicle.mileage);
+  const ownRate = computeKmPerDay(history ?? [last], vehicle.mileage);
+  const kmPerDay = ownRate ?? customerKmPerDay ?? null;
+  const kmPerDaySource: NextService["kmPerDaySource"] = ownRate ? "vehicle" : kmPerDay ? "customer" : null;
 
   let estimatedDate: string | null = null;
   if (kmPerDay) {
@@ -124,7 +126,7 @@ export function computeNext(
   if (daysLeft < 0 || kmLeft <= 0) status = "overdue";
   else if (daysLeft <= 21 || kmLeft <= 500) status = "soon";
 
-  return { status, nextKm, nextDate, daysLeft, kmLeft, kmPerDay, estimatedDate, isEstimated };
+  return { status, nextKm, nextDate, daysLeft, kmLeft, kmPerDay, kmPerDaySource, estimatedDate, isEstimated };
 }
 
 
