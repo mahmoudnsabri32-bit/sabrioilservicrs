@@ -80,6 +80,25 @@ export function computeCustomerKmPerDay(
   return Number.isFinite(rate) && rate > 0 ? rate : null;
 }
 
+/** يبني خريطة معدل الاستخدام التقديري لكل عميل من كل مركباته وخدماته */
+export function buildCustomerRates(
+  vehicles: { id: string; customer_id: string; mileage?: number | null }[],
+  services: (ServiceLike & { vehicle_id: string })[],
+): Map<string, number> {
+  const byCustomer = new Map<string, { history: ServiceLike[]; mileage?: number | null }[]>();
+  for (const v of vehicles) {
+    const list = byCustomer.get(v.customer_id) ?? [];
+    list.push({ history: services.filter((s) => s.vehicle_id === v.id), mileage: v.mileage });
+    byCustomer.set(v.customer_id, list);
+  }
+  const out = new Map<string, number>();
+  for (const [cid, per] of byCustomer) {
+    const r = computeCustomerKmPerDay(per);
+    if (r != null) out.set(cid, r);
+  }
+  return out;
+}
+
 export function computeNext(
   vehicle: Pick<Vehicle, "mileage" | "interval_km" | "interval_months">,
   last?: ServiceLike | null,
