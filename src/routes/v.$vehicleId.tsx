@@ -198,6 +198,7 @@ function PublicCard() {
               {next.kmPerDay ? (
                 <p className="mt-3 text-xs text-muted-foreground">
                   معدل استخدامك: {formatNumber(Math.round(next.kmPerDay * 30))} كم شهرياً
+                  {next.kmPerDaySource === "customer" ? " · محسوب من سجل سياراتك السابقة" : ""}
                   {next.isEstimated ? " · الموعد محسوب تقديرياً حسب استخدامك" : ""}
                 </p>
               ) : null}
