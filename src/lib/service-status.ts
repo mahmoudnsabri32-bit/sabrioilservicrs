@@ -51,10 +51,41 @@ export function computeKmPerDay(history?: ServiceLike[] | null, currentMileage?:
   return rate;
 }
 
+/**
+ * معدل الاستخدام الكلي للعميل (كم/يوم) محسوب من كل مركباته مجتمعة.
+ * يُستخدم عندما تكون المركبة الحالية جديدة وبدون سجل كافٍ (العميل غيّر سيارته).
+ */
+export function computeCustomerKmPerDay(
+  perVehicle: { history?: ServiceLike[] | null; mileage?: number | null }[],
+): number | null {
+  let totalKm = 0;
+  let totalDays = 0;
+  for (const v of perVehicle) {
+    const points = (v.history ?? [])
+      .filter((s) => s && s.mileage > 0)
+      .sort((a, b) => (a.service_date < b.service_date ? -1 : 1))
+      .map((s) => ({ date: parseISO(s.service_date), km: s.mileage }));
+    if (points.length === 0) continue;
+    const lastPoint = points[points.length - 1]!;
+    if (v.mileage && v.mileage > lastPoint.km) points.push({ date: new Date(), km: v.mileage });
+    if (points.length < 2) continue;
+    const days = differenceInCalendarDays(points[points.length - 1]!.date, points[0]!.date);
+    const km = points[points.length - 1]!.km - points[0]!.km;
+    if (days < 14 || km <= 0) continue;
+    totalKm += km;
+    totalDays += days;
+  }
+  if (totalDays < 14 || totalKm <= 0) return null;
+  const rate = totalKm / totalDays;
+  return Number.isFinite(rate) && rate > 0 ? rate : null;
+}
+
 export function computeNext(
   vehicle: Pick<Vehicle, "mileage" | "interval_km" | "interval_months">,
   last?: ServiceLike | null,
   history?: ServiceLike[] | null,
+  /** معدل العميل التقديري (كم/يوم) من كل مركباته — احتياطي عند غياب سجل المركبة */
+  customerKmPerDay?: number | null,
 ): NextService {
   if (!last)
     return {
@@ -64,6 +95,7 @@ export function computeNext(
       daysLeft: null,
       kmLeft: null,
       kmPerDay: null,
+      kmPerDaySource: null,
       estimatedDate: null,
       isEstimated: false,
     };
