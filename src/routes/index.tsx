@@ -84,15 +84,16 @@ function AuthPage() {
       <div className="red-gradient absolute -top-40 size-[420px] rounded-full opacity-25 blur-3xl ltr:-left-32 rtl:-right-32" />
 
       <div className="stat-rise relative z-10 w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="relative mx-auto mb-5 flex size-36 items-center justify-center logo-float">
-            <span className="absolute inset-0 scale-150 rounded-full bg-primary/25 blur-3xl" aria-hidden />
-            <span className="absolute -inset-4 rounded-[28%] border border-primary/20 bg-gradient-to-br from-primary/10 to-transparent backdrop-blur-sm" aria-hidden />
-            <span className="absolute -inset-1 rounded-[26%] border border-primary/30 shadow-[0_0_40px_-12px_rgba(0,0,0,0.7)]" aria-hidden />
-            <BrandLogo className="relative z-10 size-full" />
+        <div className="mb-10 text-center">
+          <div className="relative mx-auto mb-6 flex size-48 items-center justify-center">
+            <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/20 via-white/5 to-primary/10 blur-2xl" aria-hidden />
+            <span className="absolute -inset-3 rounded-full border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] shadow-2xl backdrop-blur-md" aria-hidden />
+            <span className="absolute -inset-1 rounded-full border border-primary/40" aria-hidden />
+            <span className="absolute inset-0 rounded-full border border-white/20" aria-hidden />
+            <BrandLogo className="relative z-10 size-36 rounded-full object-cover" />
           </div>
-          <h1 className="font-display text-4xl font-bold text-white">{t("appName")}</h1>
-          <p className="mt-2 text-sm text-white/50">{t("tagline")}</p>
+          <h1 className="font-display text-5xl font-bold tracking-tight text-white">{t("appName")}</h1>
+          <p className="mt-3 text-sm font-medium text-white/60">{t("tagline")}</p>
         </div>
 
 
