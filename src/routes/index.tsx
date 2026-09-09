@@ -85,9 +85,14 @@ function AuthPage() {
 
       <div className="stat-rise relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
-          <BrandLogo className="mx-auto mb-4 size-24" />
-          <h1 className="font-display text-3xl font-bold text-white">{t("appName")}</h1>
-          <p className="mt-1 text-sm text-white/50">{t("tagline")}</p>
+          <div className="relative mx-auto mb-5 flex size-36 items-center justify-center logo-float">
+            <span className="absolute inset-0 scale-150 rounded-full bg-primary/25 blur-3xl" aria-hidden />
+            <span className="absolute -inset-4 rounded-[28%] border border-primary/20 bg-gradient-to-br from-primary/10 to-transparent backdrop-blur-sm" aria-hidden />
+            <span className="absolute -inset-1 rounded-[26%] border border-primary/30 shadow-[0_0_40px_-12px_rgba(0,0,0,0.7)]" aria-hidden />
+            <BrandLogo className="relative z-10 size-full" />
+          </div>
+          <h1 className="font-display text-4xl font-bold text-white">{t("appName")}</h1>
+          <p className="mt-2 text-sm text-white/50">{t("tagline")}</p>
         </div>
 
 
