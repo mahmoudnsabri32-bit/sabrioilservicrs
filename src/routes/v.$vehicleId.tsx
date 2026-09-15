@@ -86,14 +86,23 @@ function PublicCard() {
       <div className="red-gradient absolute bottom-0 right-0 size-72 rounded-full opacity-10 blur-3xl" />
 
       <main className="relative z-10 mx-auto w-full max-w-md space-y-5">
-        <header className="glass-panel rounded-3xl p-6 text-center">
+        <header className="glass-panel relative overflow-hidden rounded-3xl p-6 text-center">
+          <div className="red-gradient absolute inset-x-0 top-0 h-1" />
           <div className="mx-auto mb-3 flex justify-center">
-            <BrandLogo className="size-20" />
+            <div className="rounded-full border border-primary/25 bg-background/50 p-2">
+              <BrandLogo className="size-20" />
+            </div>
           </div>
           <h1 className="font-display gold-text text-2xl font-extrabold tracking-tight">
             {data?.garage?.name || "صبري لخدمة الزيوت"}
           </h1>
           <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">Digital Service Card</p>
+          {vehicle ? (
+            <div className={cn("mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold", accent.chip, accent.text)}>
+              <span className="size-1.5 rounded-full bg-current" />
+              {statusText[next.status]}
+            </div>
+          ) : null}
         </header>
 
         {isLoading ? (
