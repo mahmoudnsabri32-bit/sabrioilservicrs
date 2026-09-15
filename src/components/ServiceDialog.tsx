@@ -10,6 +10,7 @@ import type { Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/VehicleDialog";
@@ -49,6 +50,10 @@ export function ServiceDialog({
     air_filter: service?.air_filter ?? "",
     cabin_filter: service?.cabin_filter ?? "",
     fuel_filter: service?.fuel_filter ?? "",
+    oil_filter_changed: service?.oil_filter_changed ?? false,
+    air_filter_changed: service?.air_filter_changed ?? false,
+    cabin_filter_changed: service?.cabin_filter_changed ?? false,
+    fuel_filter_changed: service?.fuel_filter_changed ?? false,
     coolant: service?.coolant ?? "",
     brake_fluid: service?.brake_fluid ?? "",
     transmission_oil: service?.transmission_oil ?? "",
@@ -99,6 +104,10 @@ export function ServiceDialog({
       air_filter: form.air_filter.slice(0, 60),
       cabin_filter: form.cabin_filter.slice(0, 60),
       fuel_filter: form.fuel_filter.slice(0, 60),
+      oil_filter_changed: form.oil_filter_changed,
+      air_filter_changed: form.air_filter_changed,
+      cabin_filter_changed: form.cabin_filter_changed,
+      fuel_filter_changed: form.fuel_filter_changed,
       coolant: form.coolant.slice(0, 60),
       brake_fluid: form.brake_fluid.slice(0, 60),
       transmission_oil: form.transmission_oil.slice(0, 60),
@@ -119,10 +128,10 @@ export function ServiceDialog({
         oil_brand: payload.oil_brand,
         oil_viscosity: payload.oil_viscosity,
         oil_quantity: payload.oil_quantity,
-        oil_filter: payload.oil_filter,
-        air_filter: payload.air_filter,
-        cabin_filter: payload.cabin_filter,
-        fuel_filter: payload.fuel_filter,
+        oil_filter: form.oil_filter_changed ? payload.oil_filter : "",
+        air_filter: form.air_filter_changed ? payload.air_filter : "",
+        cabin_filter: form.cabin_filter_changed ? payload.cabin_filter : "",
+        fuel_filter: form.fuel_filter_changed ? payload.fuel_filter : "",
       });
       for (const item of low) {
         toast.warning(
@@ -223,10 +232,37 @@ export function ServiceDialog({
             </div>
           ) : null}
 
-          <Field label={t("oilFilter")} value={form.oil_filter} onChange={(v) => setForm({ ...form, oil_filter: v })} />
-          <Field label={t("airFilter")} value={form.air_filter} onChange={(v) => setForm({ ...form, air_filter: v })} />
-          <Field label={t("cabinFilter")} value={form.cabin_filter} onChange={(v) => setForm({ ...form, cabin_filter: v })} />
-          <Field label={t("fuelFilter")} value={form.fuel_filter} onChange={(v) => setForm({ ...form, fuel_filter: v })} />
+          <div className="grid gap-3 rounded-xl border border-border bg-secondary/30 p-3 sm:col-span-3 sm:grid-cols-2">
+            <p className="text-sm font-semibold sm:col-span-2">{t("filtersChanged")}</p>
+            <FilterRow
+              label={t("oilFilter")}
+              checked={form.oil_filter_changed}
+              onCheck={(c) => setForm({ ...form, oil_filter_changed: c })}
+              value={form.oil_filter}
+              onChange={(v) => setForm({ ...form, oil_filter: v })}
+            />
+            <FilterRow
+              label={t("airFilter")}
+              checked={form.air_filter_changed}
+              onCheck={(c) => setForm({ ...form, air_filter_changed: c })}
+              value={form.air_filter}
+              onChange={(v) => setForm({ ...form, air_filter: v })}
+            />
+            <FilterRow
+              label={t("cabinFilter")}
+              checked={form.cabin_filter_changed}
+              onCheck={(c) => setForm({ ...form, cabin_filter_changed: c })}
+              value={form.cabin_filter}
+              onChange={(v) => setForm({ ...form, cabin_filter: v })}
+            />
+            <FilterRow
+              label={t("fuelFilter")}
+              checked={form.fuel_filter_changed}
+              onCheck={(c) => setForm({ ...form, fuel_filter_changed: c })}
+              value={form.fuel_filter}
+              onChange={(v) => setForm({ ...form, fuel_filter: v })}
+            />
+          </div>
           <Field label={t("coolant")} value={form.coolant} onChange={(v) => setForm({ ...form, coolant: v })} />
           <Field label={t("brakeFluid")} value={form.brake_fluid} onChange={(v) => setForm({ ...form, brake_fluid: v })} />
           <Field
@@ -255,5 +291,33 @@ export function ServiceDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function FilterRow({
+  label,
+  checked,
+  onCheck,
+  value,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onCheck: (checked: boolean) => void;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-lg border border-border bg-background/50 p-2.5">
+      <Checkbox checked={checked} onCheckedChange={(c) => onCheck(c === true)} />
+      <span className="min-w-24 text-sm font-medium">{label}</span>
+      <Input
+        className="h-8 flex-1"
+        placeholder={label}
+        value={value}
+        disabled={!checked}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
   );
 }

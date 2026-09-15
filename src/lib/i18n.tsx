@@ -50,6 +50,8 @@ const dict = {
   airFilter: { ar: "فلتر الهواء", en: "Air filter" },
   cabinFilter: { ar: "فلتر المكيف", en: "Cabin filter" },
   fuelFilter: { ar: "فلتر البنزين", en: "Fuel filter" },
+  filtersChanged: { ar: "الفلاتر المُغيّرة", en: "Filters changed" },
+  filterChanged: { ar: "تم التغيير", en: "Changed" },
   coolant: { ar: "سائل التبريد", en: "Coolant" },
   brakeFluid: { ar: "زيت الفرامل", en: "Brake fluid" },
   transmissionOil: { ar: "زيت الجير", en: "Transmission oil" },
