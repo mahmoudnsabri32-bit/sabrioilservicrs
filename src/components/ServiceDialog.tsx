@@ -127,10 +127,10 @@ export function ServiceDialog({
         oil_brand: payload.oil_brand,
         oil_viscosity: payload.oil_viscosity,
         oil_quantity: payload.oil_quantity,
-        oil_filter: payload.oil_filter,
-        air_filter: payload.air_filter,
-        cabin_filter: payload.cabin_filter,
-        fuel_filter: payload.fuel_filter,
+        oil_filter: form.oil_filter_changed ? payload.oil_filter : "",
+        air_filter: form.air_filter_changed ? payload.air_filter : "",
+        cabin_filter: form.cabin_filter_changed ? payload.cabin_filter : "",
+        fuel_filter: form.fuel_filter_changed ? payload.fuel_filter : "",
       });
       for (const item of low) {
         toast.warning(
