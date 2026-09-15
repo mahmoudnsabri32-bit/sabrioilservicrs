@@ -223,10 +223,36 @@ export function ServiceDialog({
             </div>
           ) : null}
 
-          <Field label={t("oilFilter")} value={form.oil_filter} onChange={(v) => setForm({ ...form, oil_filter: v })} />
-          <Field label={t("airFilter")} value={form.air_filter} onChange={(v) => setForm({ ...form, air_filter: v })} />
-          <Field label={t("cabinFilter")} value={form.cabin_filter} onChange={(v) => setForm({ ...form, cabin_filter: v })} />
-          <Field label={t("fuelFilter")} value={form.fuel_filter} onChange={(v) => setForm({ ...form, fuel_filter: v })} />
+          <div className="grid gap-3 rounded-xl border border-border bg-secondary/30 p-3 sm:col-span-3 sm:grid-cols-2">
+            <p className="text-sm font-semibold sm:col-span-2">{t("filtersChanged")}</p>
+            <FilterRow
+              label={t("oilFilter")}
+              checked={form.oil_filter_changed}
+              onCheck={(c) => setForm({ ...form, oil_filter_changed: c })}
+              value={form.oil_filter}
+              onChange={(v) => setForm({ ...form, oil_filter: v })}
+            />
+            <FilterRow
+              label={t("airFilter")}
+              checked={form.air_filter_changed}
+              onCheck={(c) => setForm({ ...form, air_filter_changed: c })}
+              value={form.air_filter}
+              onChange={(v) => setForm({ ...form, air_filter: v })}
+            />
+            <FilterRow
+              label={t("cabinFilter")}
+              checked={form.cabin_filter_changed}
+              onCheck={(c) => setForm({ ...form, cabin_filter_changed: c })}
+              value={form.cabin_filter}
+              onChange={(v) => setForm({ ...form, cabin_filter: v })}
+            />
+            <FilterRow
+              label={t("fuelFilter")}
+              checked={form.fuel_filter_changed}
+              onCheck={(c) => setForm({ ...form, fuel_filter_changed: c })}
+              value={form.fuel_filter}
+              onChange={(v) => setForm({ ...form, fuel_filter: v })}
+            />
           <Field label={t("coolant")} value={form.coolant} onChange={(v) => setForm({ ...form, coolant: v })} />
           <Field label={t("brakeFluid")} value={form.brake_fluid} onChange={(v) => setForm({ ...form, brake_fluid: v })} />
           <Field
