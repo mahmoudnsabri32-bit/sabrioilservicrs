@@ -10,6 +10,7 @@ import type { Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/VehicleDialog";
@@ -290,5 +291,33 @@ export function ServiceDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function FilterRow({
+  label,
+  checked,
+  onCheck,
+  value,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onCheck: (checked: boolean) => void;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-lg border border-border bg-background/50 p-2.5">
+      <Checkbox checked={checked} onCheckedChange={(c) => onCheck(c === true)} />
+      <span className="min-w-24 text-sm font-medium">{label}</span>
+      <Input
+        className="h-8 flex-1"
+        placeholder={label}
+        value={value}
+        disabled={!checked}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
   );
 }
