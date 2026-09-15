@@ -187,12 +187,15 @@ export type Database = {
       services: {
         Row: {
           air_filter: string
+          air_filter_changed: boolean
           brake_fluid: string
           cabin_filter: string
+          cabin_filter_changed: boolean
           coolant: string
           created_at: string
           differential_oil: string
           fuel_filter: string
+          fuel_filter_changed: boolean
           id: string
           mechanic: string
           mileage: number
@@ -201,6 +204,7 @@ export type Database = {
           notes: string
           oil_brand: string
           oil_filter: string
+          oil_filter_changed: boolean
           oil_quantity: number
           oil_viscosity: string
           service_date: string
@@ -209,12 +213,15 @@ export type Database = {
         }
         Insert: {
           air_filter?: string
+          air_filter_changed?: boolean
           brake_fluid?: string
           cabin_filter?: string
+          cabin_filter_changed?: boolean
           coolant?: string
           created_at?: string
           differential_oil?: string
           fuel_filter?: string
+          fuel_filter_changed?: boolean
           id?: string
           mechanic?: string
           mileage?: number
@@ -223,6 +230,7 @@ export type Database = {
           notes?: string
           oil_brand?: string
           oil_filter?: string
+          oil_filter_changed?: boolean
           oil_quantity?: number
           oil_viscosity?: string
           service_date?: string
@@ -231,12 +239,15 @@ export type Database = {
         }
         Update: {
           air_filter?: string
+          air_filter_changed?: boolean
           brake_fluid?: string
           cabin_filter?: string
+          cabin_filter_changed?: boolean
           coolant?: string
           created_at?: string
           differential_oil?: string
           fuel_filter?: string
+          fuel_filter_changed?: boolean
           id?: string
           mechanic?: string
           mileage?: number
@@ -245,6 +256,7 @@ export type Database = {
           notes?: string
           oil_brand?: string
           oil_filter?: string
+          oil_filter_changed?: boolean
           oil_quantity?: number
           oil_viscosity?: string
           service_date?: string
