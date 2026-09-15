@@ -253,6 +253,7 @@ export function ServiceDialog({
               value={form.fuel_filter}
               onChange={(v) => setForm({ ...form, fuel_filter: v })}
             />
+          </div>
           <Field label={t("coolant")} value={form.coolant} onChange={(v) => setForm({ ...form, coolant: v })} />
           <Field label={t("brakeFluid")} value={form.brake_fluid} onChange={(v) => setForm({ ...form, brake_fluid: v })} />
           <Field
