@@ -236,10 +236,10 @@ function PublicCard() {
                             s.oil_brand && `الزيت: ${s.oil_brand}`,
                             s.oil_viscosity && `اللزوجة: ${s.oil_viscosity}`,
                             s.oil_quantity ? `الكمية: ${s.oil_quantity} لتر` : null,
-                            s.oil_filter && "فلتر زيت",
-                            s.air_filter && "فلتر هواء",
-                            s.cabin_filter && "فلتر مكيف",
-                            s.fuel_filter && "فلتر بنزين",
+                            s.oil_filter_changed && "✓ فلتر زيت",
+                            s.air_filter_changed && "✓ فلتر هواء",
+                            s.cabin_filter_changed && "✓ فلتر مكيف",
+                            s.fuel_filter_changed && "✓ فلتر بنزين",
                             s.mechanic && `الفني: ${s.mechanic}`,
                           ]
                             .filter(Boolean)

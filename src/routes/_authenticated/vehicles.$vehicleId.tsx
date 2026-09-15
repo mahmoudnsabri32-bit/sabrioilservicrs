@@ -213,10 +213,10 @@ function VehicleDetail() {
                     s.oil_brand && `${t("oilBrand")}: ${s.oil_brand}`,
                     s.oil_viscosity && `${t("viscosity")}: ${s.oil_viscosity}`,
                     s.oil_quantity && `${t("quantity")}: ${s.oil_quantity}`,
-                    s.oil_filter && t("oilFilter"),
-                    s.air_filter && t("airFilter"),
-                    s.cabin_filter && t("cabinFilter"),
-                    s.fuel_filter && t("fuelFilter"),
+                    s.oil_filter_changed && `✓ ${t("oilFilter")}${s.oil_filter ? `: ${s.oil_filter}` : ""}`,
+                    s.air_filter_changed && `✓ ${t("airFilter")}${s.air_filter ? `: ${s.air_filter}` : ""}`,
+                    s.cabin_filter_changed && `✓ ${t("cabinFilter")}${s.cabin_filter ? `: ${s.cabin_filter}` : ""}`,
+                    s.fuel_filter_changed && `✓ ${t("fuelFilter")}${s.fuel_filter ? `: ${s.fuel_filter}` : ""}`,
                     s.mechanic && `${t("mechanic")}: ${s.mechanic}`,
                   ]
                     .filter(Boolean)
