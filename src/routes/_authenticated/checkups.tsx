@@ -65,14 +65,14 @@ function CheckupsPage() {
       .from("services")
       .update({ checkup_status: status, ...(status === "sent" ? { checkup_sent_at: new Date().toISOString() } : {}) })
       .eq("id", serviceId);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     void qc.invalidateQueries({ queryKey: ["services"] });
   }
 
   function send(row: (typeof rows)[number]) {
     const msg = buildCheckupMessage(row.vehicle.customers?.full_name ?? "", settings?.name || "صبري لخدمة الزيوت");
     const link = whatsappLink(row.vehicle.customers?.whatsapp || row.vehicle.customers?.mobile, msg);
-    if (!link) return toast.error("لا يوجد رقم هاتف لهذا الزبون");
+    if (!link) { toast.error("لا يوجد رقم هاتف لهذا الزبون"); return; }
     window.open(link, "_blank", "noopener");
     if (row.status === "pending") void setStatus(row.last.id, "sent");
   }
