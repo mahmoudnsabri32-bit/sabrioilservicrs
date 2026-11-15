@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import {
   AlertTriangle,
   BellRing,
+  Stethoscope,
   Boxes,
   Car,
   CalendarClock,
@@ -25,6 +26,7 @@ const quickLinks = [
   { to: "/services", key: "services", icon: Droplets },
   { to: "/inventory", key: "inventory", icon: Boxes },
   { to: "/reminders", key: "reminders", icon: BellRing },
+  { to: "/checkups", key: "checkups", icon: Stethoscope },
   { to: "/reports", key: "reports", icon: FileBarChart },
   { to: "/settings", key: "settings", icon: SettingsIcon },
 ] as const;

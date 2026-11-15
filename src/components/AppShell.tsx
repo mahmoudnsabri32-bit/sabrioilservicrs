@@ -13,6 +13,7 @@ import {
   Users,
   FileBarChart,
   BellRing,
+  Stethoscope,
   Languages,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -33,6 +34,7 @@ const nav: { to: string; key: TKey; icon: typeof Car }[] = [
   { to: "/services", key: "services", icon: Droplets },
   { to: "/inventory", key: "inventory", icon: Boxes },
   { to: "/reminders", key: "reminders", icon: BellRing },
+  { to: "/checkups", key: "checkups", icon: Stethoscope },
   { to: "/reports", key: "reports", icon: FileBarChart },
   { to: "/settings", key: "settings", icon: SettingsIcon },
 ];
