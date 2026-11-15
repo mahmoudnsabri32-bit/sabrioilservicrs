@@ -111,6 +111,8 @@ const dict = {
   results: { ar: "نتيجة", en: "results" },
   backup: { ar: "نسخة احتياطية", en: "Backup" },
   reminders: { ar: "التنبيهات", en: "Reminders" },
+  checkups: { ar: "الفحص الدوري", en: "Periodic check-ups" },
+  checkupsTitle: { ar: "العملاء المستحقين للفحص الدوري", en: "Customers due for periodic check-up" },
   remindersDesc: { ar: "عملاء اقترب موعد صيانتهم", en: "Customers whose service is due" },
   daysBeforeShort: { ar: "يوم قبل الموعد", en: "days before due" },
   noReminders: { ar: "لا توجد تنبيهات حالياً", en: "No reminders right now" },
