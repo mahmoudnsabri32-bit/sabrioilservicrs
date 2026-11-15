@@ -191,6 +191,8 @@ export type Database = {
           brake_fluid: string
           cabin_filter: string
           cabin_filter_changed: boolean
+          checkup_sent_at: string | null
+          checkup_status: string
           coolant: string
           created_at: string
           differential_oil: string
@@ -217,6 +219,8 @@ export type Database = {
           brake_fluid?: string
           cabin_filter?: string
           cabin_filter_changed?: boolean
+          checkup_sent_at?: string | null
+          checkup_status?: string
           coolant?: string
           created_at?: string
           differential_oil?: string
@@ -243,6 +247,8 @@ export type Database = {
           brake_fluid?: string
           cabin_filter?: string
           cabin_filter_changed?: boolean
+          checkup_sent_at?: string | null
+          checkup_status?: string
           coolant?: string
           created_at?: string
           differential_oil?: string
