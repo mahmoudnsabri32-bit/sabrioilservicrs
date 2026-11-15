@@ -19,6 +19,7 @@ import { buildCustomerRates, computeNext, formatNumber, statusTone, type Service
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { checkupDate, isCheckupDue } from "@/lib/checkup";
 
 const quickLinks = [
   { to: "/customers", key: "customers", icon: Users },
@@ -65,6 +66,10 @@ function Dashboard() {
   const todayCount = (services ?? []).filter((s) => s.service_date === today).length;
   const overdue = rows.filter((r) => r.next.status === "overdue");
   const soon = rows.filter((r) => r.next.status === "soon");
+
+  const checkupDue = rows.filter(
+    (r) => r.last && r.last.checkup_status === "pending" && isCheckupDue(checkupDate(r.last.service_date, r.next.nextDate)),
+  ).length;
 
   const filtered = q.trim()
     ? rows.filter((r) => {
@@ -114,6 +119,16 @@ function Dashboard() {
           ))}
         </div>
       </section>
+
+      {checkupDue > 0 && (
+        <Link
+          to="/checkups"
+          className="flex items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm font-semibold text-primary"
+        >
+          <Stethoscope className="size-5" />
+          حان موعد التواصل مع {checkupDue} زبون للفحص الدوري — اضغط لعرض القائمة
+        </Link>
+      )}
 
       {/* Bento grid */}
       <div className="grid auto-rows-auto gap-4 lg:grid-cols-6">
