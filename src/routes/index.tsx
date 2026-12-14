@@ -13,12 +13,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "صبري لخدمة الزيوت — نظام إدارة المركز" },
+      { title: "Sabri Oil Services — نظام إدارة المركز" },
       {
         name: "description",
-        content: "دخول فريق مركز صبري لخدمة الزيوت لإدارة العملاء والمركبات وسجلات تغيير الزيت والتذكيرات.",
+        content: "دخول فريق مركز Sabri Oil Services لإدارة العملاء والمركبات وسجلات تغيير الزيت والتذكيرات.",
       },
-      { property: "og:title", content: "صبري لخدمة الزيوت — نظام إدارة المركز" },
+      { property: "og:title", content: "Sabri Oil Services — نظام إدارة المركز" },
       { property: "og:description", content: "إدارة احترافية لخدمات تغيير الزيت والصيانة الدورية." },
     ],
   }),
@@ -80,20 +80,12 @@ function AuthPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
-      <div className="carbon-panel absolute inset-0 opacity-95" />
-      <div className="red-gradient absolute -top-40 size-[420px] rounded-full opacity-25 blur-3xl ltr:-left-32 rtl:-right-32" />
 
-      <div className="stat-rise relative z-10 w-full max-w-md">
-        <div className="mb-10 text-center">
-          <div className="relative mx-auto mb-6 flex size-48 items-center justify-center">
-            <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/20 via-white/5 to-primary/10 blur-2xl" aria-hidden />
-            <span className="absolute -inset-3 rounded-full border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] shadow-2xl backdrop-blur-md" aria-hidden />
-            <span className="absolute -inset-1 rounded-full border border-primary/40" aria-hidden />
-            <span className="absolute inset-0 rounded-full border border-white/20" aria-hidden />
-            <BrandLogo className="relative z-10 size-36 rounded-full object-cover" />
-          </div>
-          <h1 className="font-display text-5xl font-bold tracking-tight text-white">{t("appName")}</h1>
-          <p className="mt-3 text-sm font-medium text-white/60">{t("tagline")}</p>
+      <div className="relative z-10 w-full max-w-md">
+        <div className="mb-8 text-center">
+          <BrandLogo className="mx-auto mb-6 size-52" glow={false} />
+          <h1 className="font-display text-4xl font-black text-foreground">{t("appName")}</h1>
+          <p className="mt-3 text-sm font-medium text-muted-foreground">{t("tagline")}</p>
         </div>
 
 
@@ -115,7 +107,7 @@ function AuthPage() {
                 <Label>{t("password")}</Label>
                 <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
               </div>
-              <Button className="w-full glow-red" onClick={signIn} disabled={loading}>
+              <Button className="w-full" onClick={signIn} disabled={loading}>
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
                 {t("login")}
               </Button>
@@ -138,7 +130,7 @@ function AuthPage() {
                   <Label>{t("password")}</Label>
                   <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" />
                 </div>
-                <Button className="w-full glow-red" onClick={signUp} disabled={loading}>
+                <Button className="w-full" onClick={signUp} disabled={loading}>
                   {loading ? <Loader2 className="size-4 animate-spin" /> : null}
                   {t("signup")}
                 </Button>
@@ -149,7 +141,7 @@ function AuthPage() {
 
 
         <button
-          className="mx-auto mt-6 block text-xs text-white/40 transition-colors hover:text-white"
+          className="mx-auto mt-6 block text-xs text-muted-foreground transition-colors hover:text-foreground"
           onClick={() => setLang(lang === "ar" ? "en" : "ar")}
         >
           {lang === "ar" ? "English" : "العربية"}

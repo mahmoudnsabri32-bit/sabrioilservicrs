@@ -5,7 +5,6 @@ import { printElement } from "@/lib/print";
 import { useI18n } from "@/lib/i18n";
 import { formatNumber, type GarageSettings, type NextService } from "@/lib/service-status";
 import { QrCode } from "@/components/QrCode";
-import logoAsset from "@/assets/sabri-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,7 +37,7 @@ export function ServiceSticker({ data }: { data: StickerData }) {
   return (
     <div className="print-sticker">
       <div className="ps-head">
-        <img src={logoAsset.url} alt="" className="ps-logo" />
+        <img src="/logo.png" alt="" className="ps-logo" />
         <div className="ps-head-txt">
           <p className="ps-garage">{s?.name || t("appName")}</p>
           <p className="ps-tag">{s?.phone || s?.whatsapp || ""}</p>
@@ -69,22 +68,20 @@ export function ServiceSticker({ data }: { data: StickerData }) {
             {formatNumber(data.lastMileage ?? data.mileage)} {t("km")}
           </b>
         </div>
-        <div className="ps-row ps-hl">
-          <span>{t("nextService")}</span>
-          <b dir="ltr">
-            {data.next.nextKm ? formatNumber(data.next.nextKm) : "—"} {t("km")}
-          </b>
-        </div>
-        <div className="ps-row ps-hl">
-          <span>{t("estimatedNext")}</span>
-          <b>{data.next.nextDate ?? "—"}</b>
-        </div>
         <div className="ps-row">
           <span>{t("oilBrand")}</span>
           <b>
             {data.oilBrand || "—"} {data.oilViscosity ?? ""}
           </b>
         </div>
+      </div>
+
+      <div className="ps-next">
+        <span>{t("nextService")}</span>
+        <b dir="rtl">
+          <bdi dir="ltr">{data.next.nextKm ? formatNumber(data.next.nextKm) : "—"}</bdi> {t("km")}
+        </b>
+        {data.next.nextDate ? <b>{data.next.nextDate}</b> : null}
       </div>
 
       <div className="ps-foot">

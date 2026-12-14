@@ -11,10 +11,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/customers")({
   head: () => ({
     meta: [
-      { title: "العملاء | صبري لخدمة الزيوت" },
+      { title: "العملاء | Sabri Oil Services" },
       { name: "description", content: "إدارة بيانات عملاء المركز: الأسماء، الجوال، واتساب والملاحظات." },
-      { property: "og:title", content: "العملاء | صبري لخدمة الزيوت" },
-      { property: "og:description", content: "قاعدة بيانات كاملة لعملاء مركز صبري لخدمة الزيوت." },
+      { property: "og:title", content: "العملاء | Sabri Oil Services" },
+      { property: "og:description", content: "قاعدة بيانات كاملة لعملاء مركز Sabri Oil Services." },
     ],
   }),
   component: CustomersPage,

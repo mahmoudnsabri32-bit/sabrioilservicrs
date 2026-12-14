@@ -1,5 +1,5 @@
 /** طباعة عنصر محدد داخل إطار مستقل حتى تعمل الطباعة من داخل المعاينة */
-export function printElement(el: HTMLElement | null, title = "Sabri Oil Service") {
+export function printElement(el: HTMLElement | null, title = "Sabri Oil Services") {
   if (!el) return;
 
   const styles = Array.from(

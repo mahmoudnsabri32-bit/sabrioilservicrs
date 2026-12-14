@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({
     meta: [
-      { title: "التقارير | صبري لخدمة الزيوت" },
+      { title: "التقارير | Sabri Oil Services" },
       { name: "description", content: "تقارير يومية وأسبوعية وشهرية لأداء المركز مع تصدير البيانات." },
-      { property: "og:title", content: "التقارير | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "التقارير | Sabri Oil Services" },
       { property: "og:description", content: "تحليل الخدمات، أكثر الزيوت استخداماً وأنشط العملاء." },
     ],
   }),

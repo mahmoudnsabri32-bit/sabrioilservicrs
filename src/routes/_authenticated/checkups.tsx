@@ -13,9 +13,9 @@ import { useQueryClient } from "@tanstack/react-query";
 export const Route = createFileRoute("/_authenticated/checkups")({
   head: () => ({
     meta: [
-      { title: "الفحص الدوري | صبري لخدمة الزيوت" },
+      { title: "الفحص الدوري | Sabri Oil Services" },
       { name: "description", content: "العملاء المستحقين للفحص الدوري في منتصف المدة بين الصيانتين." },
-      { property: "og:title", content: "الفحص الدوري | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "الفحص الدوري | Sabri Oil Services" },
       { property: "og:description", content: "قائمة العملاء المستحقين للفحص الدوري مع رسالة واتساب جاهزة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -70,7 +70,7 @@ function CheckupsPage() {
   }
 
   function send(row: (typeof rows)[number]) {
-    const msg = buildCheckupMessage(row.vehicle.customers?.full_name ?? "", settings?.name || "صبري لخدمة الزيوت");
+    const msg = buildCheckupMessage(row.vehicle.customers?.full_name ?? "", settings?.name || "Sabri Oil Services");
     const link = whatsappLink(row.vehicle.customers?.whatsapp || row.vehicle.customers?.mobile, msg);
     if (!link) { toast.error("لا يوجد رقم هاتف لهذا الزبون"); return; }
     window.open(link, "_blank", "noopener");

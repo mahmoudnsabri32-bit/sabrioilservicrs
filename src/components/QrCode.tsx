@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import QRCode from "qrcode";
-import logoAsset from "@/assets/sabri-logo.png.asset.json";
 
 type Props = {
   value: string;
@@ -108,7 +107,7 @@ export function QrCode({ value, size = 160, className, dark = "#0b0b0d", logo = 
         const h = ratio >= 1 ? s / ratio : s;
         ctx.drawImage(img, x + (s - w) / 2, x + (s - h) / 2, w, h);
       };
-      img.src = logoAsset.url;
+      img.src = "/logo.png";
     }
 
     return () => {
