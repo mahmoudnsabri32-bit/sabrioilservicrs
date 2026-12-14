@@ -75,10 +75,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "صبري لخدمة الزيوت | Sabri Oil Service" },
+      { title: "Sabri Oil Services" },
       {
         name: "description",
-        content: "نظام إدارة مركز صبري لخدمة الزيوت: العملاء، المركبات، سجل تغيير الزيت والتذكيرات.",
+        content: "نظام إدارة مركز Sabri Oil Services: العملاء، المركبات، سجل تغيير الزيت والتذكيرات.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,11 +101,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const themeScript = `try{var t=localStorage.getItem('sabri-theme');if(t!=='light'){document.documentElement.classList.add('dark')}var l=localStorage.getItem('sabri-lang')||'ar';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem('sabri-theme');if(t==='dark'){document.documentElement.classList.add('dark')}var l=localStorage.getItem('sabri-lang')||'ar';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';}catch(e){}`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className="dark">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>

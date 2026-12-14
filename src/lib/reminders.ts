@@ -18,7 +18,7 @@ export function buildReminderMessage(
   const template = settings?.reminder_template?.trim() || DEFAULT_REMINDER_TEMPLATE;
   const map: Record<string, string> = {
     "{customer}": target.customerName || "-",
-    "{garage}": settings?.name || "صبري لخدمة الزيوت",
+    "{garage}": settings?.name || "Sabri Oil Services",
     "{vehicle}": `${target.vehicle.brand} ${target.vehicle.model}`.trim(),
     "{plate}": target.vehicle.plate,
     "{date}": target.next.nextDate ?? "-",
@@ -67,7 +67,7 @@ export function buildWelcomeMessage(input: {
   const template = input.settings?.welcome_template?.trim() || DEFAULT_WELCOME_TEMPLATE;
   const map: Record<string, string> = {
     "{customer}": input.customerName || "",
-    "{garage}": input.settings?.name || "صبري لخدمة الزيوت",
+    "{garage}": input.settings?.name || "Sabri Oil Services",
     "{vehicle}": input.vehicleLabel || "",
     "{plate}": input.plate || "",
     "{link}": input.cardUrl || "",

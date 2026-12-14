@@ -13,12 +13,12 @@ import { useQueryClient } from "@tanstack/react-query";
 export const Route = createFileRoute("/_authenticated/reminders")({
   head: () => ({
     meta: [
-      { title: "التنبيهات | صبري لخدمة الزيوت" },
+      { title: "التنبيهات | Sabri Oil Services" },
       {
         name: "description",
         content: "تنبيه تلقائي قبل الموعد التقديري لتغيير الزيت مع إرسال رسالة واتساب جاهزة للعميل.",
       },
-      { property: "og:title", content: "التنبيهات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "التنبيهات | Sabri Oil Services" },
       { property: "og:description", content: "متابعة العملاء الذين اقترب موعد صيانتهم وإرسال تذكير واتساب." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -8,10 +8,10 @@ export function BrandLogo({ className, glow = true }: { className?: string; glow
       {glow ? (
         <span className="red-gradient absolute inset-0 scale-125 rounded-[28%] opacity-30 blur-2xl" aria-hidden />
       ) : null}
-      <span className="relative flex size-full items-center justify-center overflow-hidden rounded-[26%] border border-primary/30 bg-[#f4f4f5] p-[10%] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)]">
+      <span className="relative flex size-full items-center justify-center overflow-hidden rounded-[26%] border border-[#d9ccb3] bg-[#f2eadb] p-[8%]">
         <img
           src={logoAsset.url}
-          alt="Sabri Oil Service"
+          alt="Sabri Oil Services"
           className="size-full object-contain"
           loading="eager"
         />

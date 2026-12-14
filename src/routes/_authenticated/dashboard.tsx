@@ -17,6 +17,7 @@ import {
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
 import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { checkupDate, isCheckupDue } from "@/lib/checkup";
@@ -35,9 +36,9 @@ const quickLinks = [
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "لوحة التحكم | صبري لخدمة الزيوت" },
+      { title: "لوحة التحكم | Sabri Oil Services" },
       { name: "description", content: "إحصائيات المركز: العملاء، المركبات، خدمات اليوم والتذكيرات المستحقة." },
-      { property: "og:title", content: "لوحة التحكم | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "لوحة التحكم | Sabri Oil Services" },
       { property: "og:description", content: "متابعة فورية لتغييرات الزيت المستحقة والمتأخرة." },
     ],
   }),
@@ -97,14 +98,17 @@ function Dashboard() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-6">
-      <section className="glass-panel relative overflow-hidden rounded-[2rem] p-6 lg:p-10">
-        <div className="red-gradient pointer-events-none absolute -top-28 size-72 rounded-full opacity-20 blur-3xl ltr:-right-20 rtl:-left-20" />
-        <div className="red-gradient pointer-events-none absolute -bottom-32 size-64 rounded-full opacity-10 blur-3xl ltr:-left-24 rtl:-right-24" />
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Sabri Oil Service</p>
-        <h1 className="font-display gold-text mt-2 text-4xl font-extrabold lg:text-5xl">{t("dashboard")}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t("tagline")}</p>
+      <section className="glass-panel relative overflow-hidden rounded-3xl p-6 lg:p-8">
+        <div className="gear-edge absolute inset-x-0 top-0" aria-hidden />
+        <div className="flex items-center gap-4">
+          <BrandLogo className="size-16" glow={false} />
+          <div>
+            <h1 className="font-display text-3xl font-black lg:text-4xl">{t("appName")}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{t("tagline")}</p>
+          </div>
+        </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-7">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {quickLinks.map((item) => (
             <Link
               key={item.to}
@@ -145,7 +149,6 @@ function Dashboard() {
             )}
             style={{ animationDelay: `${i * 60}ms` }}
           >
-            <div className="red-gradient pointer-events-none absolute -top-10 size-24 rounded-full opacity-[0.12] blur-2xl ltr:-right-6 rtl:-left-6" />
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{t(s.key)}</span>
               <s.icon className={cn("size-5 transition-transform duration-300 group-hover:scale-110", s.tone)} />

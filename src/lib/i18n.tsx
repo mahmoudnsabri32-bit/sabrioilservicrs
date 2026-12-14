@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 export type Lang = "ar" | "en";
 
 const dict = {
-  appName: { ar: "صبري لخدمة الزيوت", en: "Sabri Oil Service" },
+  appName: { ar: "Sabri Oil Services", en: "Sabri Oil Services" },
   tagline: { ar: "خدمة تغيير الزيت والصيانة الاحترافية", en: "Premium oil change & maintenance" },
   login: { ar: "تسجيل الدخول", en: "Sign in" },
   signup: { ar: "إنشاء حساب", en: "Create account" },

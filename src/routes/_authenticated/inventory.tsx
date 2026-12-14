@@ -25,9 +25,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/inventory")({
   head: () => ({
     meta: [
-      { title: "المخزون | صبري لخدمة الزيوت" },
+      { title: "المخزون | Sabri Oil Services" },
       { name: "description", content: "إدارة مخزون الزيوت والفلاتر مع خصم تلقائي عند الخدمة وتنبيه عند نفاد الكمية." },
-      { property: "og:title", content: "المخزون | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "المخزون | Sabri Oil Services" },
       { property: "og:description", content: "تتبع كميات الزيوت والفلاتر وتنبيهات المخزون المنخفض." },
     ],
   }),

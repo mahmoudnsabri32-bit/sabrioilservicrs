@@ -6,16 +6,16 @@
 
 /*
  * Sabri Oil Service — luxury automotive design system.
- * Black / Red / White. All colors are oklch semantic tokens.
+ * Workshop paper, ink black and wrench red, taken from the logo.
  */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 2px);
+  --radius-3xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -58,86 +58,88 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.16 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.55 0.215 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: oklch(0.18 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.95 0.025 27);
-  --accent-foreground: oklch(0.45 0.18 27);
-  --destructive: oklch(0.55 0.2 27.5);
-  --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.62 0.16 152);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.75 0.15 70);
-  --warning-foreground: oklch(0.18 0.02 70);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.55 0.215 27);
-  --chart-1: oklch(0.55 0.215 27);
-  --chart-2: oklch(0.3 0 0);
-  --chart-3: oklch(0.7 0.13 27);
-  --chart-4: oklch(0.62 0.16 152);
-  --chart-5: oklch(0.65 0 0);
-  --sidebar: oklch(0.14 0 0);
-  --sidebar-foreground: oklch(0.93 0 0);
-  --sidebar-primary: oklch(0.58 0.22 27);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.22 0 0);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.26 0 0);
-  --sidebar-ring: oklch(0.58 0.22 27);
-
-  --gradient-carbon: linear-gradient(150deg, oklch(0.19 0 0), oklch(0.1 0 0));
-  --gradient-red: linear-gradient(120deg, oklch(0.62 0.23 27), oklch(0.45 0.18 25));
-  --shadow-lux: 0 24px 60px -28px oklch(0 0 0 / 0.45);
-  --shadow-red: 0 18px 40px -20px oklch(0.55 0.215 27 / 0.55);
+  --background: #f2eadb;
+  --foreground: #191613;
+  --card: #fffaf0;
+  --popover: #fffaf0;
+  --primary: #b51f1f;
+  --secondary: #e9dfcc;
+  --muted: #ece3d1;
+  --accent: #f3dcd2;
+  --destructive: #b51f1f;
+  --success: #2f7a4a;
+  --warning: #c98a12;
+  --border: #d9ccb3;
+  --input: #cdbe9f;
+  --ring: #b51f1f;
+  --sidebar: #171412;
+  --card-foreground: #191613;
+  --popover-foreground: #191613;
+  --primary-foreground: #fffaf0;
+  --secondary-foreground: #191613;
+  --muted-foreground: #6b6154;
+  --accent-foreground: #8c1515;
+  --destructive-foreground: #fffaf0;
+  --success-foreground: #fffaf0;
+  --warning-foreground: #191613;
+  --chart-1: #b51f1f;
+  --chart-2: #191613;
+  --chart-3: #d9745f;
+  --chart-4: #2f7a4a;
+  --chart-5: #8d8272;
+  --sidebar-foreground: #f2eadb;
+  --sidebar-primary: #c62626;
+  --sidebar-primary-foreground: #fffaf0;
+  --sidebar-accent: #2a2521;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: #332d27;
+  --sidebar-ring: #c62626;
+  --radius: 0.5rem;
+  --gradient-carbon: linear-gradient(#171412, #171412);
+  --gradient-red: linear-gradient(var(--primary), var(--primary));
+  --shadow-lux: 0 1px 2px rgb(25 22 19 / 0.08);
+  --shadow-red: 0 0 0 1px var(--primary);
 }
 
 .dark {
-  --background: oklch(0.115 0 0);
-  --foreground: oklch(0.97 0 0);
-  --card: oklch(0.165 0 0);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.165 0 0);
-  --popover-foreground: oklch(0.97 0 0);
-  --primary: oklch(0.63 0.23 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.23 0 0);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.3 0.07 27);
-  --accent-foreground: oklch(0.88 0.1 27);
-  --destructive: oklch(0.6 0.2 27.5);
-  --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.72 0.15 152);
-  --success-foreground: oklch(0.13 0 0);
-  --warning: oklch(0.8 0.15 72);
-  --warning-foreground: oklch(0.15 0.02 70);
-  --border: oklch(0.26 0 0);
-  --input: oklch(0.26 0 0);
-  --ring: oklch(0.63 0.23 27);
-  --sidebar: oklch(0.09 0 0);
-  --sidebar-foreground: oklch(0.93 0 0);
-  --sidebar-primary: oklch(0.63 0.23 27);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.19 0 0);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.23 0 0);
-  --sidebar-ring: oklch(0.63 0.23 27);
-  --shadow-lux: 0 24px 60px -28px oklch(0 0 0 / 0.8);
-  --shadow-red: 0 18px 44px -20px oklch(0.63 0.23 27 / 0.45);
+  --background: #141110;
+  --foreground: #f2eadb;
+  --card: #1f1b18;
+  --popover: #1f1b18;
+  --primary: #e0463c;
+  --secondary: #2c2621;
+  --muted: #29241f;
+  --accent: #3d201c;
+  --destructive: #e0463c;
+  --success: #62b37e;
+  --warning: #e0a93a;
+  --border: #3a332c;
+  --input: #453d34;
+  --ring: #e0463c;
+  --sidebar: #171412;
+  --card-foreground: #f2eadb;
+  --popover-foreground: #f2eadb;
+  --primary-foreground: #fffaf0;
+  --secondary-foreground: #f2eadb;
+  --muted-foreground: #b0a593;
+  --accent-foreground: #f4b3a8;
+  --destructive-foreground: #fffaf0;
+  --success-foreground: #141110;
+  --warning-foreground: #191613;
+  --chart-1: #e0463c;
+  --chart-2: #f2eadb;
+  --chart-3: #d9745f;
+  --chart-4: #2f7a4a;
+  --chart-5: #8d8272;
+  --sidebar-foreground: #f2eadb;
+  --sidebar-primary: #c62626;
+  --sidebar-primary-foreground: #fffaf0;
+  --sidebar-accent: #2a2521;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: #332d27;
+  --sidebar-ring: #c62626;
+  --shadow-lux: 0 1px 2px rgb(0 0 0 / 0.5);
 }
-
 
 @layer base {
   * {
@@ -167,30 +169,28 @@
 }
 
 @utility glass-panel {
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  border: 1px solid color-mix(in oklab, var(--primary) 16%, var(--border));
+  background: var(--card);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-lux);
-  backdrop-filter: blur(18px) saturate(140%);
 }
 
 @utility gold-text {
-  background-image: var(--gradient-red);
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
 }
 
 @utility hover-lift {
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   &:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    border-color: var(--primary);
     box-shadow: var(--shadow-red);
   }
 }
 
+/* gear-tooth edge, taken from the logo */
+@utility gear-edge {
+  height: 7px;
+  background: repeating-linear-gradient(90deg, var(--primary) 0 12px, transparent 12px 20px);
+}
 
 @utility carbon-panel {
   background-image: var(--gradient-carbon);
@@ -206,20 +206,8 @@
 }
 
 @utility stat-rise {
-  animation: stat-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
 }
-
-@keyframes stat-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 
 @utility speed-line {
   position: relative;

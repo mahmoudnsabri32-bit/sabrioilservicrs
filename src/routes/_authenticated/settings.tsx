@@ -18,9 +18,9 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "الإعدادات | صبري لخدمة الزيوت" },
+      { title: "الإعدادات | Sabri Oil Services" },
       { name: "description", content: "بيانات المركز، الشعار، أنواع الزيوت والفلاتر وفترات الصيانة الافتراضية." },
-      { property: "og:title", content: "الإعدادات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "الإعدادات | Sabri Oil Services" },
       { property: "og:description", content: "تخصيص هوية المركز وإعدادات الصيانة الافتراضية." },
     ],
   }),

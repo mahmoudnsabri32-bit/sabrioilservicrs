@@ -40,10 +40,10 @@ const nav: { to: string; key: TKey; icon: typeof Car }[] = [
 ];
 
 export function useTheme() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   useEffect(() => {
     const stored = window.localStorage.getItem("sabri-theme");
-    const isDark = stored ? stored === "dark" : true;
+    const isDark = stored === "dark";
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }, []);
@@ -109,7 +109,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
 
-        <nav className="flex-1 space-y-1 px-3 py-5">
+        <div className="gear-edge shrink-0" aria-hidden />
+
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
           {nav.map(({ to, key, icon: Icon }) => {
             const active = pathname.startsWith(to);
             return (

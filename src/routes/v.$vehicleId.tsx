@@ -10,9 +10,9 @@ export const Route = createFileRoute("/v/$vehicleId")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "بطاقة خدمة المركبة | صبري لخدمة الزيوت" },
+      { title: "بطاقة خدمة المركبة | Sabri Oil Services" },
       { name: "description", content: "بطاقة خدمة رقمية تعرض بيانات العميل وسجل تغيير الزيت وموعد الصيانة القادم." },
-      { property: "og:title", content: "بطاقة خدمة المركبة | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "بطاقة خدمة المركبة | Sabri Oil Services" },
       { property: "og:description", content: "امسح رمز QR لمعرفة سجل الخدمات وموعد تغيير الزيت القادم لسيارتك." },
     ],
   }),
@@ -94,7 +94,7 @@ function PublicCard() {
             </div>
           </div>
           <h1 className="font-display gold-text text-2xl font-extrabold tracking-tight">
-            {data?.garage?.name || "صبري لخدمة الزيوت"}
+            {data?.garage?.name || "Sabri Oil Services"}
           </h1>
           <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">Digital Service Card</p>
           {vehicle ? (

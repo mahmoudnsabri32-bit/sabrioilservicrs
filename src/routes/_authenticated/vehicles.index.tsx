@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/vehicles/")({
   head: () => ({
     meta: [
-      { title: "المركبات | صبري لخدمة الزيوت" },
+      { title: "المركبات | Sabri Oil Services" },
       { name: "description", content: "سجل مركبات العملاء مع حالة تغيير الزيت وتذكيرات الصيانة." },
-      { property: "og:title", content: "المركبات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "المركبات | Sabri Oil Services" },
       { property: "og:description", content: "متابعة كل مركبة، عدادها، وموعد تغيير الزيت القادم." },
     ],
   }),
