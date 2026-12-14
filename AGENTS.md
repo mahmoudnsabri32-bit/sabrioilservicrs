@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep home-screen support manifest-only, without an app-shell service worker, so previews and existing data workflows remain uncached.
+- Keep the service sticker and its preview on the same fixed 60×90 mm CSS layout, including cloned QR images, so browser printing matches the preview.

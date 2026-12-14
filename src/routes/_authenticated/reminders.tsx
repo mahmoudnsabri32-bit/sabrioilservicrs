@@ -147,7 +147,7 @@ function RemindersPage() {
                       </>
                     )}
                   </span>
-                  <Button size="sm" className="glow-red" onClick={() => void send(row)} disabled={!hasPhone}>
+                  <Button size="sm" className="" onClick={() => void send(row)} disabled={!hasPhone}>
                     {hasPhone ? <MessageCircle className="size-4" /> : <PhoneOff className="size-4" />}
                     {t("sendWhatsapp")}
                   </Button>
