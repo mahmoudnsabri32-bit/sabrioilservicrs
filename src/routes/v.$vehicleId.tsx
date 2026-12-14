@@ -1,10 +1,11 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, Car, Gauge, MapPin, Phone, ShieldCheck, User, Wrench } from "lucide-react";
+import { CalendarClock, Car, Gauge, MapPin, MessageCircle, Phone, ShieldCheck, User, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { computeNext, formatNumber, type Service, type Vehicle } from "@/lib/service-status";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/BrandLogo";
+import { whatsappLink } from "@/lib/reminders";
 
 export const Route = createFileRoute("/v/$vehicleId")({
   ssr: false,
@@ -81,25 +82,18 @@ function PublicCard() {
 
   return (
     <div className="relative min-h-screen bg-background px-4 pb-16 pt-8">
-      <div className="carbon-panel absolute inset-0" />
-      <div className="red-gradient absolute -top-40 left-1/2 size-[26rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl" />
-      <div className="red-gradient absolute bottom-0 right-0 size-72 rounded-full opacity-10 blur-3xl" />
+      <div className="carbon-panel absolute inset-x-0 top-0 h-[23rem] rounded-b-[2.5rem]" />
 
       <main className="relative z-10 mx-auto w-full max-w-md space-y-5">
-        <header className="glass-panel relative overflow-hidden rounded-3xl p-6 text-center">
-          <div className="red-gradient absolute inset-x-0 top-0 h-1" />
-          <div className="mx-auto mb-3 flex justify-center">
-            <div className="rounded-full border border-primary/25 bg-background/50 p-2">
-              <BrandLogo className="size-20" />
-            </div>
-          </div>
-          <h1 className="font-display gold-text text-2xl font-extrabold tracking-tight">
+        <header className="text-center text-white">
+          <BrandLogo className="mx-auto mb-4 size-36" glow={false} />
+          <h1 className="font-display text-2xl font-black">
             {data?.garage?.name || "Sabri Oil Services"}
           </h1>
-          <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">Digital Service Card</p>
+          <p className="mt-1 text-sm text-white/60">بطاقة خدمة سيارتك</p>
           {vehicle ? (
-            <div className={cn("mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold", accent.chip, accent.text)}>
-              <span className="size-1.5 rounded-full bg-current" />
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-neutral-900">
+              <span className={cn("size-2 rounded-full bg-current", accent.text)} />
               {statusText[next.status]}
             </div>
           ) : null}
@@ -129,9 +123,8 @@ function PublicCard() {
                   <Car className="size-6 text-primary" />
                 </div>
               </div>
-              <div className="relative mt-4 inline-flex items-center gap-2 rounded-xl border border-border/70 bg-background/60 px-3 py-2">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground">Plate</span>
-                <span className="font-mono text-lg font-bold tracking-widest" dir="ltr">
+              <div className="relative mt-4 rounded-lg border-2 border-foreground py-2 text-center">
+                <span className="font-mono text-2xl font-black tracking-widest" dir="ltr">
                   {vehicle.plate}
                 </span>
               </div>
@@ -267,21 +260,27 @@ function PublicCard() {
             </section>
 
             {/* Actions */}
-            <section className="sticky bottom-4 grid grid-cols-2 gap-3">
-              <a
-                href={`tel:${data?.garage?.phone ?? ""}`}
-                className="glass-panel hover-lift flex items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold"
-              >
-                <Phone className="size-4 text-primary" /> اتصل بنا
-              </a>
-              <a
-                href={data?.garage?.maps_url || "#"}
-                target="_blank"
-                rel="noreferrer"
-                className="glass-panel hover-lift flex items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold"
-              >
-                <MapPin className="size-4 text-primary" /> الموقع
-              </a>
+            <section className="flex gap-3 whitespace-nowrap">
+              {data?.garage?.whatsapp ? (
+                <a
+                  href={whatsappLink(data.garage.whatsapp, "مرحباً، بدي أحجز موعد صيانة") ?? undefined}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="red-gradient flex flex-1 items-center justify-center gap-2 rounded-2xl p-4 text-sm font-bold text-primary-foreground shadow-lg"
+                >
+                  <MessageCircle className="size-4" /> احجز واتساب
+                </a>
+              ) : null}
+              {data?.garage?.phone ? (
+                <a href={`tel:${data.garage.phone}`} className="glass-panel hover-lift flex flex-1 items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold">
+                  <Phone className="size-4 text-primary" /> اتصل
+                </a>
+              ) : null}
+              {data?.garage?.maps_url ? (
+                <a href={data.garage.maps_url} target="_blank" rel="noreferrer" className="glass-panel hover-lift flex flex-1 items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold">
+                  <MapPin className="size-4 text-primary" /> الموقع
+                </a>
+              ) : null}
             </section>
 
             {data?.garage?.address ? (
