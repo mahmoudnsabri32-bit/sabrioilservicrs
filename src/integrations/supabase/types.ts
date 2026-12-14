@@ -23,6 +23,7 @@ export type Database = {
           notes: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -59,6 +60,7 @@ export type Database = {
           welcome_template: string | null
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           default_interval_km?: number
@@ -107,6 +109,7 @@ export type Database = {
           unit: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -137,6 +140,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -158,6 +162,7 @@ export type Database = {
           sent_at: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           due_date?: string | null
@@ -213,6 +218,7 @@ export type Database = {
           transmission_oil: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           air_filter?: string
           air_filter_changed?: boolean
@@ -285,6 +291,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -313,6 +320,7 @@ export type Database = {
           vin: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_at?: string
@@ -358,7 +366,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      account_exists: { Args: never; Returns: boolean }
+      account_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
