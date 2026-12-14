@@ -68,22 +68,20 @@ export function ServiceSticker({ data }: { data: StickerData }) {
             {formatNumber(data.lastMileage ?? data.mileage)} {t("km")}
           </b>
         </div>
-        <div className="ps-row ps-hl">
-          <span>{t("nextService")}</span>
-          <b dir="ltr">
-            {data.next.nextKm ? formatNumber(data.next.nextKm) : "—"} {t("km")}
-          </b>
-        </div>
-        <div className="ps-row ps-hl">
-          <span>{t("estimatedNext")}</span>
-          <b>{data.next.nextDate ?? "—"}</b>
-        </div>
         <div className="ps-row">
           <span>{t("oilBrand")}</span>
           <b>
             {data.oilBrand || "—"} {data.oilViscosity ?? ""}
           </b>
         </div>
+      </div>
+
+      <div className="ps-next">
+        <span>{t("nextService")}</span>
+        <b dir="rtl">
+          <bdi dir="ltr">{data.next.nextKm ? formatNumber(data.next.nextKm) : "—"}</bdi> {t("km")}
+        </b>
+        {data.next.nextDate ? <b>{data.next.nextDate}</b> : null}
       </div>
 
       <div className="ps-foot">

@@ -392,6 +392,43 @@
     color: #aaa;
   }
 
+  /* Sticker refresh: large logo, dark "next service" block */
+  .print-sticker { border: 0.3mm solid #191613; border-radius: 4mm; padding: 2.6mm 3.2mm 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-sticker::before { display: none; }
+  .ps-head { margin-top: 0; }
+  .ps-logo { width: 15mm; height: 15mm; }
+  .ps-garage { font-size: 9.5pt; font-weight: 900; }
+  .ps-tag { font-size: 8pt; text-align: start; unicode-bidi: plaintext; }
+  .ps-id { margin-top: 1mm; padding-top: 1mm; border-top: 0.5mm solid #b51f1f; }
+  .ps-customer { font-size: 9pt; }
+  .ps-plate { margin-top: 0.6mm; }
+  .ps-qr { margin-top: 1.2mm; border: 0; padding: 0; }
+  .ps-scan { margin-top: 0.4mm; font-size: 6.5pt; color: #191613; font-weight: 700; }
+  .ps-rows { margin-top: 1.2mm; gap: 0.4mm; }
+  .ps-row { padding: 0.4mm 1.6mm; background: transparent; }
+  .ps-next { margin-top: 1mm; width: 100%; border-radius: 2mm; background: #191613; color: #fff; padding: 1mm 2mm; }
+  .ps-next span { display: block; font-size: 6.5pt; }
+  .ps-next b { display: block; font-size: 10pt; font-weight: 900; direction: ltr; }
+  .ps-foot { border-top: 0; }
+
+  /* keep everything inside 60×90mm */
+  .print-sticker { padding: 2mm 3mm 1.4mm; line-height: 1.25; }
+  .print-sticker p { margin: 0; line-height: 1.2; }
+  .ps-logo { width: 12.5mm; height: 12.5mm; }
+  .print-sticker .ps-id { margin-top: 0.6mm; padding-top: 0.6mm; }
+  .print-sticker .ps-plate { margin-top: 0.4mm; padding: 0 3mm; font-size: 10pt; }
+  .print-sticker .ps-qr { margin-top: 0.8mm; }
+  .print-sticker .ps-qr canvas { width: 25mm !important; height: 25mm !important; }
+  .print-sticker .ps-scan { margin-top: 0; }
+  .print-sticker .ps-rows { margin-top: 0.6mm; gap: 0; }
+  .print-sticker .ps-row { padding: 0 1mm; }
+  .print-sticker .ps-next { margin-top: 0.8mm; padding: 0.5mm 2mm; }
+  .print-sticker .ps-next b { font-size: 9.5pt; line-height: 1.2; }
+  .print-sticker .ps-foot { padding-top: 0.4mm; justify-content: center; }
+  .print-sticker .ps-addr { white-space: normal; text-align: center; font-size: 6pt; }
+  .print-sticker .ps-date { display: none; }
+  .print-sticker .ps-head { justify-content: center; }
+
 /* معاينة الستيكر على الشاشة */
 .sticker-preview {
   display: flex;
