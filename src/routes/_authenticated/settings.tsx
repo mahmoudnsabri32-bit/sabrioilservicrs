@@ -18,9 +18,11 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "الإعدادات | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "الإعدادات | Sabri Oil Services" },
       { name: "description", content: "بيانات المركز، الشعار، أنواع الزيوت والفلاتر وفترات الصيانة الافتراضية." },
-      { property: "og:title", content: "الإعدادات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "الإعدادات | Sabri Oil Services" },
       { property: "og:description", content: "تخصيص هوية المركز وإعدادات الصيانة الافتراضية." },
     ],
   }),
@@ -193,7 +195,7 @@ function SettingsPage() {
             onChange={(filter_brands) => setForm({ ...form, filter_brands })}
           />
 
-          <Button className="glow-red w-full" onClick={save} disabled={saving}>
+          <Button className=" w-full" onClick={save} disabled={saving}>
             {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
             {t("save")}
           </Button>

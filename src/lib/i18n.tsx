@@ -3,7 +3,17 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 export type Lang = "ar" | "en";
 
 const dict = {
-  appName: { ar: "صبري لخدمة الزيوت", en: "Sabri Oil Service" },
+  appName: { ar: "Sabri Oil Services", en: "Sabri Oil Services" },
+  registerMaintenance: { ar: "تسجيل صيانة", en: "Record maintenance" },
+  addCar: { ar: "إضافة سيارة", en: "Add vehicle" },
+  smartCardTitle: { ar: "بطاقة خدمة سيارتك", en: "Your vehicle service card" },
+  bookWhatsapp: { ar: "احجز واتساب", en: "Book via WhatsApp" },
+  bookingMessage: { ar: "مرحباً، أرغب بحجز موعد لصيانة سيارتي", en: "Hello, I would like to book a vehicle service" },
+  call: { ar: "اتصل", en: "Call" },
+  scanHint: { ar: "امسح الكود لعرض سجل الصيانة", en: "Scan for your service history" },
+  remainingKm: { ar: "كم متبقي", en: "km remaining" },
+  noServiceHistory: { ar: "لا يوجد سجل خدمة بعد", en: "No service history yet" },
+  serviceHealthy: { ar: "الصيانة سليمة", en: "Service up to date" },
   tagline: { ar: "خدمة تغيير الزيت والصيانة الاحترافية", en: "Premium oil change & maintenance" },
   login: { ar: "تسجيل الدخول", en: "Sign in" },
   signup: { ar: "إنشاء حساب", en: "Create account" },

@@ -12,9 +12,11 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/services")({
   head: () => ({
     meta: [
-      { title: "سجل الخدمات | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "سجل الخدمات | Sabri Oil Services" },
       { name: "description", content: "كل عمليات تغيير الزيت والفلاتر والسوائل المسجلة في المركز." },
-      { property: "og:title", content: "سجل الخدمات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "سجل الخدمات | Sabri Oil Services" },
       { property: "og:description", content: "أرشيف تفصيلي لكل خدمة صيانة نُفذت في المركز." },
     ],
   }),
@@ -47,7 +49,7 @@ function ServicesPage() {
         </div>
         <ServiceDialog
           trigger={
-            <Button className="glow-red">
+            <Button className="">
               <Plus className="size-4" />
               {t("addService")}
             </Button>

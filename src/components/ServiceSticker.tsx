@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { format } from "date-fns";
 import { Printer } from "lucide-react";
 import { printElement } from "@/lib/print";
 import { useI18n } from "@/lib/i18n";
@@ -56,28 +55,18 @@ export function ServiceSticker({ data }: { data: StickerData }) {
       <div className="ps-qr">
         <QrCode value={data.publicUrl} size={112} />
       </div>
-      <p className="ps-scan">امسح الكود لعرض سجل الصيانة</p>
+      <p className="ps-scan">{t("scanHint")}</p>
 
       <div className="ps-rows">
         <div className="ps-row">
           <span>{t("lastService")}</span>
-          <b>{data.lastDate ?? "—"}</b>
+          <b dir="ltr">{data.lastDate ?? "—"}</b>
         </div>
         <div className="ps-row">
           <span>{t("mileage")}</span>
           <b dir="ltr">
             {formatNumber(data.lastMileage ?? data.mileage)} {t("km")}
           </b>
-        </div>
-        <div className="ps-row ps-hl">
-          <span>{t("nextService")}</span>
-          <b dir="ltr">
-            {data.next.nextKm ? formatNumber(data.next.nextKm) : "—"} {t("km")}
-          </b>
-        </div>
-        <div className="ps-row ps-hl">
-          <span>{t("estimatedNext")}</span>
-          <b>{data.next.nextDate ?? "—"}</b>
         </div>
         <div className="ps-row">
           <span>{t("oilBrand")}</span>
@@ -87,12 +76,12 @@ export function ServiceSticker({ data }: { data: StickerData }) {
         </div>
       </div>
 
-      <div className="ps-foot">
-        <span className="ps-addr">{s?.address || ""}</span>
-        <span className="ps-date" dir="ltr">
-          {format(new Date(), "yyyy-MM-dd")}
-        </span>
+      <div className="ps-next">
+        <p>{t("nextService")}</p>
+        <b dir="ltr">{data.next.nextKm ? formatNumber(data.next.nextKm) : "—"} {t("km")}</b>
+        <span dir="ltr">{data.next.nextDate ?? "—"}</span>
       </div>
+      <div className="ps-foot"><span className="ps-addr">{s?.address || ""}</span></div>
     </div>
   );
 }
@@ -114,7 +103,7 @@ export function PrintPreviewDialog({ data, trigger }: { data: StickerData; trigg
           </div>
         </div>
         <p className="text-center text-xs text-muted-foreground">{t("stickerNote")}</p>
-        <Button className="glow-red w-full" onClick={() => printElement(ref.current)}>
+        <Button className="w-full" onClick={() => printElement(ref.current)}>
           <Printer className="size-4" />
           {t("printNow")}
         </Button>

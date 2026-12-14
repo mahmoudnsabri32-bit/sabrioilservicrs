@@ -16,9 +16,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/vehicles/$vehicleId")({
   head: () => ({
     meta: [
-      { title: "ملف المركبة | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "ملف المركبة | Sabri Oil Services" },
       { name: "description", content: "تفاصيل المركبة، سجل تغيير الزيت، رمز QR وبطاقة الخدمة القابلة للطباعة." },
-      { property: "og:title", content: "ملف المركبة | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "ملف المركبة | Sabri Oil Services" },
       { property: "og:description", content: "سجل صيانة كامل لكل مركبة مع تذكيرات تلقائية." },
     ],
   }),
@@ -95,7 +97,7 @@ function VehicleDetail() {
           <ServiceDialog
             vehicleId={vehicle.id}
             trigger={
-              <Button className="glow-red">
+              <Button className="">
                 <Plus className="size-4" />
                 {t("addService")}
               </Button>
@@ -119,7 +121,7 @@ function VehicleDetail() {
             />
             <span
               className={cn(
-                "absolute top-4 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur ltr:right-4 rtl:left-4",
+                "absolute top-4 rounded-full border px-3 py-1 text-xs font-semibold ltr:right-4 rtl:left-4",
                 statusTone[next.status],
               )}
             >
@@ -165,7 +167,7 @@ function VehicleDetail() {
               <QrIcon className="size-4 text-primary" />
               {t("qr")}
             </div>
-            <div className="red-gradient glow-red mx-auto w-fit rounded-3xl p-[2px]">
+            <div className="red-gradient  mx-auto w-fit rounded-3xl p-[2px]">
               <div className="rounded-[calc(1.5rem-1px)] bg-white p-3">
                 <QrCode value={publicUrl} size={170} />
               </div>

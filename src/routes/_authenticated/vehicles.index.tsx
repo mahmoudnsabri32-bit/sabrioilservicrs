@@ -13,9 +13,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/vehicles/")({
   head: () => ({
     meta: [
-      { title: "المركبات | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "المركبات | Sabri Oil Services" },
       { name: "description", content: "سجل مركبات العملاء مع حالة تغيير الزيت وتذكيرات الصيانة." },
-      { property: "og:title", content: "المركبات | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "المركبات | Sabri Oil Services" },
       { property: "og:description", content: "متابعة كل مركبة، عدادها، وموعد تغيير الزيت القادم." },
     ],
   }),
@@ -68,7 +70,7 @@ function VehiclesPage() {
         </div>
         <VehicleDialog
           trigger={
-            <Button className="glow-red">
+            <Button className="">
               <Plus className="size-4" />
               {t("addVehicle")}
             </Button>
@@ -92,7 +94,7 @@ function VehiclesPage() {
             key={v.id}
             to="/vehicles/$vehicleId"
             params={{ vehicleId: v.id }}
-            className="stat-rise surface-lux group overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
+            className="surface-lux group overflow-hidden rounded-2xl transition-all duration-300 hover:border-primary"
             style={{ animationDelay: `${i * 40}ms` }}
           >
             <div className="relative h-36 bg-secondary">
@@ -108,7 +110,7 @@ function VehiclesPage() {
               />
               <span
                 className={cn(
-                  "absolute top-3 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur ltr:right-3 rtl:left-3",
+                  "absolute top-3 rounded-full border px-3 py-1 text-xs font-semibold ltr:right-3 rtl:left-3",
                   statusTone[next.status],
                 )}
               >

@@ -12,9 +12,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({
     meta: [
-      { title: "التقارير | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "التقارير | Sabri Oil Services" },
       { name: "description", content: "تقارير يومية وأسبوعية وشهرية لأداء المركز مع تصدير البيانات." },
-      { property: "og:title", content: "التقارير | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "التقارير | Sabri Oil Services" },
       { property: "og:description", content: "تحليل الخدمات، أكثر الزيوت استخداماً وأنشط العملاء." },
     ],
   }),
@@ -101,7 +103,7 @@ function ReportsPage() {
             <Download className="size-4" />
             {t("exportExcel")}
           </Button>
-          <Button className="glow-red" onClick={() => window.print()}>
+          <Button className="" onClick={() => window.print()}>
             {t("exportPdf")}
           </Button>
         </div>
@@ -123,7 +125,7 @@ function ReportsPage() {
 
 function Stat({ icon: Icon, label, value }: { icon: typeof Droplets; label: string; value: number }) {
   return (
-    <div className="surface-lux stat-rise rounded-2xl p-5">
+    <div className="surface-lux rounded-2xl p-5">
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted-foreground">{label}</span>
         <Icon className="size-5 text-primary" />

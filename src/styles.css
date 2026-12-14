@@ -1,11 +1,11 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Sabri Oil Service — luxury automotive design system.
+ * Sabri Oil Services — modern automotive design system.
  * Black / Red / White. All colors are oklch semantic tokens.
  */
 
@@ -16,6 +16,10 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
+  --color-logo-badge: var(--logo-badge);
+  --color-logo-ring: var(--logo-ring);
+  --color-carbon-foreground: var(--carbon-foreground);
+  --color-overlay: var(--overlay);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -58,48 +62,56 @@
 }
 
 :root {
+  --logo-badge: oklch(1.0000000 0.0000000 89.87556);
+  --logo-ring: oklch(0.9198085 0.0074772 80.72038);
+  --carbon-foreground: oklch(1.0000000 0.0000000 89.87556);
+  --overlay: oklch(0.1940442 0.0062967 55.98710);
+  --print-ink: oklch(0.2025766 0.0075739 67.37852);
+  --print-primary: oklch(0.5000084 0.1847748 27.17197);
+  --print-muted: oklch(0.5129699 0.0112542 72.55802);
+  --print-border: oklch(0.9198085 0.0074772 80.72038);
   --radius: 1rem;
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.16 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.55 0.215 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: oklch(0.18 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.95 0.025 27);
-  --accent-foreground: oklch(0.45 0.18 27);
+  --background: oklch(0.9703582 0.0028665 84.55898);
+  --foreground: oklch(0.2025766 0.0075739 67.37852);
+  --card: oklch(1.0000000 0.0000000 89.87556);
+  --card-foreground: oklch(0.2025766 0.0075739 67.37852);
+  --popover: oklch(1.0000000 0.0000000 89.87556);
+  --popover-foreground: oklch(0.2025766 0.0075739 67.37852);
+  --primary: oklch(0.5000084 0.1847748 27.17197);
+  --primary-foreground: oklch(0.9862328 0.0142200 84.58260);
+  --secondary: oklch(0.9468094 0.0045584 78.29761);
+  --secondary-foreground: oklch(0.2025766 0.0075739 67.37852);
+  --muted: oklch(0.9528338 0.0045513 78.29773);
+  --muted-foreground: oklch(0.5129699 0.0112542 72.55802);
+  --accent: oklch(0.9483567 0.0196356 17.50435);
+  --accent-foreground: oklch(0.5000084 0.1847748 27.17197);
   --destructive: oklch(0.55 0.2 27.5);
   --destructive-foreground: oklch(0.99 0 0);
   --success: oklch(0.62 0.16 152);
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.75 0.15 70);
   --warning-foreground: oklch(0.18 0.02 70);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.55 0.215 27);
+  --border: oklch(0.9198085 0.0074772 80.72038);
+  --input: oklch(0.8744945 0.0092861 78.27706);
+  --ring: oklch(0.5000084 0.1847748 27.17197);
   --chart-1: oklch(0.55 0.215 27);
   --chart-2: oklch(0.3 0 0);
   --chart-3: oklch(0.7 0.13 27);
   --chart-4: oklch(0.62 0.16 152);
   --chart-5: oklch(0.65 0 0);
-  --sidebar: oklch(0.14 0 0);
-  --sidebar-foreground: oklch(0.93 0 0);
-  --sidebar-primary: oklch(0.58 0.22 27);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.22 0 0);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.26 0 0);
+  --sidebar: oklch(1.0000000 0.0000000 89.87556);
+  --sidebar-foreground: oklch(0.2025766 0.0075739 67.37852);
+  --sidebar-primary: oklch(0.5000084 0.1847748 27.17197);
+  --sidebar-primary-foreground: oklch(0.9862328 0.0142200 84.58260);
+  --sidebar-accent: oklch(0.9528338 0.0045513 78.29773);
+  --sidebar-accent-foreground: oklch(0.2025766 0.0075739 67.37852);
+  --sidebar-border: oklch(0.9198085 0.0074772 80.72038);
   --sidebar-ring: oklch(0.58 0.22 27);
 
-  --gradient-carbon: linear-gradient(150deg, oklch(0.19 0 0), oklch(0.1 0 0));
+  --gradient-carbon: linear-gradient(135deg, oklch(0.2481028 0.0095131 53.03571), oklch(0.1754628 0.0033225 17.47423));
   --gradient-red: linear-gradient(120deg, oklch(0.62 0.23 27), oklch(0.45 0.18 25));
-  --shadow-lux: 0 24px 60px -28px oklch(0 0 0 / 0.45);
-  --shadow-red: 0 18px 40px -20px oklch(0.55 0.215 27 / 0.55);
+  --shadow-lux: 0 1px 2px rgb(25 22 19 / .04), 0 12px 32px -20px rgb(25 22 19 / .22);
+  --shadow-red: var(--shadow-lux);
 }
 
 .dark {
@@ -135,7 +147,7 @@
   --sidebar-border: oklch(0.23 0 0);
   --sidebar-ring: oklch(0.63 0.23 27);
   --shadow-lux: 0 24px 60px -28px oklch(0 0 0 / 0.8);
-  --shadow-red: 0 18px 44px -20px oklch(0.63 0.23 27 / 0.45);
+  --shadow-red: var(--shadow-lux);
 }
 
 
@@ -156,7 +168,7 @@
   h3,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 }
 
@@ -167,59 +179,22 @@
 }
 
 @utility glass-panel {
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  border: 1px solid color-mix(in oklab, var(--primary) 16%, var(--border));
+  background: var(--card);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-lux);
-  backdrop-filter: blur(18px) saturate(140%);
 }
 
-@utility gold-text {
-  background-image: var(--gradient-red);
-  background-clip: text;
-  color: transparent;
-}
-
+@utility gold-text { color: var(--foreground); }
 @utility hover-lift {
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-  &:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-    box-shadow: var(--shadow-red);
-  }
+  transition: border-color 0.2s ease;
+  &:hover { border-color: var(--primary); }
 }
-
-
 @utility carbon-panel {
   background-image: var(--gradient-carbon);
-  color: oklch(0.97 0.002 260);
+  color: var(--carbon-foreground);
 }
-
-@utility red-gradient {
-  background-image: var(--gradient-red);
-}
-
-@utility glow-red {
-  box-shadow: var(--shadow-red);
-}
-
-@utility stat-rise {
-  animation: stat-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes stat-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
+@utility red-gradient { background: var(--primary); }
+.brand-badge { padding: 8px; }
 
 @utility speed-line {
   position: relative;
@@ -242,183 +217,52 @@
 }
 
 @media print {
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: #fff !important;
-    color: #0a0a0a !important;
-  }
-  @page {
-    size: 60mm 90mm;
-    margin: 0;
-  }
-  .print-card {
-    display: block !important;
-    box-shadow: none !important;
-  }
-  .sticker-preview .print-sticker {
-    transform: none !important;
-    margin-bottom: 0 !important;
-    box-shadow: none !important;
-  }
+  @page { size: 60mm 90mm; margin: 0; }
+  html, body { margin: 0; padding: 0; background: var(--logo-badge) !important; color: var(--print-ink) !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .print-card { display: block !important; box-shadow: none !important; }
+  body:has(.print-card) { width: 60mm; height: 90mm; overflow: hidden; }
+  body:has(.print-card) * { visibility: hidden; }
+  body:has(.print-card) .print-card, body:has(.print-card) .print-card * { visibility: visible; }
+  body:has(.print-card) .print-card { position: fixed; top: 0; left: 0; width: 60mm; height: 90mm; }
+  .sticker-preview .print-sticker { transform: none !important; margin: 0 !important; box-shadow: none !important; }
 }
 
-/* Modern stick-on service sticker (print + on-screen preview) */
 @layer components {
   .print-sticker {
-    width: 60mm;
-    height: 90mm;
-    box-sizing: border-box;
-    padding: 3.2mm 3.4mm 2.6mm;
-    background: #fff;
-    color: #0a0a0a;
-    font-family: var(--font-sans);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 0.5mm solid #0a0a0a;
-    border-radius: 3mm;
-    position: relative;
-    overflow: hidden;
+    width: 60mm; height: 90mm; box-sizing: border-box; padding: 2mm 3mm;
+    background: var(--logo-badge); color: var(--print-ink); font-family: var(--font-sans);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    overflow: hidden; line-height: 1.15; flex-shrink: 0;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .print-sticker::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1.6mm;
-    background: linear-gradient(90deg, #d21f28, #7a0f14);
-  }
-  .ps-head {
-    margin-top: 1.4mm;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 2mm;
-    text-align: start;
-  }
-  .ps-logo {
-    width: 9mm;
-    height: 9mm;
-    object-fit: contain;
-  }
-  .ps-head-txt {
-    min-width: 0;
-  }
-  .ps-garage {
-    font-size: 8.5pt;
-    font-weight: 800;
-    line-height: 1.1;
-  }
-  .ps-tag {
-    font-size: 7pt;
-    color: #b3161d;
-    font-weight: 700;
-    direction: ltr;
-  }
-  .ps-id {
-    margin-top: 1.6mm;
-    width: 100%;
-    border-top: 0.2mm solid #e5e5e5;
-    padding-top: 1.4mm;
-  }
-  .ps-customer {
-    font-size: 10pt;
-    font-weight: 800;
-    line-height: 1.15;
-  }
-  .ps-vehicle {
-    font-size: 7.5pt;
-    color: #555;
-  }
-  .ps-plate {
-    display: inline-block;
-    margin-top: 1mm;
-    padding: 0.6mm 3mm;
-    border: 0.4mm solid #0a0a0a;
-    border-radius: 1.6mm;
-    font-size: 11pt;
-    font-weight: 800;
-    letter-spacing: 1px;
-    direction: ltr;
-  }
-  .ps-qr {
-    margin-top: 1.8mm;
-    padding: 1.2mm;
-    border: 0.3mm solid #e2e2e2;
-    border-radius: 2mm;
-    line-height: 0;
-  }
-  .ps-qr canvas {
-    width: 26mm !important;
-    height: 26mm !important;
-  }
-  .ps-scan {
-    margin-top: 1mm;
-    font-size: 6pt;
-    color: #777;
-  }
-  .ps-rows {
-    margin-top: 1.6mm;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6mm;
-  }
-  .ps-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2mm;
-    padding: 0.8mm 1.6mm;
-    border-radius: 1.2mm;
-    background: #f6f6f7;
-    font-size: 7pt;
-    color: #666;
-  }
-  .ps-row b {
-    font-size: 7.5pt;
-    color: #0a0a0a;
-    font-weight: 800;
-  }
-  .ps-hl {
-    background: #fdeceb;
-  }
-  .ps-hl b {
-    color: #b3161d;
-  }
-  .ps-foot {
-    margin-top: auto;
-    width: 100%;
-    border-top: 0.2mm solid #0a0a0a;
-    padding-top: 1mm;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2mm;
-    font-size: 6pt;
-    color: #666;
-  }
-  .ps-addr {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .ps-date {
-    color: #aaa;
-  }
-
-/* معاينة الستيكر على الشاشة */
-.sticker-preview {
-  display: flex;
-  justify-content: center;
+  .print-sticker p { margin-bottom: 0; }
+  .ps-head { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4mm; flex-shrink: 0; }
+  .ps-logo { width: 12.5mm; height: 12.5mm; object-fit: contain; }
+  .ps-head-txt { width: 100%; min-width: 0; }
+  .ps-garage { font-size: 8pt; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+  .ps-tag { font-size: 7pt; font-weight: 700; direction: ltr; margin-top: .4mm; }
+  .ps-id { width: 100%; border-top: .25mm solid var(--print-primary); margin-top: 1mm; padding-top: 1mm; flex-shrink: 0; }
+  .ps-customer { font-size: 8.5pt; font-weight: 800; overflow-wrap: anywhere; }
+  .ps-vehicle { font-size: 7pt; color: var(--print-muted); overflow-wrap: anywhere; }
+  .ps-plate { display: inline-block; max-width: 100%; padding: .3mm 2mm; margin-top: .6mm; border: .3mm solid var(--print-ink); border-radius: 1mm; font-family: monospace; font-size: 10pt; font-weight: 800; direction: ltr; overflow-wrap: anywhere; }
+  .ps-qr { width: 25mm; height: 25mm; margin-top: 1mm; line-height: 0; flex-shrink: 0; }
+  .ps-qr canvas, .ps-qr img { width: 25mm !important; height: 25mm !important; }
+  .ps-scan { margin-top: .6mm; font-size: 5.5pt; color: var(--print-muted); flex-shrink: 0; }
+  .ps-rows { width: 100%; margin-top: 1mm; display: flex; flex-direction: column; gap: .5mm; flex-shrink: 0; }
+  .ps-row { display: flex; align-items: start; justify-content: space-between; gap: 1mm; padding: .4mm 0; border-bottom: .15mm solid var(--print-border); font-size: 6pt; color: var(--print-muted); }
+  .ps-row b { max-width: 65%; font-size: 6.5pt; color: var(--print-ink); font-weight: 800; overflow-wrap: anywhere; }
+  .ps-next { margin-top: 1mm; width: 100%; padding: 1mm; background: var(--print-ink); color: var(--logo-badge); display: flex; flex-direction: column; align-items: center; gap: .4mm; flex-shrink: 0; }
+  .ps-next p { font-size: 6pt; }
+  .ps-next b { font-family: monospace; font-size: 10pt; line-height: 1.1; white-space: nowrap; }
+  .ps-next span { font-family: monospace; font-size: 7pt; white-space: nowrap; }
+  .ps-foot { margin-top: auto; padding-top: 1mm; width: 100%; text-align: center; font-size: 5.5pt; color: var(--print-muted); }
+  .ps-addr { display: block; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+  .ps-date { display: none; }
+  .sticker-preview { display: flex; justify-content: center; }
+  .sticker-preview .print-sticker { box-shadow: var(--shadow-lux); }
 }
-.sticker-preview .print-sticker {
-  transform: scale(1.45);
-  transform-origin: top center;
-  margin-bottom: 42mm;
-  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.55);
-}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

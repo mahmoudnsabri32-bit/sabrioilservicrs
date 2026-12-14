@@ -17,6 +17,10 @@ import {
 import { useCustomers, useServices, useVehicles } from "@/lib/data";
 import { buildCustomerRates, computeNext, formatNumber, statusTone, type ServiceStatus } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
+import { BrandLogo } from "@/components/BrandLogo";
+import { ServiceDialog } from "@/components/ServiceDialog";
+import { VehicleDialog } from "@/components/VehicleDialog";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { checkupDate, isCheckupDue } from "@/lib/checkup";
@@ -35,9 +39,11 @@ const quickLinks = [
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "لوحة التحكم | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "لوحة التحكم | Sabri Oil Services" },
       { name: "description", content: "إحصائيات المركز: العملاء، المركبات، خدمات اليوم والتذكيرات المستحقة." },
-      { property: "og:title", content: "لوحة التحكم | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "لوحة التحكم | Sabri Oil Services" },
       { property: "og:description", content: "متابعة فورية لتغييرات الزيت المستحقة والمتأخرة." },
     ],
   }),
@@ -97,28 +103,49 @@ function Dashboard() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-6">
-      <section className="glass-panel relative overflow-hidden rounded-[2rem] p-6 lg:p-10">
-        <div className="red-gradient pointer-events-none absolute -top-28 size-72 rounded-full opacity-20 blur-3xl ltr:-right-20 rtl:-left-20" />
-        <div className="red-gradient pointer-events-none absolute -bottom-32 size-64 rounded-full opacity-10 blur-3xl ltr:-left-24 rtl:-right-24" />
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Sabri Oil Service</p>
-        <h1 className="font-display gold-text mt-2 text-4xl font-extrabold lg:text-5xl">{t("dashboard")}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t("tagline")}</p>
-
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-7">
-          {quickLinks.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="group hover-lift flex items-center gap-3 rounded-2xl border border-border bg-card/60 px-3.5 py-3"
-            >
-              <span className="red-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-110">
-                <item.icon className="size-4" />
-              </span>
-              <span className="min-w-0 truncate text-sm font-semibold">{t(item.key)}</span>
-            </Link>
-          ))}
+      <section className="carbon-panel flex flex-col items-center gap-6 rounded-lg p-6 text-center sm:flex-row sm:text-start lg:p-8">
+        <BrandLogo className="size-24 lg:size-36" />
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-3xl font-black text-carbon-foreground lg:text-4xl">{t("appName")}</h1>
+          <p className="mt-2 text-sm text-carbon-foreground/75">{t("tagline")}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
+            <ServiceDialog trigger={<Button size="lg" className="h-12"><Droplets />{t("registerMaintenance")}</Button>} />
+            <VehicleDialog trigger={<Button size="lg" variant="secondary" className="h-12"><Car />{t("addCar")}</Button>} />
+          </div>
         </div>
       </section>
+
+        <div className="surface-lux rounded-lg p-5">
+          <div className="mb-4 flex items-center gap-2">
+            <Search className="size-5 text-primary" />
+            <h2 className="font-display text-lg font-semibold">{t("searchVehicle")}</h2>
+          </div>
+          <Input
+            className="h-12 rounded-lg"
+            placeholder={t("searchPlaceholder")}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          {q.trim() ? (
+            <div className="mt-4 space-y-2">
+              <p className="text-xs text-muted-foreground">
+                {filtered.length} {t("results")}
+              </p>
+              {filtered.slice(0, 8).map((r) => (
+                <VehicleRow key={r.vehicle.id} row={r} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+      <nav className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:hidden" aria-label={t("quickAccess")}>
+        {quickLinks.map((item) => (
+          <Link key={item.to} to={item.to} className="hover-lift flex items-center gap-3 rounded-lg border border-border bg-card p-3">
+            <item.icon className="size-5 shrink-0 text-primary" />
+            <span className="min-w-0 text-sm font-semibold">{t(item.key)}</span>
+          </Link>
+        ))}
+      </nav>
 
       {checkupDue > 0 && (
         <Link
@@ -137,45 +164,20 @@ function Dashboard() {
             key={s.key}
             to={s.to}
             className={cn(
-              "stat-rise surface-lux hover-lift group relative overflow-hidden rounded-3xl p-5",
+              "surface-lux hover-lift group relative overflow-hidden rounded-lg p-5",
               i === 0 ? "lg:col-span-2 lg:row-span-1" : "lg:col-span-1",
               i === 1 ? "lg:col-span-2" : "",
               i === 2 ? "lg:col-span-2" : "",
               i >= 3 ? "lg:col-span-3" : "",
             )}
-            style={{ animationDelay: `${i * 60}ms` }}
           >
-            <div className="red-gradient pointer-events-none absolute -top-10 size-24 rounded-full opacity-[0.12] blur-2xl ltr:-right-6 rtl:-left-6" />
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{t(s.key)}</span>
-              <s.icon className={cn("size-5 transition-transform duration-300 group-hover:scale-110", s.tone)} />
+              <s.icon className={cn("size-5 transition-colors", s.tone)} />
             </div>
             <p className="font-display mt-3 text-4xl font-extrabold lg:text-5xl">{formatNumber(s.value)}</p>
           </Link>
         ))}
-
-        <div className="glass-panel rounded-3xl p-5 lg:col-span-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Search className="size-5 text-primary" />
-            <h2 className="font-display text-lg font-semibold">{t("searchVehicle")}</h2>
-          </div>
-          <Input
-            className="h-12 rounded-2xl"
-            placeholder={t("searchPlaceholder")}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          {q.trim() ? (
-            <div className="mt-4 space-y-2">
-              <p className="text-xs text-muted-foreground">
-                {filtered.length} {t("results")}
-              </p>
-              {filtered.slice(0, 8).map((r) => (
-                <VehicleRow key={r.vehicle.id} row={r} />
-              ))}
-            </div>
-          ) : null}
-        </div>
 
         <div className="lg:col-span-3">
           <ReminderList title={t("overdue")} rows={overdue} status="overdue" />
@@ -203,7 +205,7 @@ function VehicleRow({ row }: { row: Row }) {
     <Link
       to="/vehicles/$vehicleId"
       params={{ vehicleId: row.vehicle.id }}
-      className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:border-primary/40 hover:shadow-[var(--shadow-red)]"
+      className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:border-primary"
     >
       <div className="min-w-0">
         <p className="truncate font-semibold">
@@ -221,7 +223,7 @@ function VehicleRow({ row }: { row: Row }) {
 function ReminderList({ title, rows, status }: { title: string; rows: Row[]; status: ServiceStatus }) {
   const { t } = useI18n();
   return (
-    <div className="glass-panel h-full rounded-3xl p-5">
+    <div className="glass-panel h-full rounded-lg p-5">
       <div className="mb-4 flex items-center gap-2">
         <span
           className={cn(

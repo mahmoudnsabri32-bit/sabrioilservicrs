@@ -11,10 +11,12 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/customers")({
   head: () => ({
     meta: [
-      { title: "العملاء | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "العملاء | Sabri Oil Services" },
       { name: "description", content: "إدارة بيانات عملاء المركز: الأسماء، الجوال، واتساب والملاحظات." },
-      { property: "og:title", content: "العملاء | صبري لخدمة الزيوت" },
-      { property: "og:description", content: "قاعدة بيانات كاملة لعملاء مركز صبري لخدمة الزيوت." },
+      { property: "og:title", content: "العملاء | Sabri Oil Services" },
+      { property: "og:description", content: "قاعدة بيانات كاملة لعملاء مركز Sabri Oil Services." },
     ],
   }),
   component: CustomersPage,
@@ -41,7 +43,7 @@ function CustomersPage() {
         </div>
         <CustomerDialog
           trigger={
-            <Button className="glow-red">
+            <Button className="">
               <UserPlus className="size-4" />
               {t("addCustomer")}
             </Button>
@@ -63,7 +65,7 @@ function CustomersPage() {
         {list.map((c, i) => {
           const cars = (vehicles ?? []).filter((v) => v.customer_id === c.id);
           return (
-            <div key={c.id} className="stat-rise surface-lux rounded-2xl p-5" style={{ animationDelay: `${i * 40}ms` }}>
+            <div key={c.id} className="surface-lux rounded-2xl p-5" style={{ animationDelay: `${i * 40}ms` }}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display truncate text-lg font-semibold">{c.full_name}</p>

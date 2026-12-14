@@ -40,10 +40,10 @@ const nav: { to: string; key: TKey; icon: typeof Car }[] = [
 ];
 
 export function useTheme() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   useEffect(() => {
     const stored = window.localStorage.getItem("sabri-theme");
-    const isDark = stored ? stored === "dark" : true;
+    const isDark = stored === "dark";
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }, []);
@@ -85,31 +85,31 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <aside
         className={cn(
-          "carbon-panel fixed inset-y-0 z-50 flex w-72 flex-col border-border/40 transition-transform duration-300 ltr:left-0 ltr:border-r rtl:right-0 rtl:border-l lg:translate-x-0",
+          "bg-sidebar text-sidebar-foreground fixed inset-y-0 z-50 flex w-72 flex-col border-border/40 transition-transform duration-300 ltr:left-0 ltr:border-r rtl:right-0 rtl:border-l lg:translate-x-0",
           open ? "translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",
         )}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
+        <div className="flex items-center gap-3 border-b border-sidebar-border px-6 py-6">
           {settings?.logo_url ? (
-            <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
+            <div className="bg-logo-badge flex size-14 items-center justify-center rounded-xl">
               <StorageImage
                 path={settings.logo_url}
                 alt="logo"
-                className="size-11 rounded-xl object-cover"
-                fallback={<BrandLogo className="size-11" glow={false} />}
+                className="size-14 rounded-full object-contain"
+                fallback={<BrandLogo className="size-14" glow={false} />}
               />
             </div>
           ) : (
-            <BrandLogo className="size-11" glow={false} />
+            <BrandLogo className="size-14" glow={false} />
           )}
           <div className="leading-tight">
-            <p className="font-display text-lg font-bold">{settings?.name || t("appName")}</p>
-            <p className="text-xs text-white/50">{t("tagline")}</p>
+            <p className="font-display break-words text-base font-bold">{settings?.name || t("appName")}</p>
+            <p className="text-xs text-muted-foreground">{t("tagline")}</p>
           </div>
         </div>
 
 
-        <nav className="flex-1 space-y-1 px-3 py-5">
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-5">
           {nav.map(({ to, key, icon: Icon }) => {
             const active = pathname.startsWith(to);
             return (
@@ -119,17 +119,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                 className={cn(
                   "group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
                   active
-                    ? "red-gradient glow-red text-primary-foreground"
-                    : "text-white/65 hover:bg-white/5 hover:text-white",
+                    ? "bg-primary text-primary-foreground"
+                    : "text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground",
                 )}
               >
-                <Icon className={cn("size-5 transition-transform group-hover:scale-110")} />
+                <Icon className={cn("size-5 transition-colors")} />
                 {t(key)}
                 {key === "reminders" && dueCount > 0 && (
                   <span
                     className={cn(
                       "ms-auto rounded-full px-2 py-0.5 text-xs font-bold",
-                      active ? "bg-white/20 text-primary-foreground" : "bg-primary text-primary-foreground",
+                      active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-primary text-primary-foreground",
                     )}
                   >
                     {dueCount}
@@ -140,12 +140,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="space-y-2 border-t border-white/10 p-4">
+        <div className="space-y-2 border-t border-sidebar-border p-4">
           <div className="flex gap-2">
             <Button
               variant="ghost"
               size="sm"
-              className="flex-1 text-white/70 hover:bg-white/10 hover:text-white"
+              aria-label={t("darkMode")}
+              className="flex-1 text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground"
               onClick={() => toggle()}
             >
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -153,14 +154,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="sm"
-              className="flex-1 text-white/70 hover:bg-white/10 hover:text-white"
+              className="flex-1 text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground"
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
             >
               <Languages className="size-4" />
               {lang === "ar" ? "EN" : "ع"}
             </Button>
           </div>
-          <Button variant="ghost" className="w-full justify-start text-white/70 hover:bg-white/10 hover:text-white" onClick={signOut}>
+          <Button variant="ghost" className="w-full justify-start text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground" onClick={signOut}>
             <LogOut className="size-4" />
             {t("logout")}
           </Button>
@@ -168,12 +169,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {open ? (
-        <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setOpen(false)} />
+        <div className="fixed inset-0 z-40 bg-overlay/60 lg:hidden" onClick={() => setOpen(false)} />
       ) : null}
 
       <div className="ltr:lg:pl-72 rtl:lg:pr-72">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/70 px-4 py-3 backdrop-blur-xl lg:px-8">
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background px-4 py-3 lg:px-8">
+          <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("quickAccess")} onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </Button>
           <BrandLogo className="size-8 lg:hidden" glow={false} />

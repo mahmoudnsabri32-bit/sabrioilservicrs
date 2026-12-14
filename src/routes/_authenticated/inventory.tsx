@@ -25,9 +25,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/inventory")({
   head: () => ({
     meta: [
-      { title: "المخزون | صبري لخدمة الزيوت" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "المخزون | Sabri Oil Services" },
       { name: "description", content: "إدارة مخزون الزيوت والفلاتر مع خصم تلقائي عند الخدمة وتنبيه عند نفاد الكمية." },
-      { property: "og:title", content: "المخزون | صبري لخدمة الزيوت" },
+      { property: "og:title", content: "المخزون | Sabri Oil Services" },
       { property: "og:description", content: "تتبع كميات الزيوت والفلاتر وتنبيهات المخزون المنخفض." },
     ],
   }),
@@ -75,7 +77,7 @@ function InventoryPage() {
           </h1>
           <p className="text-sm text-muted-foreground">{t("inventoryDesc")}</p>
         </div>
-        <ItemDialog trigger={<Button className="glow-red"><Plus className="size-4" />{t("addItem")}</Button>} />
+        <ItemDialog trigger={<Button className=""><Plus className="size-4" />{t("addItem")}</Button>} />
       </div>
 
       {low.length > 0 ? (
