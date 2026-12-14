@@ -85,31 +85,30 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <aside
         className={cn(
-          "carbon-panel fixed inset-y-0 z-50 flex w-72 flex-col border-border/40 transition-transform duration-300 ltr:left-0 ltr:border-r rtl:right-0 rtl:border-l lg:translate-x-0",
+          "bg-sidebar text-sidebar-foreground fixed inset-y-0 z-50 flex w-72 flex-col border-border/40 transition-transform duration-300 ltr:left-0 ltr:border-r rtl:right-0 rtl:border-l lg:translate-x-0",
           open ? "translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",
         )}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
+        <div className="flex items-center gap-3 border-b border-border px-6 py-6">
           {settings?.logo_url ? (
-            <div className="red-gradient glow-red flex size-11 items-center justify-center rounded-xl">
+            <div className="red-gradient glow-red flex size-14 items-center justify-center rounded-xl">
               <StorageImage
                 path={settings.logo_url}
                 alt="logo"
-                className="size-11 rounded-xl object-cover"
-                fallback={<BrandLogo className="size-11" glow={false} />}
+                className="size-14 rounded-xl object-cover"
+                fallback={<BrandLogo className="size-14" glow={false} />}
               />
             </div>
           ) : (
-            <BrandLogo className="size-11" glow={false} />
+            <BrandLogo className="size-14" glow={false} />
           )}
           <div className="leading-tight">
             <p className="font-display text-lg font-bold">{settings?.name || t("appName")}</p>
-            <p className="text-xs text-white/50">{t("tagline")}</p>
+            <p className="text-xs text-muted-foreground">{t("tagline")}</p>
           </div>
         </div>
 
 
-        <div className="gear-edge shrink-0" aria-hidden />
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
           {nav.map(({ to, key, icon: Icon }) => {
@@ -122,7 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   "group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
                   active
                     ? "red-gradient glow-red text-primary-foreground"
-                    : "text-white/65 hover:bg-white/5 hover:text-white",
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <Icon className={cn("size-5 transition-transform group-hover:scale-110")} />
@@ -142,12 +141,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="space-y-2 border-t border-white/10 p-4">
+        <div className="space-y-2 border-t border-border p-4">
           <div className="flex gap-2">
             <Button
               variant="ghost"
               size="sm"
-              className="flex-1 text-white/70 hover:bg-white/10 hover:text-white"
+              className="flex-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               onClick={() => toggle()}
             >
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -155,14 +154,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="sm"
-              className="flex-1 text-white/70 hover:bg-white/10 hover:text-white"
+              className="flex-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
             >
               <Languages className="size-4" />
               {lang === "ar" ? "EN" : "ع"}
             </Button>
           </div>
-          <Button variant="ghost" className="w-full justify-start text-white/70 hover:bg-white/10 hover:text-white" onClick={signOut}>
+          <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:bg-muted hover:text-foreground" onClick={signOut}>
             <LogOut className="size-4" />
             {t("logout")}
           </Button>

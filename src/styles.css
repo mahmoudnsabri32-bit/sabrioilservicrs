@@ -58,26 +58,26 @@
 }
 
 :root {
-  --background: #f2eadb;
+  --background: #f6f5f3;
   --foreground: #191613;
-  --card: #fffaf0;
-  --popover: #fffaf0;
+  --card: #ffffff;
+  --popover: #ffffff;
   --primary: #b51f1f;
-  --secondary: #e9dfcc;
-  --muted: #ece3d1;
-  --accent: #f3dcd2;
+  --secondary: #efedea;
+  --muted: #f1efec;
+  --accent: #fbe9e9;
   --destructive: #b51f1f;
   --success: #2f7a4a;
   --warning: #c98a12;
-  --border: #d9ccb3;
-  --input: #cdbe9f;
+  --border: #e7e4df;
+  --input: #d9d5cf;
   --ring: #b51f1f;
-  --sidebar: #171412;
+  --sidebar: #ffffff;
   --card-foreground: #191613;
   --popover-foreground: #191613;
   --primary-foreground: #fffaf0;
   --secondary-foreground: #191613;
-  --muted-foreground: #6b6154;
+  --muted-foreground: #6b6660;
   --accent-foreground: #8c1515;
   --destructive-foreground: #fffaf0;
   --success-foreground: #fffaf0;
@@ -87,17 +87,17 @@
   --chart-3: #d9745f;
   --chart-4: #2f7a4a;
   --chart-5: #8d8272;
-  --sidebar-foreground: #f2eadb;
+  --sidebar-foreground: #191613;
   --sidebar-primary: #c62626;
   --sidebar-primary-foreground: #fffaf0;
-  --sidebar-accent: #2a2521;
-  --sidebar-accent-foreground: #fffaf0;
-  --sidebar-border: #332d27;
+  --sidebar-accent: #f1efec;
+  --sidebar-accent-foreground: #191613;
+  --sidebar-border: #e7e4df;
   --sidebar-ring: #c62626;
-  --radius: 0.5rem;
-  --gradient-carbon: linear-gradient(#171412, #171412);
-  --gradient-red: linear-gradient(var(--primary), var(--primary));
-  --shadow-lux: 0 1px 2px rgb(25 22 19 / 0.08);
+  --radius: 1rem;
+  --gradient-carbon: linear-gradient(135deg, #25201d, #121010);
+  --gradient-red: linear-gradient(135deg, #cc2a2a, #9c1414);
+  --shadow-lux: 0 1px 2px rgb(25 22 19 / 0.04), 0 12px 32px -20px rgb(25 22 19 / 0.22);
   --shadow-red: 0 0 0 1px var(--primary);
 }
 
@@ -184,12 +184,6 @@
     border-color: var(--primary);
     box-shadow: var(--shadow-red);
   }
-}
-
-/* gear-tooth edge, taken from the logo */
-@utility gear-edge {
-  height: 7px;
-  background: repeating-linear-gradient(90deg, var(--primary) 0 12px, transparent 12px 20px);
 }
 
 @utility carbon-panel {

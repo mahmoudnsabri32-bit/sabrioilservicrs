@@ -147,10 +147,9 @@ function Dashboard() {
   return (
     <div className="mx-auto max-w-[1600px] space-y-6">
       <section className="carbon-panel relative overflow-hidden rounded-3xl p-6 lg:p-8">
-        <div className="gear-edge absolute inset-x-0 top-0" aria-hidden />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
-            <BrandLogo className="size-20 lg:size-28" glow={false} />
+            <BrandLogo className="size-24 lg:size-36" glow={false} />
             <div>
               <h1 className="font-display text-2xl font-black lg:text-4xl">{t("appName")}</h1>
               <p className="mt-1 text-sm text-white/60">{t("tagline")}</p>

@@ -5,7 +5,6 @@ import { printElement } from "@/lib/print";
 import { useI18n } from "@/lib/i18n";
 import { formatNumber, type GarageSettings, type NextService } from "@/lib/service-status";
 import { QrCode } from "@/components/QrCode";
-import logoAsset from "@/assets/sabri-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,7 +37,7 @@ export function ServiceSticker({ data }: { data: StickerData }) {
   return (
     <div className="print-sticker">
       <div className="ps-head">
-        <img src={logoAsset.url} alt="" className="ps-logo" />
+        <img src="/logo.png" alt="" className="ps-logo" />
         <div className="ps-head-txt">
           <p className="ps-garage">{s?.name || t("appName")}</p>
           <p className="ps-tag">{s?.phone || s?.whatsapp || ""}</p>

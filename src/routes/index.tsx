@@ -80,11 +80,10 @@ function AuthPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
-      <div className="gear-edge absolute inset-x-0 top-0" aria-hidden />
 
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
-          <BrandLogo className="mx-auto mb-5 size-40" glow={false} />
+          <BrandLogo className="mx-auto mb-6 size-52" glow={false} />
           <h1 className="font-display text-4xl font-black text-foreground">{t("appName")}</h1>
           <p className="mt-3 text-sm font-medium text-muted-foreground">{t("tagline")}</p>
         </div>
