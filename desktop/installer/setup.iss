@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.3.0"
 #endif
 [Setup]
 AppId={{6D4A1E0B-5B7C-4C1E-9A3B-5AB21A0C0001}
@@ -30,4 +30,11 @@ Name: "{group}\Sabri Oil Services"; Filename: "{app}\SabriOilServices.exe"
 Name: "{autodesktop}\Sabri Oil Services"; Filename: "{app}\SabriOilServices.exe"; Tasks: desktopicon
 
 [Run]
+Filename: "{app}\SabriOilServices.exe"; Flags: nowait; Check: IsUpdate
 Filename: "{app}\SabriOilServices.exe"; Description: "تشغيل البرنامج"; Flags: nowait postinstall skipifsilent
+
+[Code]
+function IsUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:UPDATE|0}') = '1';
+end;

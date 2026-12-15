@@ -11,6 +11,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Navigate("dash");
+        Loaded += async (_, _) => await Updater.CheckAndPromptAsync(this, true);
     }
 
     private void Nav_Click(object sender, RoutedEventArgs e)

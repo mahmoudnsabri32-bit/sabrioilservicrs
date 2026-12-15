@@ -22,6 +22,7 @@ public partial class SettingsPage : UserControl
         MonthsBox.Text = SettingsStore.Get(db, SettingsStore.DefaultIntervalMonths, "3");
         TemplateBox.Text = SettingsStore.Get(db, ReminderMessages.SettingKey, ReminderMessages.DefaultTemplate);
         UserTitle.Text = $"تغيير كلمة السر (المستخدم: {Session.UserName})";
+        VersionText.Text = $"رقم النسخة: {Updater.Current.ToString(3)}";
         BackupInfo.Text = $"ملف البيانات: {AppPaths.DbPath}\nبيتعمل نسخة تلقائية يومياً (آخر 14 نسخة) في: {AppPaths.BackupDir}";
     }
 
@@ -78,6 +79,9 @@ public partial class SettingsPage : UserControl
         }
         catch (Exception ex) { MessageBox.Show("فشلت الاستعادة: " + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
+
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e) =>
+        await Updater.CheckAndPromptAsync(Window.GetWindow(this), false);
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(AppPaths.BackupDir) { UseShellExecute = true });

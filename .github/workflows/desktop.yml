@@ -6,6 +6,9 @@ on:
     paths: ["desktop/**", ".github/workflows/desktop.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -15,6 +18,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
+
+      - name: Read version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content desktop/src/SabriOil.App/SabriOil.App.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          "version=$v" >> $env:GITHUB_OUTPUT
 
       - name: Test
         run: dotnet test desktop/tests/SabriOil.Tests/SabriOil.Tests.csproj -c Release
@@ -29,14 +39,26 @@ jobs:
         run: choco install innosetup -y --no-progress
 
       - name: Build installer
-        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" desktop\installer\setup.iss'
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" desktop\installer\setup.iss'
 
       - uses: actions/upload-artifact@v4
         with:
           name: SabriOilServices-Setup
           path: desktop/dist/SabriOilServices-Setup.exe
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: SabriOilServices-Portable
-          path: desktop/publish/SabriOilServices.exe
+      - name: Publish GitHub release (if this version has none yet)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          $tag = "v$env:APP_VERSION"
+          gh release view $tag --repo ${{ github.repository }} 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag desktop/dist/SabriOilServices-Setup.exe --repo ${{ github.repository }} --target ${{ github.sha }} --title "Sabri Oil Services $tag" --notes "Windows installer. Existing data is kept."
+          } else {
+            Write-Host "Release $tag already exists; bump <Version> in SabriOil.App.csproj to publish a new one."
+          }

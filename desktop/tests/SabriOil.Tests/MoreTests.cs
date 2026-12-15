@@ -101,3 +101,32 @@ public class MoreTests
         }
     }
 }
+
+public class UpdateTests
+{
+    private const string Url = "https://github.com/mahmoudnsabri32-bit/sabrioilservicrs/releases/download/v0.4.0/SabriOilServices-Setup.exe";
+
+    private static string Json(string tag, string url) =>
+        "{\"tag_name\":\"" + tag + "\",\"body\":\"notes\",\"assets\":[{\"name\":\"SabriOilServices-Setup.exe\",\"browser_download_url\":\"" + url + "\"}]}";
+
+    [Fact]
+    public void Newer_Detected()
+    {
+        var info = UpdateChecker.Parse(Json("v0.4.0", Url), new Version(0, 3, 0, 0));
+        Assert.NotNull(info);
+        Assert.Equal("v0.4.0", info!.Tag);
+    }
+
+    [Fact]
+    public void SameOrOlder_Ignored()
+    {
+        Assert.Null(UpdateChecker.Parse(Json("v0.3.0", Url), new Version(0, 3, 0, 0)));
+        Assert.Null(UpdateChecker.Parse(Json("v0.2.0", Url), new Version(0, 3, 0, 0)));
+    }
+
+    [Fact]
+    public void ForeignUrl_Rejected()
+    {
+        Assert.Null(UpdateChecker.Parse(Json("v0.9.0", "https://evil.example.com/x.exe"), new Version(0, 3, 0, 0)));
+    }
+}
