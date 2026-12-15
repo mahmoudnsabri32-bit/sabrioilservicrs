@@ -1,0 +1,97 @@
+using Microsoft.EntityFrameworkCore;
+using SabriOil.Core.Models;
+
+namespace SabriOil.Core.Services;
+
+public class DuplicateException : Exception
+{
+    public DuplicateException(string message) : base(message) { }
+}
+
+public static class PhoneUtil
+{
+    /// <summary>مفتاح مقارنة للرقم: آخر 9 أرقام (يتجاهل 0 و 970 و +).</summary>
+    public static string? Key(string? phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone)) return null;
+        var digits = new string(phone.Where(char.IsDigit).ToArray());
+        if (digits.Length == 0) return null;
+        return digits.Length > 9 ? digits[^9..] : digits.TrimStart('0');
+    }
+}
+
+public static class Repo
+{
+    public static string NormalizeKey(string? s) =>
+        new string((s ?? "").Where(char.IsLetterOrDigit).ToArray()).ToUpperInvariant();
+
+    public static void SaveCustomer(AppDb db, Customer c)
+    {
+        c.Name = (c.Name ?? "").Trim();
+        if (c.Name.Length == 0) throw new ArgumentException("الاسم مطلوب");
+        c.Phone = string.IsNullOrWhiteSpace(c.Phone) ? null : c.Phone.Trim();
+        c.Whatsapp = string.IsNullOrWhiteSpace(c.Whatsapp) ? null : c.Whatsapp.Trim();
+
+        var key = PhoneUtil.Key(c.Phone);
+        if (key != null)
+        {
+            var others = db.Customers.AsNoTracking()
+                .Where(x => x.Id != c.Id && x.Phone != null)
+                .Select(x => new { x.Name, x.Phone }).ToList();
+            var dup = others.FirstOrDefault(o => PhoneUtil.Key(o.Phone) == key);
+            if (dup != null) throw new DuplicateException($"رقم الهاتف مسجل مسبقاً للعميل: {dup.Name}");
+        }
+
+        if (c.Id == 0) db.Customers.Add(c);
+        else db.Entry(c).State = EntityState.Modified;
+        db.SaveChanges();
+    }
+
+    public static void SaveVehicle(AppDb db, Vehicle v)
+    {
+        v.PlateNumber = (v.PlateNumber ?? "").Trim();
+        if (v.PlateNumber.Length == 0) throw new ArgumentException("رقم اللوحة مطلوب");
+        if (v.CustomerId == 0) throw new ArgumentException("اختر صاحب السيارة");
+        v.Chassis = string.IsNullOrWhiteSpace(v.Chassis) ? null : v.Chassis.Trim().ToUpperInvariant();
+
+        var plateKey = NormalizeKey(v.PlateNumber);
+        var others = db.Vehicles.AsNoTracking().Where(x => x.Id != v.Id)
+            .Select(x => new { x.PlateNumber, x.Chassis }).ToList();
+        if (others.Any(o => NormalizeKey(o.PlateNumber) == plateKey))
+            throw new DuplicateException("رقم اللوحة مسجل مسبقاً لسيارة أخرى");
+        if (v.Chassis != null && others.Any(o => o.Chassis != null && NormalizeKey(o.Chassis) == NormalizeKey(v.Chassis)))
+            throw new DuplicateException("رقم الشاصي مسجل مسبقاً لسيارة أخرى");
+
+        if (v.Id == 0) db.Vehicles.Add(v);
+        else db.Entry(v).State = EntityState.Modified;
+        db.SaveChanges();
+    }
+
+    public static void AddService(AppDb db, ServiceRecord s)
+    {
+        if (s.VehicleId == 0) throw new ArgumentException("اختر السيارة");
+        if (s.Odometer < 0) throw new ArgumentException("قراءة العداد غير صحيحة");
+        s.NextServiceKm ??= MaintenanceCalculator.NextKm(s.Odometer, s.IntervalKm);
+        s.NextServiceDate ??= MaintenanceCalculator.NextDate(s.Date, s.IntervalMonths);
+        db.ServiceRecords.Add(s);
+        var v = db.Vehicles.Find(s.VehicleId);
+        if (v != null && (v.CurrentOdometer ?? 0) < s.Odometer) v.CurrentOdometer = s.Odometer;
+        db.SaveChanges();
+    }
+
+    public static void DeleteCustomer(AppDb db, int id)
+    {
+        var c = db.Customers.Find(id);
+        if (c == null) return;
+        db.Customers.Remove(c);
+        db.SaveChanges();
+    }
+
+    public static void DeleteVehicle(AppDb db, int id)
+    {
+        var v = db.Vehicles.Find(id);
+        if (v == null) return;
+        db.Vehicles.Remove(v);
+        db.SaveChanges();
+    }
+}

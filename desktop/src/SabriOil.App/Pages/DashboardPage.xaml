@@ -1,0 +1,49 @@
+<UserControl x:Class="SabriOil.App.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="Page_Loaded">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="لوحة التحكم" FontSize="26" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,16">
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="0,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="العملاء" Foreground="{StaticResource Muted}"/>
+                    <TextBlock x:Name="CustomersCount" FontSize="28" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="السيارات" Foreground="{StaticResource Muted}"/>
+                    <TextBlock x:Name="VehiclesCount" FontSize="28" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="صيانات آخر 30 يوم" Foreground="{StaticResource Muted}"/>
+                    <TextBlock x:Name="ServicesCount" FontSize="28" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Dark}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="تنبيهات تحتاج متابعة" Foreground="#CFCBC5"/>
+                    <TextBlock x:Name="AlertsCount" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <TextBlock DockPanel.Dock="Top" Text="التذكيرات" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="4">
+            <DataGrid x:Name="Grid" Style="{StaticResource Grid}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="الحالة" Binding="{Binding StateText}" Width="2*"/>
+                    <DataGridTextColumn Header="العميل" Binding="{Binding CustomerName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="الجوال" Binding="{Binding Phone}" Width="1.2*"/>
+                    <DataGridTextColumn Header="اللوحة" Binding="{Binding Plate}" Width="1*"/>
+                    <DataGridTextColumn Header="السيارة" Binding="{Binding CarName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="الموعد القادم" Binding="{Binding DueText}" Width="1.5*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </DockPanel>
+</UserControl>
