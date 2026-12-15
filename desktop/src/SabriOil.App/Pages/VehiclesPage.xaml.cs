@@ -67,6 +67,19 @@ public partial class VehiclesPage : UserControl
         if (new VehicleDialog(v) { Owner = Window.GetWindow(this) }.ShowDialog() == true) Reload();
     }
 
+    private void Service_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button b && b.Tag is int id)
+        {
+            if (new ServiceDialog(id) { Owner = Window.GetWindow(this) }.ShowDialog() == true) Reload();
+        }
+    }
+
+    private void Sticker_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button b && b.Tag is int id) new StickerWindow(id) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button b || b.Tag is not int id) return;

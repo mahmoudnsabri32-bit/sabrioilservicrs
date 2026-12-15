@@ -51,6 +51,21 @@ public class ServiceRecord
     public DateTime? NextServiceDate { get; set; }
     public double Price { get; set; }
     public string? Notes { get; set; }
+
+    public string FiltersText => string.Join("، ", new[]
+    {
+        OilFilterChanged ? "زيت" : null, AirFilterChanged ? "هواء" : null,
+        FuelFilterChanged ? "وقود" : null, CabinFilterChanged ? "مكيف" : null
+    }.Where(x => x != null));
+}
+
+public class User
+{
+    public int Id { get; set; }
+    public string Username { get; set; } = "";
+    public string PasswordHash { get; set; } = "";
+    public string Salt { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
 }
 
 public class Setting

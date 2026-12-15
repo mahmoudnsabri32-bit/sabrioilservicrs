@@ -25,10 +25,10 @@ public partial class MainWindow : Window
             "dash" => new DashboardPage(),
             "cust" => new CustomersPage(),
             "veh" => new VehiclesPage(),
-            "svc" => new PlaceholderPage("الصيانة"),
-            "rem" => new PlaceholderPage("التذكيرات"),
-            "rep" => new PlaceholderPage("التقارير"),
-            _ => new PlaceholderPage("الإعدادات والنسخ الاحتياطي"),
+            "svc" => new ServicesPage(),
+            "rem" => new RemindersPage(),
+            "rep" => new ReportsPage(),
+            _ => new SettingsPage(),
         };
         ContentHost.Content = page;
 

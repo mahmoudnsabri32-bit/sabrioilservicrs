@@ -20,13 +20,13 @@
                                HorizontalAlignment="Center" Margin="0,10,0,0" FlowDirection="LeftToRight"/>
                 </StackPanel>
                 <StackPanel x:Name="NavPanel">
-                    <Button Style="{StaticResource NavButton}" Tag="dash" Content="لوحة التحكم" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="cust" Content="العملاء" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="veh" Content="السيارات" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="svc" Content="الصيانة" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="rem" Content="التذكيرات" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="rep" Content="التقارير" Click="Nav_Click"/>
-                    <Button Style="{StaticResource NavButton}" Tag="set" Content="الإعدادات والنسخ الاحتياطي" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="dash" Content="📊  لوحة التحكم" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="cust" Content="👥  العملاء" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="veh" Content="🚗  السيارات" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="svc" Content="🛢  الصيانة" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="rem" Content="🔔  التذكيرات" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="rep" Content="📈  التقارير" Click="Nav_Click"/>
+                    <Button Style="{StaticResource NavButton}" Tag="set" Content="⚙  الإعدادات والنسخ" Click="Nav_Click"/>
                 </StackPanel>
             </DockPanel>
         </Border>

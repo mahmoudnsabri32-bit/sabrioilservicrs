@@ -15,7 +15,7 @@ public class CoreTests
         conn.Open();
         var opts = new DbContextOptionsBuilder<AppDb>().UseSqlite(conn).Options;
         var db = new AppDb(opts);
-        db.Database.EnsureCreated();
+        db.Initialize();
         return (db, conn);
     }
 
@@ -109,7 +109,7 @@ public class CoreTests
         var bk = Path.Combine(dir, "b.db");
         using (var db = AppDb.Create(dbPath))
         {
-            db.Database.EnsureCreated();
+            db.Initialize();
             Repo.SaveCustomer(db, new Customer { Name = "نسخة" });
             BackupService.Backup(db, bk);
             Repo.SaveCustomer(db, new Customer { Name = "بعد النسخة" });

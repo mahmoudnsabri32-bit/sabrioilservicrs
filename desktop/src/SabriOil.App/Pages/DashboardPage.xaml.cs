@@ -20,4 +20,22 @@ public partial class DashboardPage : UserControl
         AlertsCount.Text = reminders.Count.ToString();
         Grid.ItemsSource = reminders;
     }
+
+    private void NewService_Click(object sender, RoutedEventArgs e)
+    {
+        if (new Dialogs.ServiceDialog(null) { Owner = Window.GetWindow(this) }.ShowDialog() == true) Page_Loaded(this, e);
+    }
+
+    private void NewVehicle_Click(object sender, RoutedEventArgs e)
+    {
+        using (var db = AppDb.Create())
+        {
+            if (!db.Customers.Any())
+            {
+                MessageBox.Show("أضف عميلاً أولاً من قسم العملاء.", "تنبيه", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+        }
+        if (new Dialogs.VehicleDialog(null) { Owner = Window.GetWindow(this) }.ShowDialog() == true) Page_Loaded(this, e);
+    }
 }

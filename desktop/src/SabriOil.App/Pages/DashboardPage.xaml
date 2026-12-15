@@ -3,7 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Loaded="Page_Loaded">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="لوحة التحكم" FontSize="26" FontWeight="Bold" Margin="0,0,0,16"/>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Style="{StaticResource PrimaryButton}" Content="+ تسجيل صيانة" Click="NewService_Click"/>
+                <Button Style="{StaticResource GhostButton}" Content="+ إضافة سيارة" Margin="8,0,0,0" Click="NewVehicle_Click"/>
+            </StackPanel>
+            <TextBlock Text="لوحة التحكم" FontSize="26" FontWeight="Bold"/>
+        </DockPanel>
 
         <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,16">
             <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="0,0,0,0">

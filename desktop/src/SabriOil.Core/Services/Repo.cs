@@ -18,6 +18,18 @@ public static class PhoneUtil
         if (digits.Length == 0) return null;
         return digits.Length > 9 ? digits[^9..] : digits.TrimStart('0');
     }
+
+    /// <summary>رقم دولي لرابط واتساب. بدون + وبدون 00. الرقم المحلي (يبدأ بـ 0) يعتبر فلسطين 970.</summary>
+    public static string? ToWhatsapp(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var digits = new string(raw.Where(char.IsDigit).ToArray());
+        if (digits.Length == 0) return null;
+        if (raw.TrimStart().StartsWith("+")) return digits;
+        if (digits.StartsWith("00")) return digits[2..];
+        if (digits.StartsWith("0")) return "970" + digits[1..];
+        return digits;
+    }
 }
 
 public static class Repo
@@ -76,6 +88,25 @@ public static class Repo
         db.ServiceRecords.Add(s);
         var v = db.Vehicles.Find(s.VehicleId);
         if (v != null && (v.CurrentOdometer ?? 0) < s.Odometer) v.CurrentOdometer = s.Odometer;
+        db.SaveChanges();
+    }
+
+    public static void UpdateService(AppDb db, ServiceRecord s)
+    {
+        if (s.Odometer < 0) throw new ArgumentException("قراءة العداد غير صحيحة");
+        s.NextServiceKm = MaintenanceCalculator.NextKm(s.Odometer, s.IntervalKm);
+        s.NextServiceDate = MaintenanceCalculator.NextDate(s.Date, s.IntervalMonths);
+        db.Entry(s).State = EntityState.Modified;
+        var v = db.Vehicles.Find(s.VehicleId);
+        if (v != null && (v.CurrentOdometer ?? 0) < s.Odometer) v.CurrentOdometer = s.Odometer;
+        db.SaveChanges();
+    }
+
+    public static void DeleteService(AppDb db, int id)
+    {
+        var s = db.ServiceRecords.Find(id);
+        if (s == null) return;
+        db.ServiceRecords.Remove(s);
         db.SaveChanges();
     }
 

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace SabriOil.Core.Services;
 
-public record ReminderItem(int VehicleId, string Plate, string CarName, string CustomerName, string? Phone,
+public record ReminderItem(int VehicleId, string Plate, string CarName, string CustomerName, string? Phone, string? Whatsapp,
     ReminderState State, DateTime? DueDate, int? DueKm, DateTime LastServiceDate)
 {
     public string StateText => State == ReminderState.Overdue ? "موعد الصيانة وصل" : "منتصف المدة - تواصل مع العميل";
@@ -35,7 +35,7 @@ public static class ReminderService
             var state = MaintenanceCalculator.Evaluate(last.Date, last.Odometer, last.NextServiceKm,
                 last.NextServiceDate, v.CurrentOdometer, today);
             if (state == ReminderState.Ok) continue;
-            list.Add(new ReminderItem(v.Id, v.PlateNumber, v.CarName, v.Customer?.Name ?? "", v.Customer?.Phone,
+            list.Add(new ReminderItem(v.Id, v.PlateNumber, v.CarName, v.Customer?.Name ?? "", v.Customer?.Phone, v.Customer?.Whatsapp,
                 state, last.NextServiceDate, last.NextServiceKm, last.Date));
         }
         return list.OrderByDescending(r => r.State).ThenBy(r => r.DueDate ?? DateTime.MaxValue).ToList();

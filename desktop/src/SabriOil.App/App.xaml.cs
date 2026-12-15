@@ -9,6 +9,7 @@ public partial class App : Application
 {
     private void OnStartup(object sender, StartupEventArgs e)
     {
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
         DispatcherUnhandledException += (_, args) =>
         {
             try { File.AppendAllText(Path.Combine(AppPaths.DataDir, "error.log"), $"{DateTime.Now}: {args.Exception}\n\n"); } catch { }
@@ -19,7 +20,7 @@ public partial class App : Application
         try
         {
             using var db = AppDb.Create();
-            db.Database.EnsureCreated();
+            db.Initialize();
             if (SettingsStore.Get(db, SettingsStore.GarageName) == "")
                 SettingsStore.Set(db, SettingsStore.GarageName, "Sabri Oil Services");
             BackupService.AutoBackup(db, AppPaths.BackupDir);
@@ -31,6 +32,15 @@ public partial class App : Application
             return;
         }
 
-        new MainWindow().Show();
+        var login = new LoginWindow();
+        if (login.ShowDialog() != true)
+        {
+            Shutdown();
+            return;
+        }
+        var main = new MainWindow();
+        MainWindow = main;
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
+        main.Show();
     }
 }

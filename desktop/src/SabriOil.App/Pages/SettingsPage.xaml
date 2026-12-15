@@ -1,0 +1,58 @@
+<UserControl x:Class="SabriOil.App.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="Page_Loaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="640" HorizontalAlignment="Right">
+            <TextBlock Text="الإعدادات" FontSize="26" FontWeight="Bold" Margin="0,0,0,14"/>
+
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="بيانات الكراج (تظهر على الفاتورة والستيكر)" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock Text="اسم الكراج" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="GarageBox" Style="{StaticResource Field}"/>
+                    <TextBlock Text="الهاتف" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="PhoneBox" Style="{StaticResource Field}" FlowDirection="LeftToRight"/>
+                    <TextBlock Text="العنوان" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="AddressBox" Style="{StaticResource Field}"/>
+                    <UniformGrid Columns="2">
+                        <StackPanel>
+                            <TextBlock Text="الصيانة القادمة الافتراضية (كم)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="KmBox" Style="{StaticResource Field}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="8,0,0,0">
+                            <TextBlock Text="أو بعد (أشهر)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="MonthsBox" Style="{StaticResource Field}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="رسالة التذكير (المتغيرات: {name} {car} {plate} {date} {km})" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TemplateBox" Style="{StaticResource Field}" AcceptsReturn="True" Height="80" TextWrapping="Wrap"/>
+                    <Button Content="حفظ الإعدادات" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="SaveSettings_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="النسخ الاحتياطي" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="BackupInfo" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <WrapPanel>
+                        <Button Content="نسخة احتياطية الآن" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" Click="Backup_Click"/>
+                        <Button Content="استعادة من نسخة" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="Restore_Click"/>
+                        <Button Content="فتح مجلد النسخ التلقائية" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="OpenFolder_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock x:Name="UserTitle" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock Text="كلمة السر الحالية" Style="{StaticResource FieldLabel}"/>
+                    <PasswordBox x:Name="OldPass" Padding="8,7" Margin="0,0,0,12" FlowDirection="LeftToRight"/>
+                    <TextBlock Text="كلمة السر الجديدة" Style="{StaticResource FieldLabel}"/>
+                    <PasswordBox x:Name="NewPass" Padding="8,7" Margin="0,0,0,12" FlowDirection="LeftToRight"/>
+                    <Button Content="تغيير كلمة السر" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="ChangePass_Click"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

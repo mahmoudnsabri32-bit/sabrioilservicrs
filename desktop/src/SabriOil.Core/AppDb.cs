@@ -11,6 +11,7 @@ public class AppDb : DbContext
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
     public DbSet<ServiceRecord> ServiceRecords => Set<ServiceRecord>();
     public DbSet<Setting> Settings => Set<Setting>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -24,6 +25,15 @@ public class AppDb : DbContext
             .HasOne(s => s.Vehicle).WithMany(v => v.ServiceRecords)
             .HasForeignKey(s => s.VehicleId).OnDelete(DeleteBehavior.Cascade);
         b.Entity<Setting>().HasKey(x => x.Key);
+        b.Entity<User>().HasIndex(x => x.Username).IsUnique();
+    }
+
+    /// <summary>ينشئ القاعدة أو يضيف الجداول الجديدة لقاعدة قديمة بدون فقدان بيانات.</summary>
+    public void Initialize()
+    {
+        Database.EnsureCreated();
+        Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"Users\" (\"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Users\" PRIMARY KEY AUTOINCREMENT, \"Username\" TEXT NOT NULL, \"PasswordHash\" TEXT NOT NULL, \"Salt\" TEXT NOT NULL, \"CreatedAt\" TEXT NOT NULL)");
+        Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IF NOT EXISTS \"IX_Users_Username\" ON \"Users\" (\"Username\")");
     }
 
     public static AppDb Create() => Create(AppPaths.DbPath);
