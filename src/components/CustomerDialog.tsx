@@ -4,6 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings } from "@/lib/data";
+import { PhoneInput } from "@/components/PhoneInput";
 import { buildWelcomeMessage, whatsappLink } from "@/lib/reminders";
 import { Customer } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
@@ -79,11 +80,11 @@ export function CustomerDialog({
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
               <Label>{t("mobile")}</Label>
-              <Input value={form.mobile} maxLength={30} onChange={(e) => setForm({ ...form, mobile: e.target.value })} />
+              <PhoneInput value={form.mobile} onChange={(v) => setForm({ ...form, mobile: v })} />
             </div>
             <div className="grid gap-2">
               <Label>{t("whatsapp")}</Label>
-              <Input value={form.whatsapp} maxLength={30} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
+              <PhoneInput value={form.whatsapp} onChange={(v) => setForm({ ...form, whatsapp: v })} />
             </div>
           </div>
           <div className="grid gap-2">

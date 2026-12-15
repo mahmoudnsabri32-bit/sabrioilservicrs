@@ -1,3 +1,4 @@
+import { PhoneInput } from "@/components/PhoneInput";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -117,7 +118,7 @@ function SettingsPage() {
             </div>
             <div className="grid gap-2">
               <Label>{t("whatsapp")}</Label>
-              <Input dir="ltr" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
+              <PhoneInput value={form.whatsapp} onChange={(v) => setForm({ ...form, whatsapp: v })} />
             </div>
             <div className="grid gap-2">
               <Label>{t("address")}</Label>
