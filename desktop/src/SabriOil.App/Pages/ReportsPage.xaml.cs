@@ -3,6 +3,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
+using SabriOil.App.Dialogs;
 using SabriOil.App.Printing;
 using SabriOil.Core;
 using SabriOil.Core.Services;
@@ -49,8 +50,11 @@ public partial class ReportsPage : UserControl
     private void Print_Click(object sender, RoutedEventArgs e)
     {
         var (from, to) = Range();
-        using var db = AppDb.Create();
-        PrintHelper.Print(PrintHelper.Report(db, from, to), "تقرير الصيانة");
+        new PreviewWindow(() =>
+        {
+            using var db = AppDb.Create();
+            return PrintHelper.Report(db, from, to);
+        }, "تقرير الصيانة") { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
     private static string Csv(string? s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";

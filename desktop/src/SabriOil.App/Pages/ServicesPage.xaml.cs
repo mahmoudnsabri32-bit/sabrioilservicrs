@@ -80,8 +80,11 @@ public partial class ServicesPage : UserControl
     private void Invoice_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button b || b.Tag is not int id) return;
-        using var db = AppDb.Create();
-        PrintHelper.Print(PrintHelper.Invoice(db, id), $"فاتورة {id}");
+        new PreviewWindow(() =>
+        {
+            using var db = AppDb.Create();
+            return PrintHelper.Invoice(db, id);
+        }, $"فاتورة {id}") { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
     private void Delete_Click(object sender, RoutedEventArgs e)

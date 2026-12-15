@@ -39,6 +39,7 @@
                         <Button Content="نسخة احتياطية الآن" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" Click="Backup_Click"/>
                         <Button Content="استعادة من نسخة" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="Restore_Click"/>
                         <Button Content="فتح مجلد النسخ التلقائية" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="OpenFolder_Click"/>
+                        <Button Content="استيراد بيانات الموقع القديم" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="Import_Click"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>

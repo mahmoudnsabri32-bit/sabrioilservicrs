@@ -83,6 +83,25 @@ public partial class SettingsPage : UserControl
     private async void CheckUpdate_Click(object sender, RoutedEventArgs e) =>
         await Updater.CheckAndPromptAsync(Window.GetWindow(this), false);
 
+    private void Import_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog { Filter = "ملف البيانات|*.json" };
+        if (dlg.ShowDialog() != true) return;
+        try
+        {
+            var json = File.ReadAllText(dlg.FileName);
+            using var db = AppDb.Create();
+            BackupService.Backup(db, Path.Combine(AppPaths.BackupDir, $"before-import-{DateTime.Now:yyyyMMdd-HHmmss}.db"));
+            var r = LegacyImporter.Import(db, json);
+            MessageBox.Show($"تم الاستيراد:\nعملاء: {r.Customers}\nسيارات: {r.Vehicles}\nصيانات: {r.Services}\nتم تخطي (مستورد سابقاً): {r.Skipped}",
+                "Sabri Oil Services");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("فشل الاستيراد: " + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private void OpenFolder_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(AppPaths.BackupDir) { UseShellExecute = true });
 

@@ -1,6 +1,10 @@
 using System.IO;
+using System.Printing;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Microsoft.Win32;
+using SabriOil.App.Printing;
 using Microsoft.EntityFrameworkCore;
 using SabriOil.Core;
 using SabriOil.Core.Services;
@@ -44,13 +48,48 @@ public partial class StickerWindow : Window
         }
         bmp.Freeze();
         QrImage.Source = bmp;
+
+        var queues = PrintTargets.Queues();
+        PrinterBox.ItemsSource = queues;
+        PrinterBox.SelectedItem = PrintTargets.Default(queues);
     }
 
     private static byte[] QrImage_Png(string text) => SabriOil.Core.Services.QrImage.Png(text);
 
     private void Print_Click(object sender, RoutedEventArgs e)
     {
+        if (PrinterBox.SelectedItem is not PrintQueue q)
+        {
+            MessageBox.Show("ما في طابعة مثبتة. جرّب \"حفظ كصورة PNG\" وطبعها من أي برنامج.", "تنبيه");
+            return;
+        }
+        try
+        {
+            var pd = new System.Windows.Controls.PrintDialog { PrintQueue = q };
+            pd.PrintVisual(StickerRoot, "Sabri sticker");
+        }
+        catch (Exception ex) { MessageBox.Show("فشلت الطباعة: " + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
+    private void Dialog_Click(object sender, RoutedEventArgs e)
+    {
         var pd = new System.Windows.Controls.PrintDialog();
         if (pd.ShowDialog() == true) pd.PrintVisual(StickerRoot, "Sabri sticker");
+    }
+
+    private void Png_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new SaveFileDialog { Filter = "صورة PNG|*.png", FileName = $"sticker-{PlateText.Text}.png" };
+        if (dlg.ShowDialog() != true) return;
+        const double scale = 300.0 / 96.0; // 300 DPI
+        var w = (int)Math.Round(StickerRoot.ActualWidth * scale);
+        var h = (int)Math.Round(StickerRoot.ActualHeight * scale);
+        var rtb = new RenderTargetBitmap(w, h, 300, 300, PixelFormats.Pbgra32);
+        rtb.Render(StickerRoot);
+        var enc = new PngBitmapEncoder();
+        enc.Frames.Add(BitmapFrame.Create(rtb));
+        using var fs = File.Create(dlg.FileName);
+        enc.Save(fs);
+        MessageBox.Show("تم الحفظ (60×90 ملم بدقة 300 DPI)", "Sabri Oil Services");
     }
 }

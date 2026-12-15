@@ -7,6 +7,7 @@ public class Customer
     public string? Phone { get; set; }
     public string? Whatsapp { get; set; }
     public string? Notes { get; set; }
+    public string? LegacyId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public List<Vehicle> Vehicles { get; set; } = new();
 }
@@ -24,6 +25,7 @@ public class Vehicle
     public string? Color { get; set; }
     public int? CurrentOdometer { get; set; }
     public string? Notes { get; set; }
+    public string? LegacyId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public List<ServiceRecord> ServiceRecords { get; set; } = new();
 
@@ -51,6 +53,7 @@ public class ServiceRecord
     public DateTime? NextServiceDate { get; set; }
     public double Price { get; set; }
     public string? Notes { get; set; }
+    public string? LegacyId { get; set; }
 
     public string FiltersText => string.Join("، ", new[]
     {

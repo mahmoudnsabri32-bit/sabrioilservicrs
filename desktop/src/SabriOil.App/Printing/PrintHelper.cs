@@ -22,6 +22,16 @@ public static class PrintHelper
         pd.PrintDocument(((IDocumentPaginatorSource)doc).DocumentPaginator, title);
     }
 
+    public static void PrintTo(System.Printing.PrintQueue queue, FlowDocument doc, string title)
+    {
+        var pd = new PrintDialog { PrintQueue = queue };
+        doc.PageHeight = pd.PrintableAreaHeight;
+        doc.PageWidth = pd.PrintableAreaWidth;
+        doc.PagePadding = new Thickness(40);
+        doc.ColumnWidth = pd.PrintableAreaWidth;
+        pd.PrintDocument(((IDocumentPaginatorSource)doc).DocumentPaginator, title);
+    }
+
     private static FlowDocument NewDoc() => new()
     {
         FlowDirection = FlowDirection.RightToLeft,

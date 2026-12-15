@@ -27,7 +27,28 @@ public static class PhoneUtil
         if (digits.Length == 0) return null;
         if (raw.TrimStart().StartsWith("+")) return digits;
         if (digits.StartsWith("00")) return digits[2..];
-        if (digits.StartsWith("0")) return "970" + digits[1..];
+        if (digits.StartsWith("0"))
+        {
+            // 059 / 056 = شرائح فلسطينية (970)، والباقي (050 052 053 054 055 058) = شرائح 972
+            var local = digits[1..];
+            return (local.StartsWith("59") || local.StartsWith("56") ? "970" : "972") + local;
+        }
+        return digits;
+    }
+
+    /// <summary>ينظف رقم قديم: يشيل المسافات والشرطات، و"+9720..." يصير "+972...". يرجع null إذا ما في أرقام.</summary>
+    public static string? Clean(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var digits = new string(raw.Where(char.IsDigit).ToArray());
+        if (digits.Length == 0) return null;
+        if (raw.TrimStart().StartsWith("+") || digits.StartsWith("00"))
+        {
+            if (digits.StartsWith("00")) digits = digits[2..];
+            foreach (var cc in new[] { "970", "972" })
+                if (digits.StartsWith(cc + "0")) digits = cc + digits[(cc.Length + 1)..];
+            return "+" + digits;
+        }
         return digits;
     }
 }

@@ -130,3 +130,77 @@ public class UpdateTests
         Assert.Null(UpdateChecker.Parse(Json("v0.9.0", "https://evil.example.com/x.exe"), new Version(0, 3, 0, 0)));
     }
 }
+
+public class ImportTests
+{
+    private const string Json = @"{
+ ""customers"":[[""c1"",""أحمد"",""0523358887"",""+9720595878718"","""",""2026-08-08T13:37:25.245471+00:00""],[""c2"",""بدون"","""",""+"","""",""2026-08-09T13:37:25+00:00""]],
+ ""vehicles"":[[""v1"",""c1"",""Kia"",""Rio"",2014,""7606398`"","""",1000,""2026-08-08T14:44:28+00:00""]],
+ ""services"":[[""s1"",""v1"",""2026-08-08"",5000,""Total"",""5W30"",4,true,true,false,false,""1 | 1"","""",10000,""2027-02-08""]]
+}";
+
+    [Fact]
+    public void Import_Works_AndIsIdempotent()
+    {
+        var conn = new SqliteConnection("DataSource=:memory:");
+        conn.Open();
+        using var db = new AppDb(new DbContextOptionsBuilder<AppDb>().UseSqlite(conn).Options);
+        db.Initialize();
+
+        var r1 = LegacyImporter.Import(db, Json);
+        Assert.Equal(2, r1.Customers);
+        Assert.Equal(1, r1.Vehicles);
+        Assert.Equal(1, r1.Services);
+
+        var r2 = LegacyImporter.Import(db, Json);
+        Assert.Equal(0, r2.Customers + r2.Vehicles + r2.Services);
+
+        var c = db.Customers.First(x => x.LegacyId == "c1");
+        Assert.Equal("0523358887", c.Phone);
+        Assert.Equal("+972595878718", c.Whatsapp);
+        Assert.Null(db.Customers.First(x => x.LegacyId == "c2").Whatsapp);
+
+        var v = db.Vehicles.Single();
+        Assert.Equal("7606398", v.PlateNumber);
+        Assert.Equal(5000, v.CurrentOdometer);
+        var s = db.ServiceRecords.Single();
+        Assert.Equal(5000, s.IntervalKm);
+        Assert.Equal(6, s.IntervalMonths);
+    }
+
+    [Fact]
+    public void Initialize_AddsColumnsToOldDb()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "old-" + Guid.NewGuid() + ".db");
+        using (var c = new SqliteConnection($"Data Source={path}"))
+        {
+            c.Open();
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = "CREATE TABLE Customers (Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, Phone TEXT, Whatsapp TEXT, Notes TEXT, CreatedAt TEXT NOT NULL); INSERT INTO Customers (Name, CreatedAt) VALUES ('قديم','2026-01-01');";
+            cmd.ExecuteNonQuery();
+        }
+        SqliteConnection.ClearAllPools();
+        using (var db = AppDb.Create(path))
+        {
+            db.Initialize();
+            Assert.Equal("قديم", db.Customers.Single().Name);
+            Assert.Null(db.Customers.Single().LegacyId);
+        }
+        SqliteConnection.ClearAllPools();
+        File.Delete(path);
+    }
+
+    [Theory]
+    [InlineData("0523358887", "972523358887")]
+    [InlineData("0599123456", "970599123456")]
+    [InlineData("0569123456", "970569123456")]
+    public void LocalPrefixes(string raw, string expected) => Assert.Equal(expected, PhoneUtil.ToWhatsapp(raw));
+
+    [Theory]
+    [InlineData("+972 0503521118", "+972503521118")]
+    [InlineData("+9720595878718", "+970595878718")]
+    [InlineData("+ 972598137685", "+972598137685")]
+    [InlineData("+", null)]
+    [InlineData("059-2274914", "0592274914")]
+    public void CleanPhones(string raw, string? expected) => Assert.Equal(expected, PhoneUtil.Clean(raw));
+}

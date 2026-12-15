@@ -34,6 +34,37 @@ public class AppDb : DbContext
         Database.EnsureCreated();
         Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"Users\" (\"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Users\" PRIMARY KEY AUTOINCREMENT, \"Username\" TEXT NOT NULL, \"PasswordHash\" TEXT NOT NULL, \"Salt\" TEXT NOT NULL, \"CreatedAt\" TEXT NOT NULL)");
         Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IF NOT EXISTS \"IX_Users_Username\" ON \"Users\" (\"Username\")");
+        EnsureColumn("Customers", "LegacyId", "TEXT NULL");
+        EnsureColumn("Vehicles", "LegacyId", "TEXT NULL");
+        EnsureColumn("ServiceRecords", "LegacyId", "TEXT NULL");
+    }
+
+    private void EnsureColumn(string table, string column, string typeSql)
+    {
+        var conn = Database.GetDbConnection();
+        var wasClosed = conn.State != System.Data.ConnectionState.Open;
+        if (wasClosed) conn.Open();
+        try
+        {
+            var exists = false;
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "PRAGMA table_info(\"" + table + "\")";
+                using var r = cmd.ExecuteReader();
+                while (r.Read())
+                    if (string.Equals(r.GetString(1), column, StringComparison.OrdinalIgnoreCase)) exists = true;
+            }
+            if (!exists)
+            {
+                using var alter = conn.CreateCommand();
+                alter.CommandText = "ALTER TABLE \"" + table + "\" ADD COLUMN \"" + column + "\" " + typeSql;
+                alter.ExecuteNonQuery();
+            }
+        }
+        finally
+        {
+            if (wasClosed) conn.Close();
+        }
     }
 
     public static AppDb Create() => Create(AppPaths.DbPath);
