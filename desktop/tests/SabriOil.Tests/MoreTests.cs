@@ -203,7 +203,7 @@ public class ImportTests
 
     [Theory]
     [InlineData("+972 0503521118", "+972503521118")]
-    [InlineData("+9720595878718", "+970595878718")]
+    [InlineData("+9720595878718", "+972595878718")]
     [InlineData("+ 972598137685", "+972598137685")]
     [InlineData("+", null)]
     [InlineData("059-2274914", "0592274914")]
