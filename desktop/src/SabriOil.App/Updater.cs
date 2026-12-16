@@ -39,7 +39,12 @@ public static class Updater
             "تحديث البرنامج", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (ask != MessageBoxResult.Yes) return;
 
-        var path = Path.Combine(Path.GetTempPath(), "SabriOilServices-Setup.exe");
+        // ملف باسم فريد: ما يتعارض مع ملف قديم مقفول (مثلاً محاولة تحديث سابقة لسا شغالة)
+        foreach (var old in Directory.GetFiles(Path.GetTempPath(), "SabriOilServices-Setup*.exe"))
+        {
+            try { File.Delete(old); } catch { /* مقفول: نتجاهله */ }
+        }
+        var path = Path.Combine(Path.GetTempPath(), $"SabriOilServices-Setup-{Guid.NewGuid():N}.exe");
         var oldTitle = owner.Title;
         try
         {
