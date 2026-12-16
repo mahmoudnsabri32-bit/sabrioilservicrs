@@ -36,6 +36,9 @@ public partial class StickerWindow : Window
             }.Where(x => x != null));
         if (NextText.Text.Length == 0) NextText.Text = "—";
         LastText.Text = last == null ? "" : $"آخر صيانة: {last.Date:yyyy-MM-dd} - {last.Odometer:N0} كم";
+        OilText.Text = last == null ? "" : $"زيت: {$"{last.OilType} {last.Viscosity}".Trim()}";
+        FooterText.Text = string.Join("  |  ", new[] { phone, SettingsStore.Get(db, SettingsStore.GarageAddress) }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        if (FooterText.Text.Length == 0) FooterText.Text = garage;
 
         var png = QrImage_Png(QrTextBuilder.Build(v, last, garage, phone));
         var bmp = new BitmapImage();

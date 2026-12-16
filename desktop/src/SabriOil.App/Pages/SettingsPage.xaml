@@ -6,7 +6,7 @@
         <StackPanel MaxWidth="640" HorizontalAlignment="Right">
             <TextBlock Text="الإعدادات" FontSize="26" FontWeight="Bold" Margin="0,0,0,14"/>
 
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="بيانات الكراج (تظهر على الفاتورة والستيكر)" FontWeight="SemiBold" Margin="0,0,0,10"/>
                     <TextBlock Text="اسم الكراج" Style="{StaticResource FieldLabel}"/>
@@ -31,7 +31,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="النسخ الاحتياطي" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <TextBlock x:Name="BackupInfo" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -44,7 +44,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock x:Name="UserTitle" FontWeight="SemiBold" Margin="0,0,0,10"/>
                     <TextBlock Text="كلمة السر الحالية" Style="{StaticResource FieldLabel}"/>
@@ -55,7 +55,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock x:Name="VersionText" FontWeight="SemiBold" Margin="0,0,0,8"/>
                     <TextBlock Text="البرنامج بيفحص التحديثات تلقائياً عند الفتح إذا في إنترنت." Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>

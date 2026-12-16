@@ -14,20 +14,20 @@
             <Button Content="تصدير Excel (CSV)" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="Csv_Click"/>
         </StackPanel>
         <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,14">
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16">
+            <Border Style="{StaticResource CardBorder}" Padding="16">
                 <StackPanel><TextBlock Text="عدد الصيانات" Foreground="{StaticResource Muted}"/><TextBlock x:Name="CountText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
                 <StackPanel><TextBlock Text="الإيراد (₪)" Foreground="{StaticResource Muted}"/><TextBlock x:Name="RevenueText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
                 <StackPanel><TextBlock Text="عملاء جدد" Foreground="{StaticResource Muted}"/><TextBlock x:Name="CustText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
                 <StackPanel><TextBlock Text="سيارات جديدة" Foreground="{StaticResource Muted}"/><TextBlock x:Name="VehText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
         </UniformGrid>
-        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="4">
+        <Border Style="{StaticResource CardBorder}" Padding="4">
             <DataGrid x:Name="Grid" Style="{StaticResource Grid}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="التاريخ" Binding="{Binding Date}" Width="1*"/>

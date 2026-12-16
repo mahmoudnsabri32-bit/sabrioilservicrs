@@ -10,7 +10,7 @@
                 <TextBlock Text="• مستوى زيت المحرك    • ماء المساحات    • ماء التبريد    • قراءة العداد والتأكد من المسافة المقطوعة" Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
-        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="4">
+        <Border Style="{StaticResource CardBorder}" Padding="4">
             <DataGrid x:Name="Grid" Style="{StaticResource Grid}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="الحالة" Binding="{Binding StateText}" Width="2*"/>

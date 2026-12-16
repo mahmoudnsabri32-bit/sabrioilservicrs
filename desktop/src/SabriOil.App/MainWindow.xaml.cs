@@ -1,17 +1,67 @@
+using System.Net.Http;
+using System.Net.NetworkInformation;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using SabriOil.App.Pages;
 
 namespace SabriOil.App;
 
 public partial class MainWindow : Window
 {
+    private static readonly HttpClient WaHttp = new() { Timeout = TimeSpan.FromSeconds(6) };
+    private readonly DispatcherTimer _waTimer = new() { Interval = TimeSpan.FromSeconds(30) };
+    private bool _checking;
+
     public MainWindow()
     {
         InitializeComponent();
+        VersionText.Text = "v" + Updater.Current.ToString(3);
         Navigate("dash");
-        Loaded += async (_, _) => await Updater.CheckAndPromptAsync(this, true);
+
+        _waTimer.Tick += async (_, _) => await CheckWhatsappAsync();
+        Loaded += async (_, _) =>
+        {
+            _waTimer.Start();
+            await CheckWhatsappAsync();
+            await Updater.CheckAndPromptAsync(this, true);
+        };
+        Closed += (_, _) => _waTimer.Stop();
+    }
+
+    private async Task CheckWhatsappAsync()
+    {
+        if (_checking) return;
+        _checking = true;
+        var ok = false;
+        try
+        {
+            if (NetworkInterface.GetIsNetworkAvailable())
+            {
+                using var req = new HttpRequestMessage(HttpMethod.Head, "https://web.whatsapp.com/");
+                using var resp = await WaHttp.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
+                ok = true; // أي رد من خوادم واتساب يعني الاتصال شغال
+            }
+        }
+        catch
+        {
+            ok = false;
+        }
+        finally
+        {
+            _checking = false;
+        }
+        WaDot.Fill = new SolidColorBrush(ok ? Color.FromRgb(0x25, 0xB8, 0x5A) : Color.FromRgb(0xD9, 0x3B, 0x3B));
+        WaText.Text = ok ? "واتساب: أونلاين" : "واتساب: أوفلاين";
+    }
+
+    private async void WaBadge_Click(object sender, MouseButtonEventArgs e)
+    {
+        WaDot.Fill = new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0x9A));
+        WaText.Text = "واتساب: جاري الفحص...";
+        await CheckWhatsappAsync();
     }
 
     private void Nav_Click(object sender, RoutedEventArgs e)

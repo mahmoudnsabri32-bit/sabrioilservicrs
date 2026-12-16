@@ -9,7 +9,7 @@
             <TextBox x:Name="SearchBox" Width="260" Padding="8,7" HorizontalAlignment="Left" Margin="24,0,0,0"
                      TextChanged="Search_Changed" ToolTip="بحث بالاسم أو الجوال"/>
         </DockPanel>
-        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="4">
+        <Border Style="{StaticResource CardBorder}" Padding="4">
             <DataGrid x:Name="Grid" Style="{StaticResource Grid}" MouseDoubleClick="Grid_DoubleClick">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="2*"/>

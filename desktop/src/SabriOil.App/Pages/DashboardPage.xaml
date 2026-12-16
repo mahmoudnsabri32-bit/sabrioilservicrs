@@ -12,25 +12,25 @@
         </DockPanel>
 
         <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,16">
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="0,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,0">
                 <StackPanel>
                     <TextBlock Text="العملاء" Foreground="{StaticResource Muted}"/>
                     <TextBlock x:Name="CustomersCount" FontSize="28" FontWeight="Bold"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
                 <StackPanel>
                     <TextBlock Text="السيارات" Foreground="{StaticResource Muted}"/>
                     <TextBlock x:Name="VehiclesCount" FontSize="28" FontWeight="Bold"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
                 <StackPanel>
                     <TextBlock Text="صيانات آخر 30 يوم" Foreground="{StaticResource Muted}"/>
                     <TextBlock x:Name="ServicesCount" FontSize="28" FontWeight="Bold"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource Dark}" CornerRadius="10" Padding="16" Margin="12,0,0,0">
+            <Border Background="{StaticResource Dark}" CornerRadius="14" Padding="16" Margin="12,0,0,0">
                 <StackPanel>
                     <TextBlock Text="تنبيهات تحتاج متابعة" Foreground="#CFCBC5"/>
                     <TextBlock x:Name="AlertsCount" FontSize="28" FontWeight="Bold" Foreground="White"/>
@@ -39,7 +39,7 @@
         </UniformGrid>
 
         <TextBlock DockPanel.Dock="Top" Text="التذكيرات" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
-        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="4">
+        <Border Style="{StaticResource CardBorder}" Padding="4">
             <DataGrid x:Name="Grid" Style="{StaticResource Grid}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="الحالة" Binding="{Binding StateText}" Width="2*"/>
