@@ -27,7 +27,7 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
 
       - name: Test
-        run: dotnet test desktop/tests/SabriOil.Tests/SabriOil.Tests.csproj -c Release
+        run: dotnet test desktop/tests/SabriOil.Tests/SabriOil.Tests.csproj -c Release --logger GitHubActions
 
       - name: Publish (self-contained single file)
         run: >
