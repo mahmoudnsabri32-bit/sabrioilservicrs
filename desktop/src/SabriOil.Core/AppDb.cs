@@ -47,14 +47,18 @@ public class AppDb : DbContext
         try
         {
             var exists = false;
+            var tableFound = false;
             using (var cmd = conn.CreateCommand())
             {
                 cmd.CommandText = "PRAGMA table_info(\"" + table + "\")";
                 using var r = cmd.ExecuteReader();
                 while (r.Read())
+                {
+                    tableFound = true;
                     if (string.Equals(r.GetString(1), column, StringComparison.OrdinalIgnoreCase)) exists = true;
+                }
             }
-            if (!exists)
+            if (tableFound && !exists)
             {
                 using var alter = conn.CreateCommand();
                 alter.CommandText = "ALTER TABLE \"" + table + "\" ADD COLUMN \"" + column + "\" " + typeSql;

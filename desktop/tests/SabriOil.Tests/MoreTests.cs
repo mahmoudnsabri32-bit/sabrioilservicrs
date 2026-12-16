@@ -172,19 +172,24 @@ public class ImportTests
     public void Initialize_AddsColumnsToOldDb()
     {
         var path = Path.Combine(Path.GetTempPath(), "old-" + Guid.NewGuid() + ".db");
-        using (var c = new SqliteConnection($"Data Source={path}"))
+        using (var db = AppDb.Create(path))
         {
-            c.Open();
-            using var cmd = c.CreateCommand();
-            cmd.CommandText = "CREATE TABLE Customers (Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, Phone TEXT, Whatsapp TEXT, Notes TEXT, CreatedAt TEXT NOT NULL); INSERT INTO Customers (Name, CreatedAt) VALUES ('قديم','2026-01-01');";
-            cmd.ExecuteNonQuery();
+            db.Initialize();
+            db.Database.ExecuteSqlRaw("INSERT INTO Customers (Name, CreatedAt) VALUES ('قديم','2026-01-01')");
+            // نحاكي قاعدة النسخة القديمة: بدون أعمدة LegacyId
+            db.Database.ExecuteSqlRaw("ALTER TABLE Customers DROP COLUMN LegacyId");
+            db.Database.ExecuteSqlRaw("ALTER TABLE Vehicles DROP COLUMN LegacyId");
+            db.Database.ExecuteSqlRaw("ALTER TABLE ServiceRecords DROP COLUMN LegacyId");
         }
         SqliteConnection.ClearAllPools();
         using (var db = AppDb.Create(path))
         {
             db.Initialize();
-            Assert.Equal("قديم", db.Customers.Single().Name);
-            Assert.Null(db.Customers.Single().LegacyId);
+            var c = db.Customers.Single();
+            Assert.Equal("قديم", c.Name);
+            Assert.Null(c.LegacyId);
+            Assert.Empty(db.Vehicles.ToList());
+            Assert.Empty(db.ServiceRecords.ToList());
         }
         SqliteConnection.ClearAllPools();
         File.Delete(path);
