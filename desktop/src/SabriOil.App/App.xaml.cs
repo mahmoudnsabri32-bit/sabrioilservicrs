@@ -42,5 +42,7 @@ public partial class App : Application
         MainWindow = main;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         main.Show();
+        CloudManager.Init();
+        CloudManager.RequestSync(2000);
     }
 }

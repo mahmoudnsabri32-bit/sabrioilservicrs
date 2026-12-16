@@ -127,6 +127,7 @@ public static class Repo
     {
         var s = db.ServiceRecords.Find(id);
         if (s == null) return;
+        if (s.LegacyId != null) db.PendingDeletes.Add(new PendingDelete { TableName = "services", RemoteId = s.LegacyId });
         db.ServiceRecords.Remove(s);
         db.SaveChanges();
     }
@@ -135,6 +136,7 @@ public static class Repo
     {
         var c = db.Customers.Find(id);
         if (c == null) return;
+        if (c.LegacyId != null) db.PendingDeletes.Add(new PendingDelete { TableName = "customers", RemoteId = c.LegacyId });
         db.Customers.Remove(c);
         db.SaveChanges();
     }
@@ -143,6 +145,7 @@ public static class Repo
     {
         var v = db.Vehicles.Find(id);
         if (v == null) return;
+        if (v.LegacyId != null) db.PendingDeletes.Add(new PendingDelete { TableName = "vehicles", RemoteId = v.LegacyId });
         db.Vehicles.Remove(v);
         db.SaveChanges();
     }

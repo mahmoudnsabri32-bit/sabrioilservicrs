@@ -41,7 +41,17 @@
             </Grid.RowDefinitions>
             <ContentControl x:Name="ContentHost" Grid.Row="0" Margin="30,26,30,8"/>
             <Grid Grid.Row="1" FlowDirection="LeftToRight" Margin="30,0,30,14">
-                <Border x:Name="WaBadge" HorizontalAlignment="Right" Background="White" BorderBrush="{StaticResource Line}"
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Border x:Name="SyncBadge" Background="White" BorderBrush="{StaticResource Line}"
+                        BorderThickness="1" CornerRadius="16" Padding="12,4" Margin="0,0,8,0" Cursor="Hand"
+                        MouseLeftButtonUp="SyncBadge_Click"
+                        ToolTip="مزامنة البيانات مع الموقع (للبطاقة الإلكترونية). اضغط للمزامنة الآن.">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="SyncDot" Width="10" Height="10" Fill="#9A9A9A" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SyncText" Text="المزامنة: غير مفعّلة" FlowDirection="RightToLeft" FontSize="12.5"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="WaBadge" Background="White" BorderBrush="{StaticResource Line}"
                         BorderThickness="1" CornerRadius="16" Padding="12,4" Cursor="Hand"
                         MouseLeftButtonUp="WaBadge_Click"
                         ToolTip="يفحص إذا الإنترنت واصل لخوادم واتساب (مش حالة حسابك). اضغط لإعادة الفحص.">
@@ -50,6 +60,7 @@
                         <TextBlock x:Name="WaText" Text="واتساب: جاري الفحص..." FlowDirection="RightToLeft" FontSize="12.5"/>
                     </StackPanel>
                 </Border>
+                </StackPanel>
             </Grid>
         </Grid>
     </Grid>

@@ -17,8 +17,14 @@ public partial class StickerWindow : Window
     {
         InitializeComponent();
         using var db = AppDb.Create();
-        var v = db.Vehicles.AsNoTracking().Include(x => x.Customer).Include(x => x.ServiceRecords)
+        var v = db.Vehicles.Include(x => x.Customer).Include(x => x.ServiceRecords)
             .First(x => x.Id == vehicleId);
+        _cloud = CloudManager.IsEnabled(db);
+        if (_cloud && v.LegacyId == null)
+        {
+            v.LegacyId = Guid.NewGuid().ToString();
+            db.SaveChanges();
+        }
         var last = v.ServiceRecords.OrderByDescending(s => s.Date).ThenByDescending(s => s.Id).FirstOrDefault();
         var garage = SettingsStore.Get(db, SettingsStore.GarageName, "Sabri Oil Services");
         var phone = SettingsStore.Get(db, SettingsStore.GaragePhone);
@@ -40,7 +46,10 @@ public partial class StickerWindow : Window
         FooterText.Text = string.Join("  |  ", new[] { phone, SettingsStore.Get(db, SettingsStore.GarageAddress) }.Where(x => !string.IsNullOrWhiteSpace(x)));
         if (FooterText.Text.Length == 0) FooterText.Text = garage;
 
-        var png = QrImage_Png(QrTextBuilder.Build(v, last, garage, phone));
+        var qrContent = _cloud && v.LegacyId != null
+            ? CardLinks.Url(CloudManager.CardBaseUrl(db), v.LegacyId)
+            : QrTextBuilder.Build(v, last, garage, phone);
+        var png = QrImage_Png(qrContent);
         var bmp = new BitmapImage();
         using (var ms = new MemoryStream(png))
         {
@@ -55,6 +64,21 @@ public partial class StickerWindow : Window
         var queues = PrintTargets.Queues();
         PrinterBox.ItemsSource = queues;
         PrinterBox.SelectedItem = PrintTargets.Default(queues);
+
+        CardStatus.Text = _cloud
+            ? "جاري مزامنة البطاقة الإلكترونية..."
+            : "الـ QR نص عادي (بدون إنترنت). لتفعيل البطاقة الإلكترونية: الإعدادات ثم الاتصال بالإنترنت.";
+        if (_cloud) Loaded += async (_, _) => await SyncCardAsync();
+    }
+
+    private readonly bool _cloud;
+
+    private async Task SyncCardAsync()
+    {
+        var (ok, msg) = await CloudManager.SyncNowAsync();
+        CardStatus.Text = ok
+            ? "✓ البطاقة الإلكترونية جاهزة، الـ QR بيفتحها على موبايل الزبون."
+            : $"{msg}\nالـ QR رح يفتح البطاقة بعد أول مزامنة ناجحة.";
     }
 
     private static byte[] QrImage_Png(string text) => SabriOil.Core.Services.QrImage.Png(text);

@@ -29,6 +29,9 @@ public partial class MainWindow : Window
             await Updater.CheckAndPromptAsync(this, true);
         };
         Closed += (_, _) => _waTimer.Stop();
+        CloudManager.StatusChanged += UpdateSyncBadge;
+        Closed += (_, _) => CloudManager.StatusChanged -= UpdateSyncBadge;
+        UpdateSyncBadge();
     }
 
     private async Task CheckWhatsappAsync()
@@ -55,6 +58,25 @@ public partial class MainWindow : Window
         }
         WaDot.Fill = new SolidColorBrush(ok ? Color.FromRgb(0x25, 0xB8, 0x5A) : Color.FromRgb(0xD9, 0x3B, 0x3B));
         WaText.Text = ok ? "واتساب: أونلاين" : "واتساب: أوفلاين";
+    }
+
+    private void UpdateSyncBadge()
+    {
+        SyncText.Text = CloudManager.StatusText;
+        SyncDot.Fill = new SolidColorBrush(CloudManager.State switch
+        {
+            CloudState.Ok => Color.FromRgb(0x25, 0xB8, 0x5A),
+            CloudState.Syncing => Color.FromRgb(0xE8, 0xA3, 0x17),
+            CloudState.Offline => Color.FromRgb(0xE8, 0xA3, 0x17),
+            CloudState.Error => Color.FromRgb(0xD9, 0x3B, 0x3B),
+            _ => Color.FromRgb(0x9A, 0x9A, 0x9A),
+        });
+    }
+
+    private async void SyncBadge_Click(object sender, MouseButtonEventArgs e)
+    {
+        var (ok, msg) = await CloudManager.SyncNowAsync();
+        if (!ok) MessageBox.Show(this, msg, "المزامنة", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private async void WaBadge_Click(object sender, MouseButtonEventArgs e)

@@ -21,6 +21,10 @@ public partial class SettingsPage : UserControl
         KmBox.Text = SettingsStore.Get(db, SettingsStore.DefaultIntervalKm, "5000");
         MonthsBox.Text = SettingsStore.Get(db, SettingsStore.DefaultIntervalMonths, "3");
         TemplateBox.Text = SettingsStore.Get(db, ReminderMessages.SettingKey, ReminderMessages.DefaultTemplate);
+        CloudEmailBox.Text = SettingsStore.Get(db, CloudConfig.KeyEmail);
+        CloudEnabledCheck.IsChecked = SettingsStore.Get(db, CloudConfig.KeyEnabled) == "1";
+        var last = SettingsStore.Get(db, CloudConfig.KeyLastSync);
+        CloudInfo.Text = last == "" ? "لسا ما تمت أي مزامنة." : $"آخر مزامنة ناجحة: {last}";
         UserTitle.Text = $"تغيير كلمة السر (المستخدم: {Session.UserName})";
         VersionText.Text = $"رقم النسخة: {Updater.Current.ToString(3)}";
         BackupInfo.Text = $"ملف البيانات: {AppPaths.DbPath}\nبيتعمل نسخة تلقائية يومياً (آخر 14 نسخة) في: {AppPaths.BackupDir}";
@@ -82,6 +86,53 @@ public partial class SettingsPage : UserControl
 
     private async void CheckUpdate_Click(object sender, RoutedEventArgs e) =>
         await Updater.CheckAndPromptAsync(Window.GetWindow(this), false);
+
+    private async void SaveCloud_Click(object sender, RoutedEventArgs e)
+    {
+        var email = CloudEmailBox.Text.Trim();
+        var pass = CloudPassBox.Password;
+        using var db = AppDb.Create();
+        var hasSavedPass = SettingsStore.Get(db, CloudConfig.KeyPassword) != "";
+        var emailChanged = email != SettingsStore.Get(db, CloudConfig.KeyEmail);
+
+        if (CloudEnabledCheck.IsChecked == true)
+        {
+            if (email == "") { MessageBox.Show("اكتب بريد حسابك على الموقع", "تنبيه"); return; }
+            if (pass == "" && (!hasSavedPass || emailChanged))
+            {
+                MessageBox.Show("اكتب كلمة سر الموقع", "تنبيه");
+                return;
+            }
+            if (pass != "")
+            {
+                CloudInfo.Text = "جاري اختبار الدخول...";
+                var err = await CloudManager.TestLoginAsync(email, pass);
+                if (err != null) { CloudInfo.Text = err; MessageBox.Show(err, "تعذر الاتصال", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+                SettingsStore.Set(db, CloudConfig.KeyPassword, CloudManager.Protect(pass));
+            }
+        }
+        SettingsStore.Set(db, CloudConfig.KeyEmail, email);
+        SettingsStore.Set(db, CloudConfig.KeyEnabled, CloudEnabledCheck.IsChecked == true ? "1" : "0");
+        CloudPassBox.Clear();
+        if (CloudEnabledCheck.IsChecked == true)
+        {
+            var (ok, msg) = await CloudManager.SyncNowAsync();
+            CloudInfo.Text = msg;
+        }
+        else
+        {
+            CloudInfo.Text = "تم إيقاف المزامنة.";
+            CloudManager.Init();
+            CloudManager.RequestSync(10);
+        }
+    }
+
+    private async void SyncNow_Click(object sender, RoutedEventArgs e)
+    {
+        CloudInfo.Text = "جاري المزامنة...";
+        var (_, msg) = await CloudManager.SyncNowAsync();
+        CloudInfo.Text = msg;
+    }
 
     private void Import_Click(object sender, RoutedEventArgs e)
     {

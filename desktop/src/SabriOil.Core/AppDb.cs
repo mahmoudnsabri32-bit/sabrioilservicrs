@@ -12,6 +12,23 @@ public class AppDb : DbContext
     public DbSet<ServiceRecord> ServiceRecords => Set<ServiceRecord>();
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<PendingDelete> PendingDeletes => Set<PendingDelete>();
+
+    /// <summary>يُطلق بعد أي حفظ يغيّر العملاء أو السيارات أو الصيانات (للمزامنة).</summary>
+    public static event Action? DataChanged;
+
+    /// <summary>يوقف إطلاق DataChanged لهذا الاتصال (تستخدمه المزامنة نفسها).</summary>
+    public bool RaiseChanged { get; set; } = true;
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        var relevant = RaiseChanged && ChangeTracker.Entries().Any(e =>
+            (e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted)
+            && (e.Entity is Customer or Vehicle or ServiceRecord or PendingDelete));
+        var n = base.SaveChanges(acceptAllChangesOnSuccess);
+        if (relevant) DataChanged?.Invoke();
+        return n;
+    }
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -34,6 +51,7 @@ public class AppDb : DbContext
         Database.EnsureCreated();
         Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"Users\" (\"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Users\" PRIMARY KEY AUTOINCREMENT, \"Username\" TEXT NOT NULL, \"PasswordHash\" TEXT NOT NULL, \"Salt\" TEXT NOT NULL, \"CreatedAt\" TEXT NOT NULL)");
         Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IF NOT EXISTS \"IX_Users_Username\" ON \"Users\" (\"Username\")");
+        Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"PendingDeletes\" (\"Id\" INTEGER NOT NULL CONSTRAINT \"PK_PendingDeletes\" PRIMARY KEY AUTOINCREMENT, \"TableName\" TEXT NOT NULL, \"RemoteId\" TEXT NOT NULL)");
         EnsureColumn("Customers", "LegacyId", "TEXT NULL");
         EnsureColumn("Vehicles", "LegacyId", "TEXT NULL");
         EnsureColumn("ServiceRecords", "LegacyId", "TEXT NULL");

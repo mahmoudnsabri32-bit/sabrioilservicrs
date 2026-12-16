@@ -71,6 +71,13 @@ public class User
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 }
 
+public class PendingDelete
+{
+    public int Id { get; set; }
+    public string TableName { get; set; } = "";
+    public string RemoteId { get; set; } = "";
+}
+
 public class Setting
 {
     public string Key { get; set; } = "";
