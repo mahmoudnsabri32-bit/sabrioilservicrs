@@ -23,6 +23,9 @@
             </StackPanel>
             <CheckBox x:Name="RememberCheck" Content="تذكّر اسم المستخدم وكلمة السر" Margin="0,2,0,16"/>
             <Button x:Name="GoButton" Style="{StaticResource PrimaryButton}" IsDefault="True" Padding="18,12" FontSize="16" Click="Go_Click"/>
+            <TextBlock x:Name="ForgotLink" Text="نسيت كلمة السر؟" Foreground="{DynamicResource Link}" FontWeight="SemiBold"
+                       TextDecorations="Underline" Cursor="Hand" HorizontalAlignment="Center" Margin="0,16,0,0"
+                       MouseLeftButtonUp="Forgot_Click"/>
         </StackPanel>
 
         <Border Grid.Column="1" Background="#161616" ClipToBounds="True">

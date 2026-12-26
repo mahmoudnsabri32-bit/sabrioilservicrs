@@ -9,25 +9,14 @@ public partial class LoginWindow : Window
     private const string KeyRemember = "LoginRemember";
     private const string KeyUser = "LoginUser";
     private const string KeyPass = "LoginPassProtected";
-    private readonly bool _firstRun;
+    private bool _firstRun;
 
     public LoginWindow()
     {
         InitializeComponent();
         using var db = AppDb.Create();
         _firstRun = !AuthService.HasUsers(db);
-        if (_firstRun)
-        {
-            Heading.Text = "أهلاً بك";
-            SubTitle.Text = "أول تشغيل: أنشئ حساب المدير";
-            ConfirmPanel.Visibility = Visibility.Visible;
-            GoButton.Content = "إنشاء الحساب والدخول";
-        }
-        else
-        {
-            SubTitle.Text = "سجّل الدخول لإدارة العملاء والسيارات والصيانة.";
-            GoButton.Content = "دخول";
-        }
+        ApplyMode();
         if (!_firstRun && SettingsStore.Get(db, KeyRemember) == "1")
         {
             UserBox.Text = SettingsStore.Get(db, KeyUser);
@@ -36,6 +25,65 @@ public partial class LoginWindow : Window
             RememberCheck.IsChecked = true;
         }
         Loaded += (_, _) => { if (UserBox.Text == "") UserBox.Focus(); else GoButton.Focus(); };
+    }
+
+    private void ApplyMode()
+    {
+        if (_firstRun)
+        {
+            Heading.Text = "أهلاً بك";
+            SubTitle.Text = "أول تشغيل: أنشئ حساب المدير";
+            ConfirmPanel.Visibility = Visibility.Visible;
+            GoButton.Content = "إنشاء الحساب والدخول";
+            ForgotLink.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            Heading.Text = "أهلاً بعودتك";
+            SubTitle.Text = "سجّل الدخول لإدارة العملاء والسيارات والصيانة.";
+            ConfirmPanel.Visibility = Visibility.Collapsed;
+            GoButton.Content = "دخول";
+            ForgotLink.Visibility = Visibility.Visible;
+        }
+    }
+
+    // نسيت كلمة السر: إذا الموقع مربوط، نطلب كلمة سر الموقع كإثبات. بعدها بنمسح حساب الدخول فقط (البيانات ما بتنمسح) وبننشئ حساب جديد.
+    private async void Forgot_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        try
+        {
+            using var db = AppDb.Create();
+            var email = SettingsStore.Get(db, CloudConfig.KeyEmail);
+            var stored = CloudManager.Unprotect(SettingsStore.Get(db, CloudConfig.KeyPassword));
+            if (email != "" && stored != null)
+            {
+                var dlg = new Dialogs.ForgotDialog(email) { Owner = this };
+                if (dlg.ShowDialog() != true) return;
+                var ok = dlg.Password == stored || await CloudManager.TestLoginAsync(email, dlg.Password) == null;
+                if (!ok)
+                {
+                    MessageBox.Show(this, "كلمة سر الموقع غير صحيحة.", "تنبيه", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+            }
+            var ans = MessageBox.Show(this,
+                "رح نمسح حساب الدخول الحالي وتنشئ حساب جديد.\nبيانات العملاء والسيارات والصيانة ما بتنمسح.\n\nمتأكد؟",
+                "نسيت كلمة السر", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+            if (ans != MessageBoxResult.Yes) return;
+            db.Users.RemoveRange(db.Users.ToList());
+            db.SaveChanges();
+            foreach (var k in new[] { KeyRemember, KeyUser, KeyPass }) SettingsStore.Set(db, k, "");
+            UserBox.Clear();
+            PassBox.Clear();
+            RememberCheck.IsChecked = false;
+            _firstRun = true;
+            ApplyMode();
+            UserBox.Focus();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, "تعذر الاسترجاع: " + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void Go_Click(object sender, RoutedEventArgs e)
