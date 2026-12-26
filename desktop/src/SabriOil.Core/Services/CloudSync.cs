@@ -29,6 +29,8 @@ public class CloudException : Exception
     public CloudException(string message) : base(message) { }
 }
 
+public record PullResult(int Customers, int Vehicles, int Services);
+
 public record SyncResult(int Customers, int Vehicles, int Services, int Deleted, bool GarageUpdated);
 
 /// <summary>يرفع بيانات البرنامج المحلية لقاعدة الموقع (Supabase) عشان تشتغل بطاقة الـ QR الإلكترونية.</summary>
@@ -191,6 +193,159 @@ public class CloudSync
             }
 
             return new SyncResult(custRows.Count, vehRows.Count, svcRows.Count, pending.Count, garageUpdated);
+        }
+        finally
+        {
+            db.RaiseChanged = prevRaise;
+        }
+    }
+
+    private async Task<List<JsonElement>> FetchAllAsync(string table, string token, CancellationToken ct)
+    {
+        var all = new List<JsonElement>();
+        const int page = 1000;
+        for (var offset = 0; ; offset += page)
+        {
+            using var req = Build(HttpMethod.Get, $"/rest/v1/{table}?select=*&order=id&limit={page}&offset={offset}", token);
+            using var resp = await _http.SendAsync(req, ct);
+            var body = await resp.Content.ReadAsStringAsync(ct);
+            if (!resp.IsSuccessStatusCode) throw new CloudException($"فشل قراءة {table}: {(int)resp.StatusCode}");
+            using var doc = JsonDocument.Parse(body);
+            var rows = doc.RootElement.EnumerateArray().Select(e => e.Clone()).ToList();
+            all.AddRange(rows);
+            if (rows.Count < page) break;
+        }
+        return all;
+    }
+
+    private static string? Str(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+
+    private static int? Int(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var d) ? (int)d : null;
+
+    private static double? Dbl(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : null;
+
+    private static bool Bool(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.True;
+
+    private static DateTime? Date(JsonElement e, string name)
+    {
+        var s = Str(e, name);
+        if (s == null) return null;
+        return DateTimeOffset.TryParse(s, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d)
+            ? (s.Length <= 10 ? d.DateTime : d.LocalDateTime)
+            : null;
+    }
+
+    private static string? NullIfEmpty(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
+    /// <summary>
+    /// ينزّل من الموقع السجلات الجديدة اللي مش موجودة بالبرنامج (عملاء/سيارات/صيانات انضافت من الموقع).
+    /// الغلبة للبرنامج: السجلات الموجودة عندنا ما بتتعدّل أبداً، وما بنرجّع شي انحذف من البرنامج.
+    /// لازم تنستدعى بعد PushAsync.
+    /// </summary>
+    public async Task<PullResult> PullAsync(AppDb db, string token, CancellationToken ct = default)
+    {
+        var prevRaise = db.RaiseChanged;
+        db.RaiseChanged = false;
+        try
+        {
+            var remoteCustomers = await FetchAllAsync("customers", token, ct);
+            var remoteVehicles = await FetchAllAsync("vehicles", token, ct);
+            var remoteServices = await FetchAllAsync("services", token, ct);
+
+            var custByRemote = db.Customers.Where(c => c.LegacyId != null).ToDictionary(c => c.LegacyId!, c => c);
+            var vehByRemote = db.Vehicles.Where(v => v.LegacyId != null).ToDictionary(v => v.LegacyId!, v => v);
+            var svcKnown = db.ServiceRecords.Where(x => x.LegacyId != null).Select(x => x.LegacyId!).ToHashSet();
+            var vehRemoteRows = new Dictionary<string, JsonElement>();
+            int addedC = 0, addedV = 0, addedS = 0;
+
+            foreach (var r in remoteCustomers)
+            {
+                var id = Str(r, "id");
+                if (id == null || custByRemote.ContainsKey(id)) continue;
+                var name = NullIfEmpty(Str(r, "full_name"));
+                if (name == null) continue;
+                var c = new Customer
+                {
+                    Name = name,
+                    Phone = NullIfEmpty(Str(r, "mobile")),
+                    Whatsapp = NullIfEmpty(Str(r, "whatsapp")),
+                    Notes = NullIfEmpty(Str(r, "notes")),
+                    LegacyId = id,
+                    CreatedAt = Date(r, "created_at") ?? DateTime.Now,
+                };
+                db.Customers.Add(c);
+                custByRemote[id] = c;
+                addedC++;
+            }
+            db.SaveChanges();
+
+            foreach (var r in remoteVehicles)
+            {
+                var id = Str(r, "id");
+                if (id == null) continue;
+                vehRemoteRows[id] = r;
+                if (vehByRemote.ContainsKey(id)) continue;
+                var cid = Str(r, "customer_id");
+                var plate = NullIfEmpty(Str(r, "plate"));
+                if (cid == null || plate == null || !custByRemote.TryGetValue(cid, out var owner)) continue;
+                var v = new Vehicle
+                {
+                    CustomerId = owner.Id,
+                    PlateNumber = plate,
+                    Chassis = NullIfEmpty(Str(r, "vin")),
+                    Make = NullIfEmpty(Str(r, "brand")),
+                    Model = NullIfEmpty(Str(r, "model")),
+                    Year = Int(r, "year"),
+                    CurrentOdometer = Int(r, "mileage"),
+                    LegacyId = id,
+                    CreatedAt = Date(r, "created_at") ?? DateTime.Now,
+                };
+                db.Vehicles.Add(v);
+                vehByRemote[id] = v;
+                addedV++;
+            }
+            db.SaveChanges();
+
+            foreach (var r in remoteServices)
+            {
+                var id = Str(r, "id");
+                if (id == null || svcKnown.Contains(id)) continue;
+                var vid = Str(r, "vehicle_id");
+                var date = Date(r, "service_date");
+                if (vid == null || date == null || !vehByRemote.TryGetValue(vid, out var car)) continue;
+                int? ikm = null, imo = null;
+                if (vehRemoteRows.TryGetValue(vid, out var vr)) { ikm = Int(vr, "interval_km"); imo = Int(vr, "interval_months"); }
+                var rec = new ServiceRecord
+                {
+                    VehicleId = car.Id,
+                    Date = date.Value,
+                    Odometer = Int(r, "mileage") ?? 0,
+                    OilType = NullIfEmpty(Str(r, "oil_brand")),
+                    Viscosity = NullIfEmpty(Str(r, "oil_viscosity")),
+                    OilLiters = Dbl(r, "oil_quantity") is > 0 and var l ? l : null,
+                    OilFilterChanged = Bool(r, "oil_filter_changed"),
+                    AirFilterChanged = Bool(r, "air_filter_changed"),
+                    CabinFilterChanged = Bool(r, "cabin_filter_changed"),
+                    FuelFilterChanged = Bool(r, "fuel_filter_changed"),
+                    IntervalKm = ikm is > 0 ? ikm : null,
+                    IntervalMonths = imo is > 0 ? imo : null,
+                    NextServiceKm = Int(r, "next_km"),
+                    NextServiceDate = Date(r, "next_date"),
+                    Notes = NullIfEmpty(Str(r, "notes")),
+                    LegacyId = id,
+                };
+                db.ServiceRecords.Add(rec);
+                svcKnown.Add(id);
+                addedS++;
+                if (rec.Odometer > (car.CurrentOdometer ?? 0)) car.CurrentOdometer = rec.Odometer;
+            }
+            db.SaveChanges();
+
+            return new PullResult(addedC, addedV, addedS);
         }
         finally
         {

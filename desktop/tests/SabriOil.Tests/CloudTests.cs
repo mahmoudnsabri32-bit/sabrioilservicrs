@@ -102,6 +102,63 @@ public class CloudTests
     }
 
     [Fact]
+    public async Task Pull_AddsNewWebRecords_WindowsWinsOnExisting()
+    {
+        var (db, conn) = NewDb();
+        using (conn) using (db)
+        {
+            var (c, v) = Seed(db);
+            var h = new FakeHandler();
+            var sync = new CloudSync(new HttpClient(h), "https://x.supabase.co", "k");
+            await sync.PushAsync(db, "T");
+            var cid = db.Customers.Single().LegacyId!;
+            var vid = db.Vehicles.Single().LegacyId!;
+            var sid = db.ServiceRecords.Single().LegacyId!;
+
+            var newCust = Guid.NewGuid().ToString();
+            var newVeh = Guid.NewGuid().ToString();
+            var newSvc = Guid.NewGuid().ToString();
+            h.Responder = call =>
+            {
+                string json = call.Url.Contains("/rest/v1/customers") ? JsonSerializer.Serialize(new object[] {
+                    new { id = cid, full_name = "EDITED ON WEB", mobile = "0000", whatsapp = "", notes = "", created_at = "2026-01-01T00:00:00+00:00" },
+                    new { id = newCust, full_name = "زبون الموقع", mobile = "0568111222", whatsapp = "0568111222", notes = "", created_at = "2026-06-01T10:00:00+00:00" } })
+                : call.Url.Contains("/rest/v1/vehicles") ? JsonSerializer.Serialize(new object[] {
+                    new { id = vid, customer_id = cid, brand = "WEB", model = "WEB", year = 1999, plate = "123", vin = "", mileage = 1, interval_km = 5000, interval_months = 6, created_at = "2026-01-01T00:00:00+00:00" },
+                    new { id = newVeh, customer_id = newCust, brand = "Toyota", model = "Corolla", year = 2018, plate = "777", vin = "", mileage = 90000, interval_km = 7000, interval_months = 6, created_at = "2026-06-01T10:00:00+00:00" } })
+                : JsonSerializer.Serialize(new object[] {
+                    new { id = sid, vehicle_id = vid, service_date = "2020-01-01", mileage = 1, oil_brand = "WEB", oil_viscosity = "", oil_quantity = 1, oil_filter_changed = false, air_filter_changed = false, cabin_filter_changed = false, fuel_filter_changed = false, notes = "", next_km = 2, next_date = (string?)null, created_at = "2020-01-01T00:00:00+00:00" },
+                    new { id = newSvc, vehicle_id = newVeh, service_date = "2026-06-02", mileage = 91000, oil_brand = "Castrol", oil_viscosity = "5W30", oil_quantity = 4.5, oil_filter_changed = true, air_filter_changed = false, cabin_filter_changed = false, fuel_filter_changed = false, notes = "", next_km = 98000, next_date = "2026-12-02", created_at = "2026-06-02T10:00:00+00:00" } });
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json) };
+            };
+
+            var r = await sync.PullAsync(db, "T");
+            Assert.Equal(new PullResult(1, 1, 1), r);
+
+            // الموجود ما اتغيّر (الغلبة للبرنامج)
+            Assert.Equal("أحمد", db.Customers.Single(x => x.LegacyId == cid).Name);
+            Assert.Equal("Kia", db.Vehicles.Single(x => x.LegacyId == vid).Make);
+            Assert.Equal("Total", db.ServiceRecords.Single(x => x.LegacyId == sid).OilType);
+
+            // الجديد انضاف ومربوط صح
+            var nc = db.Customers.Single(x => x.LegacyId == newCust);
+            Assert.Equal("زبون الموقع", nc.Name);
+            var nv = db.Vehicles.Single(x => x.LegacyId == newVeh);
+            Assert.Equal(nc.Id, nv.CustomerId);
+            Assert.Equal("Toyota", nv.Make);
+            var ns = db.ServiceRecords.Single(x => x.LegacyId == newSvc);
+            Assert.Equal(nv.Id, ns.VehicleId);
+            Assert.Equal(new DateTime(2026, 6, 2), ns.Date);
+            Assert.Equal(7000, ns.IntervalKm);
+            Assert.Equal(4.5, ns.OilLiters);
+            Assert.Equal(91000, nv.CurrentOdometer);
+
+            // مرة ثانية: ما يضيف شي
+            Assert.Equal(new PullResult(0, 0, 0), await sync.PullAsync(db, "T"));
+        }
+    }
+
+    [Fact]
     public async Task Push_Twice_KeepsSameRemoteIds()
     {
         var (db, conn) = NewDb();

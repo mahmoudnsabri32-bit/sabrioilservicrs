@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     private static readonly HttpClient WaHttp = new() { Timeout = TimeSpan.FromSeconds(6) };
     private readonly DispatcherTimer _waTimer = new() { Interval = TimeSpan.FromSeconds(30) };
     private bool _checking;
+    private string _currentKey = "dash";
 
     public MainWindow()
     {
@@ -31,7 +32,15 @@ public partial class MainWindow : Window
         Closed += (_, _) => _waTimer.Stop();
         CloudManager.StatusChanged += UpdateSyncBadge;
         Closed += (_, _) => CloudManager.StatusChanged -= UpdateSyncBadge;
+        CloudManager.DataPulled += OnDataPulled;
+        Closed += (_, _) => CloudManager.DataPulled -= OnDataPulled;
         UpdateSyncBadge();
+    }
+
+    // لما ينزل شي جديد من الموقع نحدّث الصفحة الحالية (إلا الإعدادات عشان ما نمسح اللي عم تكتبه)
+    private void OnDataPulled()
+    {
+        if (_currentKey is "cust" or "veh" or "svc" or "rem" or "dash" or "rep") Navigate(_currentKey);
     }
 
     private async Task CheckWhatsappAsync()
@@ -104,6 +113,7 @@ public partial class MainWindow : Window
             _ => new SettingsPage(),
         };
         ContentHost.Content = page;
+        _currentKey = key;
 
         foreach (var child in NavPanel.Children)
         {

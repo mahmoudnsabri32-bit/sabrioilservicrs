@@ -20,12 +20,17 @@ public static class CloudManager
     public static CloudState State { get; private set; } = CloudState.Disabled;
     public static string StatusText { get; private set; } = "المزامنة: غير مفعّلة";
     public static event Action? StatusChanged;
+    /// <summary>ينطلق لما ينزل سجلات جديدة من الموقع (عشان الصفحات تتحدّث).</summary>
+    public static event Action? DataPulled;
+    private static System.Threading.Timer? _periodic;
 
     public static void Init()
     {
         if (_initialized) return;
         _initialized = true;
         AppDb.DataChanged += () => RequestSync();
+        // مزامنة دورية كل 5 دقايق عشان ينزل أي شي انضاف من الموقع
+        _periodic = new System.Threading.Timer(_ => RequestSync(0), null, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(5));
         using var db = AppDb.Create();
         if (!IsEnabled(db)) SetStatus(CloudState.Disabled, "المزامنة: غير مفعّلة");
     }
@@ -103,9 +108,14 @@ public static class CloudManager
                 var sync = new CloudSync(Http);
                 var token = await sync.SignInAsync(email, password);
                 var r = await sync.PushAsync(db, token);
+                var pulled = await sync.PullAsync(db, token);
+                var news = pulled.Customers + pulled.Vehicles + pulled.Services;
                 SettingsStore.Set(db, CloudConfig.KeyLastSync, DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
                 SetStatus(CloudState.Ok, $"المزامنة: تمت {DateTime.Now:HH:mm}");
-                return (true, $"تمت المزامنة: {r.Customers} عميل، {r.Vehicles} سيارة، {r.Services} صيانة.");
+                if (news > 0)
+                    Application.Current?.Dispatcher.InvokeAsync(() => DataPulled?.Invoke());
+                return (true, $"تمت المزامنة: {r.Customers} عميل، {r.Vehicles} سيارة، {r.Services} صيانة."
+                    + (news > 0 ? $" نزلنا من الموقع: {pulled.Customers} عميل، {pulled.Vehicles} سيارة، {pulled.Services} صيانة جديدة." : ""));
             }
             catch (CloudException ex)
             {
