@@ -7,6 +7,23 @@ namespace SabriOil.App;
 
 public partial class App : Application
 {
+    /// <summary>إعادة تعيين كلمة السر: إذا موجود ملف اسمه reset-password* بمجلد البيانات، بنمسح حساب الدخول (البيانات ما بتنمسح) وبينطلب إنشاء حساب جديد.</summary>
+    private static void TryResetPassword(AppDb db)
+    {
+        string[] files;
+        try { files = Directory.GetFiles(AppPaths.DataDir, "reset-password*"); } catch { return; }
+        if (files.Length == 0) return;
+        var ans = MessageBox.Show(
+            "لقيت ملف إعادة تعيين كلمة السر.\nبدك تمسح حساب الدخول الحالي وتنشئ حساب جديد؟\n(بيانات العملاء والسيارات والصيانة ما بتنمسح)",
+            "Sabri Oil Services", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        foreach (var f in files) { try { File.Delete(f); } catch { } }
+        if (ans != MessageBoxResult.Yes) return;
+        db.Users.RemoveRange(db.Users.ToList());
+        db.SaveChanges();
+        foreach (var k in new[] { "LoginRemember", "LoginUser", "LoginPassProtected" })
+            SettingsStore.Set(db, k, "");
+    }
+
     private static bool IsAdmin()
     {
         using var id = System.Security.Principal.WindowsIdentity.GetCurrent();
@@ -43,6 +60,7 @@ public partial class App : Application
             db.Initialize();
             if (SettingsStore.Get(db, SettingsStore.GarageName) == "")
                 SettingsStore.Set(db, SettingsStore.GarageName, "Sabri Oil Services");
+            TryResetPassword(db);
             if (SettingsStore.Get(db, "RunAsAdmin", "1") != "0" && !IsAdmin() && TryRelaunchAsAdmin())
             {
                 Shutdown();

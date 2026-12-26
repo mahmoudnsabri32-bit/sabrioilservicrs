@@ -35,6 +35,21 @@ public partial class MainWindow : Window
         CloudManager.DataPulled += OnDataPulled;
         Closed += (_, _) => CloudManager.DataPulled -= OnDataPulled;
         UpdateSyncBadge();
+        UpdateThemeButtons();
+    }
+
+    private void Light_Click(object sender, RoutedEventArgs e) { ThemeManager.Apply(false); UpdateThemeButtons(); }
+    private void Dark_Click(object sender, RoutedEventArgs e) { ThemeManager.Apply(true); UpdateThemeButtons(); }
+
+    private void UpdateThemeButtons()
+    {
+        void Mark(Button b, bool on)
+        {
+            b.Background = on ? Brushes.White : Brushes.Transparent;
+            b.Foreground = on ? new SolidColorBrush(Color.FromRgb(0x16, 0x16, 0x16)) : new SolidColorBrush(Color.FromRgb(0xC9, 0xC4, 0xBC));
+        }
+        Mark(LightBtn, !ThemeManager.IsDark);
+        Mark(DarkBtn, ThemeManager.IsDark);
     }
 
     // لما ينزل شي جديد من الموقع نحدّث الصفحة الحالية (إلا الإعدادات عشان ما نمسح اللي عم تكتبه)
