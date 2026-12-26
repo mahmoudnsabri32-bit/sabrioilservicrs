@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
         <TextBlock x:Name="TitleText" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
-        <TextBlock Text="هذا القسم قيد التطوير وسيُضاف في المرحلة القادمة" Foreground="{StaticResource Muted}"
+        <TextBlock Text="هذا القسم قيد التطوير وسيُضاف في المرحلة القادمة" Foreground="{DynamicResource Muted}"
                    Margin="0,8,0,0" HorizontalAlignment="Center"/>
     </StackPanel>
 </UserControl>

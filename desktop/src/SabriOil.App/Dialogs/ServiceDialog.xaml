@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="تسجيل صيانة" Width="560" SizeToContent="Height" ResizeMode="NoResize"
         FlowDirection="RightToLeft" FontFamily="{StaticResource AppFont}" FontSize="14"
-        WindowStartupLocation="CenterOwner" Background="{StaticResource Bg}">
+        WindowStartupLocation="CenterOwner" Foreground="{DynamicResource Fg}" Background="{DynamicResource Bg}">
     <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="700">
         <StackPanel Margin="20">
             <TextBlock Text="السيارة *" Style="{StaticResource FieldLabel}"/>

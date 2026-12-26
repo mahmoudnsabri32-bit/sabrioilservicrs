@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="معاينة الطباعة" Width="860" Height="760"
         FlowDirection="RightToLeft" FontFamily="{StaticResource AppFont}" FontSize="14"
-        WindowStartupLocation="CenterOwner" Background="{StaticResource Bg}">
+        WindowStartupLocation="CenterOwner" Foreground="{DynamicResource Fg}" Background="{DynamicResource Bg}">
     <DockPanel Margin="14">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
             <TextBlock Text="الطابعة:" VerticalAlignment="Center" Margin="0,0,6,0"/>

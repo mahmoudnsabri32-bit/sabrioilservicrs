@@ -3,8 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Loaded="Page_Loaded">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="التذكيرات" FontSize="26" FontWeight="Bold" Margin="0,0,0,10"/>
-        <Border DockPanel.Dock="Top" Background="#FFF7E0" CornerRadius="10" Padding="14" Margin="0,0,0,14">
+        <TextBlock DockPanel.Dock="Top" Text="التذكيرات" Style="{StaticResource PageTitle}" Margin="0,0,0,12"/>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource NoticeBg}" TextElement.Foreground="{DynamicResource NoticeText}" CornerRadius="12" Padding="16,12" Margin="0,0,0,14">
             <StackPanel>
                 <TextBlock Text="عند منتصف المدة: تواصل مع العميل وادعه للمحل لفحص:" FontWeight="SemiBold"/>
                 <TextBlock Text="• مستوى زيت المحرك    • ماء المساحات    • ماء التبريد    • قراءة العداد والتأكد من المسافة المقطوعة" Margin="0,4,0,0"/>
@@ -13,7 +13,7 @@
         <Border Style="{StaticResource CardBorder}" Padding="4">
             <DataGrid x:Name="Grid" Style="{StaticResource Grid}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="الحالة" Binding="{Binding StateText}" Width="2*"/>
+                    <DataGridTemplateColumn Header="الحالة" Width="1.4*" CellTemplate="{StaticResource StatePillTemplate}"/>
                     <DataGridTextColumn Header="العميل" Binding="{Binding CustomerName}" Width="1.4*"/>
                     <DataGridTextColumn Header="الجوال" Binding="{Binding Phone}" Width="1.2*"/>
                     <DataGridTextColumn Header="اللوحة" Binding="{Binding Plate}" Width="1*"/>

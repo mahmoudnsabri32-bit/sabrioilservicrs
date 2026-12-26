@@ -5,7 +5,7 @@
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
             <Button DockPanel.Dock="Left" Style="{StaticResource PrimaryButton}" Content="+ صيانة جديدة" Click="Add_Click"/>
-            <TextBlock Text="سجل الصيانة" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="سجل الصيانة" Style="{StaticResource PageTitle}" VerticalAlignment="Center"/>
             <TextBox x:Name="SearchBox" Width="260" Padding="8,7" HorizontalAlignment="Left" Margin="24,0,0,0"
                      TextChanged="Search_Changed" ToolTip="بحث باللوحة أو العميل أو نوع الزيت"/>
         </DockPanel>

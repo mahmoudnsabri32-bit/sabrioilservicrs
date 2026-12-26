@@ -57,6 +57,10 @@ public partial class App : Application
             return;
         }
 
+        ThemeManager.Load();
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((w, _) => ThemeManager.StyleTitleBar((Window)w)));
+
         var login = new LoginWindow();
         if (login.ShowDialog() != true)
         {

@@ -118,9 +118,11 @@ public partial class MainWindow : Window
         foreach (var child in NavPanel.Children)
         {
             if (child is Button b)
-                b.Background = (b.Tag as string) == key
-                    ? (Brush)FindResource("Primary")
-                    : Brushes.Transparent;
+            {
+                var on = (b.Tag as string) == key;
+                b.Background = on ? (Brush)FindResource("Primary") : Brushes.Transparent;
+                b.Foreground = on ? Brushes.White : new SolidColorBrush(Color.FromRgb(0xC9, 0xC4, 0xBC));
+            }
         }
     }
 }

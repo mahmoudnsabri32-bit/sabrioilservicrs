@@ -18,13 +18,14 @@ public partial class LoginWindow : Window
         _firstRun = !AuthService.HasUsers(db);
         if (_firstRun)
         {
+            Heading.Text = "أهلاً بك";
             SubTitle.Text = "أول تشغيل: أنشئ حساب المدير";
             ConfirmPanel.Visibility = Visibility.Visible;
             GoButton.Content = "إنشاء الحساب والدخول";
         }
         else
         {
-            SubTitle.Text = "تسجيل الدخول";
+            SubTitle.Text = "سجّل الدخول لإدارة العملاء والسيارات والصيانة.";
             GoButton.Content = "دخول";
         }
         if (!_firstRun && SettingsStore.Get(db, KeyRemember) == "1")

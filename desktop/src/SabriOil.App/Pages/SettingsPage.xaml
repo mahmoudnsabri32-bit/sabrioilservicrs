@@ -4,7 +4,7 @@
              Loaded="Page_Loaded">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="640" HorizontalAlignment="Right">
-            <TextBlock Text="الإعدادات" FontSize="26" FontWeight="Bold" Margin="0,0,0,14"/>
+            <TextBlock Text="الإعدادات" Style="{StaticResource PageTitle}" Margin="0,0,0,14"/>
 
             <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
@@ -34,7 +34,7 @@
             <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="النسخ الاحتياطي" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBlock x:Name="BackupInfo" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="BackupInfo" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <WrapPanel>
                         <Button Content="نسخة احتياطية الآن" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" Click="Backup_Click"/>
                         <Button Content="استعادة من نسخة" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="Restore_Click"/>
@@ -48,13 +48,13 @@
                 <StackPanel>
                     <TextBlock Text="الاتصال بالإنترنت والبطاقة الإلكترونية" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <TextBlock Text="بتفعيلها، بيرفع البرنامج العملاء والسيارات والصيانات لموقعك، وبيصير الـ QR على الستيكر يفتح بطاقة ذكية للزبون. البرنامج بيضل يشتغل بدون إنترنت، وبترفع التعديلات لما يرجع الاتصال."
-                               Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                               Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <TextBlock Text="بريد حسابك على الموقع" Style="{StaticResource FieldLabel}"/>
                     <TextBox x:Name="CloudEmailBox" Style="{StaticResource Field}" FlowDirection="LeftToRight"/>
                     <TextBlock Text="كلمة سر الموقع (بتنحفظ مشفرة على هذا الجهاز؛ اتركها فاضية إذا ما بدك تغيّرها)" Style="{StaticResource FieldLabel}"/>
                     <PasswordBox x:Name="CloudPassBox" Padding="8,7" Margin="0,0,0,12" FlowDirection="LeftToRight"/>
                     <CheckBox x:Name="CloudEnabledCheck" Content="تفعيل المزامنة والبطاقة الإلكترونية" Margin="0,0,0,12"/>
-                    <TextBlock x:Name="CloudInfo" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="CloudInfo" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <WrapPanel>
                         <Button Content="حفظ واختبار الاتصال" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" Click="SaveCloud_Click"/>
                         <Button Content="مزامنة الآن" Style="{StaticResource GhostButton}" Margin="0,0,8,6" Click="SyncNow_Click"/>
@@ -77,7 +77,7 @@
             <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock x:Name="VersionText" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                    <TextBlock Text="البرنامج بيفحص التحديثات تلقائياً عند الفتح إذا في إنترنت." Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
+                    <TextBlock Text="البرنامج بيفحص التحديثات تلقائياً عند الفتح إذا في إنترنت." Foreground="{DynamicResource Muted}" Margin="0,0,0,10"/>
                     <Button Content="فحص التحديثات الآن" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="CheckUpdate_Click"/>
                 </StackPanel>
             </Border>

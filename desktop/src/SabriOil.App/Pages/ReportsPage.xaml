@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Loaded="Page_Loaded">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="التقارير" FontSize="26" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock DockPanel.Dock="Top" Text="التقارير" Style="{StaticResource PageTitle}" Margin="0,0,0,12"/>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
             <TextBlock Text="من" VerticalAlignment="Center" Margin="0,0,6,0"/>
             <DatePicker x:Name="FromBox" Width="140"/>
@@ -15,16 +15,16 @@
         </StackPanel>
         <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,14">
             <Border Style="{StaticResource CardBorder}" Padding="16">
-                <StackPanel><TextBlock Text="عدد الصيانات" Foreground="{StaticResource Muted}"/><TextBlock x:Name="CountText" FontSize="26" FontWeight="Bold"/></StackPanel>
+                <StackPanel><TextBlock Text="عدد الصيانات" Foreground="{DynamicResource Muted}"/><TextBlock x:Name="CountText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
             <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
-                <StackPanel><TextBlock Text="الإيراد (₪)" Foreground="{StaticResource Muted}"/><TextBlock x:Name="RevenueText" FontSize="26" FontWeight="Bold"/></StackPanel>
+                <StackPanel><TextBlock Text="الإيراد (₪)" Foreground="{DynamicResource Muted}"/><TextBlock x:Name="RevenueText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
             <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
-                <StackPanel><TextBlock Text="عملاء جدد" Foreground="{StaticResource Muted}"/><TextBlock x:Name="CustText" FontSize="26" FontWeight="Bold"/></StackPanel>
+                <StackPanel><TextBlock Text="عملاء جدد" Foreground="{DynamicResource Muted}"/><TextBlock x:Name="CustText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
             <Border Style="{StaticResource CardBorder}" Padding="16" Margin="12,0,0,0">
-                <StackPanel><TextBlock Text="سيارات جديدة" Foreground="{StaticResource Muted}"/><TextBlock x:Name="VehText" FontSize="26" FontWeight="Bold"/></StackPanel>
+                <StackPanel><TextBlock Text="سيارات جديدة" Foreground="{DynamicResource Muted}"/><TextBlock x:Name="VehText" FontSize="26" FontWeight="Bold"/></StackPanel>
             </Border>
         </UniformGrid>
         <Border Style="{StaticResource CardBorder}" Padding="4">

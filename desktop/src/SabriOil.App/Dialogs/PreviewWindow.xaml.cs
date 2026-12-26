@@ -16,7 +16,10 @@ public partial class PreviewWindow : Window
         _factory = factory;
         _title = title;
         Title = "معاينة: " + title;
-        Reader.Document = factory();
+        var doc = factory();
+        doc.Foreground = System.Windows.Media.Brushes.Black;
+        doc.Background = System.Windows.Media.Brushes.White;
+        Reader.Document = doc;
         var queues = PrintTargets.Queues();
         PrinterBox.ItemsSource = queues;
         PrinterBox.SelectedItem = PrintTargets.Default(queues);

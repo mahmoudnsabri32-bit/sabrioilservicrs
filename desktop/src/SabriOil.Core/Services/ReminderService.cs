@@ -6,6 +6,7 @@ public record ReminderItem(int VehicleId, string Plate, string CarName, string C
     ReminderState State, DateTime? DueDate, int? DueKm, DateTime LastServiceDate)
 {
     public string StateText => State == ReminderState.Overdue ? "موعد الصيانة وصل" : "منتصف المدة - تواصل مع العميل";
+    public string StateShort => State == ReminderState.Overdue ? "موعد الصيانة" : "منتصف المدة";
     public string DueText => string.Join(" / ", new[]
     {
         DueDate?.ToString("yyyy-MM-dd"),
