@@ -65,6 +65,7 @@
             <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock x:Name="UserTitle" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <CheckBox x:Name="RunAdminCheck" Content="تشغيل البرنامج كمسؤول (Administrator) كل مرة" Margin="0,0,0,12" Click="RunAdmin_Click"/>
                     <TextBlock Text="كلمة السر الحالية" Style="{StaticResource FieldLabel}"/>
                     <PasswordBox x:Name="OldPass" Padding="8,7" Margin="0,0,0,12" FlowDirection="LeftToRight"/>
                     <TextBlock Text="كلمة السر الجديدة" Style="{StaticResource FieldLabel}"/>

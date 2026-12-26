@@ -19,6 +19,7 @@
             <TextBlock Text="تأكيد كلمة السر" Style="{StaticResource FieldLabel}"/>
             <PasswordBox x:Name="ConfirmBox" Padding="8,7" Margin="0,0,0,12" FlowDirection="LeftToRight"/>
         </StackPanel>
+        <CheckBox x:Name="RememberCheck" Content="تذكّر اسم المستخدم وكلمة السر" Margin="0,0,0,4"/>
         <Button x:Name="GoButton" Style="{StaticResource PrimaryButton}" IsDefault="True" Margin="0,6,0,0" Click="Go_Click"/>
     </StackPanel>
 </Window>

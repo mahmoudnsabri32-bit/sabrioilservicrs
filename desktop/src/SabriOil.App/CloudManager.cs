@@ -33,7 +33,7 @@ public static class CloudManager
     public static string Protect(string plain) =>
         Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(plain), null, DataProtectionScope.CurrentUser));
 
-    private static string? Unprotect(string? stored)
+    public static string? Unprotect(string? stored)
     {
         if (string.IsNullOrEmpty(stored)) return null;
         try { return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(stored), null, DataProtectionScope.CurrentUser)); }

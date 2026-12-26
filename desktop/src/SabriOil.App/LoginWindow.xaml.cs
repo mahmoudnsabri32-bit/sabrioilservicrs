@@ -6,6 +6,9 @@ namespace SabriOil.App;
 
 public partial class LoginWindow : Window
 {
+    private const string KeyRemember = "LoginRemember";
+    private const string KeyUser = "LoginUser";
+    private const string KeyPass = "LoginPassProtected";
     private readonly bool _firstRun;
 
     public LoginWindow()
@@ -24,7 +27,14 @@ public partial class LoginWindow : Window
             SubTitle.Text = "تسجيل الدخول";
             GoButton.Content = "دخول";
         }
-        Loaded += (_, _) => UserBox.Focus();
+        if (!_firstRun && SettingsStore.Get(db, KeyRemember) == "1")
+        {
+            UserBox.Text = SettingsStore.Get(db, KeyUser);
+            var saved = CloudManager.Unprotect(SettingsStore.Get(db, KeyPass));
+            if (saved != null) PassBox.Password = saved;
+            RememberCheck.IsChecked = true;
+        }
+        Loaded += (_, _) => { if (UserBox.Text == "") UserBox.Focus(); else GoButton.Focus(); };
     }
 
     private void Go_Click(object sender, RoutedEventArgs e)
@@ -46,6 +56,18 @@ public partial class LoginWindow : Window
                 MessageBox.Show("اسم المستخدم أو كلمة السر غير صحيحة", "تنبيه", MessageBoxButton.OK, MessageBoxImage.Warning);
                 PassBox.Clear();
                 return;
+            }
+            if (RememberCheck.IsChecked == true)
+            {
+                SettingsStore.Set(db, KeyRemember, "1");
+                SettingsStore.Set(db, KeyUser, UserBox.Text.Trim());
+                SettingsStore.Set(db, KeyPass, CloudManager.Protect(PassBox.Password));
+            }
+            else
+            {
+                SettingsStore.Set(db, KeyRemember, "0");
+                SettingsStore.Set(db, KeyUser, "");
+                SettingsStore.Set(db, KeyPass, "");
             }
             Session.UserName = UserBox.Text.Trim().ToLowerInvariant();
             DialogResult = true;

@@ -22,6 +22,7 @@ public partial class SettingsPage : UserControl
         MonthsBox.Text = SettingsStore.Get(db, SettingsStore.DefaultIntervalMonths, "3");
         TemplateBox.Text = SettingsStore.Get(db, ReminderMessages.SettingKey, ReminderMessages.DefaultTemplate);
         CloudEmailBox.Text = SettingsStore.Get(db, CloudConfig.KeyEmail);
+        RunAdminCheck.IsChecked = SettingsStore.Get(db, "RunAsAdmin", "1") != "0";
         CloudEnabledCheck.IsChecked = SettingsStore.Get(db, CloudConfig.KeyEnabled) == "1";
         var last = SettingsStore.Get(db, CloudConfig.KeyLastSync);
         CloudInfo.Text = last == "" ? "لسا ما تمت أي مزامنة." : $"آخر مزامنة ناجحة: {last}";
@@ -45,6 +46,12 @@ public partial class SettingsPage : UserControl
         SettingsStore.Set(db, SettingsStore.DefaultIntervalMonths, mo.ToString());
         SettingsStore.Set(db, ReminderMessages.SettingKey, TemplateBox.Text);
         MessageBox.Show("تم الحفظ", "Sabri Oil Services");
+    }
+
+    private void RunAdmin_Click(object sender, RoutedEventArgs e)
+    {
+        using var db = AppDb.Create();
+        SettingsStore.Set(db, "RunAsAdmin", RunAdminCheck.IsChecked == true ? "1" : "0");
     }
 
     private void Backup_Click(object sender, RoutedEventArgs e)
@@ -164,6 +171,8 @@ public partial class SettingsPage : UserControl
             var user = db.Users.FirstOrDefault(u => u.Username == Session.UserName);
             if (user == null) return;
             AuthService.ChangePassword(db, user.Id, OldPass.Password, NewPass.Password);
+            if (SettingsStore.Get(db, "LoginRemember") == "1")
+                SettingsStore.Set(db, "LoginPassProtected", CloudManager.Protect(NewPass.Password));
             OldPass.Clear();
             NewPass.Clear();
             MessageBox.Show("تم تغيير كلمة السر", "Sabri Oil Services");
