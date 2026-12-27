@@ -66,7 +66,11 @@ const dict = {
   history: { ar: "سجل الخدمات", en: "Service history" },
   lastService: { ar: "آخر تغيير زيت", en: "Last oil change" },
   nextService: { ar: "التغيير القادم", en: "Next oil change" },
-  intervalKm: { ar: "كل (كم)", en: "Every (km)" },
+  intervalKm: { ar: "فترة تغيير الزيت (كم)", en: "Oil change interval (km)" },
+  intervalKmHint: {
+    ar: "اكتب المسافة بين كل تغيير والذي يليه، مثال: 5000 — وليس رقم العداد القادم.",
+    en: "Enter the distance between oil changes, e.g. 5000 — not the next odometer reading.",
+  },
   intervalMonths: { ar: "كل (شهر)", en: "Every (months)" },
   normal: { ar: "سليم", en: "Normal" },
   dueSoon: { ar: "قريب الاستحقاق", en: "Due soon" },

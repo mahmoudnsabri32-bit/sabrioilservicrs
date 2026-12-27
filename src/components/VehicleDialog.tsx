@@ -196,6 +196,7 @@ export function VehicleDialog({
             label={t("intervalKm")}
             value={form.interval_km}
             type="number"
+            hint={t("intervalKmHint")}
             onChange={(v) => setForm({ ...form, interval_km: v })}
           />
           <Field
@@ -227,16 +228,19 @@ export function Field({
   value,
   onChange,
   type = "text",
+  hint,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
+  hint?: string;
 }) {
   return (
     <div className="grid gap-2">
       <Label>{label}</Label>
       <Input type={type} value={value} onChange={(e) => onChange(e.target.value)} />
+      {hint ? <p className="text-xs leading-5 text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }

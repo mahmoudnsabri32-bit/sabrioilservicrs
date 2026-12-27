@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSettings, useVehicles } from "@/lib/data";
 import { oilSpecsFor } from "@/lib/vehicle-catalog";
 import { consumeInventory } from "@/lib/inventory";
-import type { Service } from "@/lib/service-status";
+import { formatNumber, type Service } from "@/lib/service-status";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,6 +64,12 @@ export function ServiceDialog({
 
   const vehicle = (vehicles ?? []).find((v) => v.id === form.vehicle_id);
   const specs = oilSpecsFor(vehicle?.brand ?? "", vehicle?.model ?? "");
+  const intervalKm = vehicle?.interval_km ?? settings?.default_interval_km ?? 5000;
+  const intervalMonths = vehicle?.interval_months ?? settings?.default_interval_months ?? 6;
+  const nextKmPreview = (Number(form.mileage) || 0) + intervalKm;
+  const nextDatePreview = form.service_date
+    ? format(addMonths(parseISO(form.service_date), intervalMonths), "yyyy-MM-dd")
+    : null;
 
   /** Pick a vehicle and auto-fill oil quantity + viscosity from the car catalog. */
   function pickVehicle(id: string) {
@@ -91,8 +97,6 @@ export function ServiceDialog({
     }
     setSaving(true);
     const mileage = Number(form.mileage) || 0;
-    const intervalKm = vehicle?.interval_km ?? settings?.default_interval_km ?? 5000;
-    const intervalMonths = vehicle?.interval_months ?? settings?.default_interval_months ?? 6;
     const payload = {
       vehicle_id: form.vehicle_id,
       service_date: form.service_date,
@@ -280,6 +284,17 @@ export function ServiceDialog({
             <Label>{t("notes")}</Label>
             <Textarea value={form.notes} maxLength={1000} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
           </div>
+          {form.vehicle_id ? (
+            <div className="rounded-xl border border-primary/25 bg-primary/5 p-3 text-sm sm:col-span-3">
+              <p className="font-semibold text-primary">{t("nextService")}</p>
+              <p className="mt-1 font-medium" dir="ltr">
+                {formatNumber(nextKmPreview)} {t("km")} · {nextDatePreview ?? "—"}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {t("intervalKm")}: {formatNumber(intervalKm)} {t("km")}
+              </p>
+            </div>
+          ) : null}
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
