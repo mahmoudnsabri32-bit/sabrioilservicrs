@@ -7,7 +7,7 @@ using SabriOil.Core.Services;
 
 namespace SabriOil.App.Pages;
 
-public record VehicleRow(int Id, string Plate, string CarName, string Owner, string? Chassis, string? Odometer);
+public record VehicleRow(int Id, string Plate, string CarName, string Owner, string? Chassis, string? Odometer, DateTime? LastDate = null, int LastKey = 0);
 
 public partial class VehiclesPage : UserControl
 {
@@ -19,16 +19,32 @@ public partial class VehiclesPage : UserControl
     {
         using var db = AppDb.Create();
         var q = SearchBox.Text.Trim();
+        // آخر صيانة لكل سيارة: أحدث تاريخ، وإذا نفس اليوم فآخر سجل انضاف
+        var last = db.ServiceRecords.AsNoTracking()
+            .Select(s => new { s.VehicleId, s.Date, s.Id }).ToList()
+            .GroupBy(s => s.VehicleId)
+            .ToDictionary(g => g.Key, g => g.OrderByDescending(x => x.Date).ThenByDescending(x => x.Id).First());
         var rows = db.Vehicles.AsNoTracking().Include(v => v.Customer).ToList()
-            .Select(v => new VehicleRow(v.Id, v.PlateNumber, v.CarName, v.Customer?.Name ?? "", v.Chassis,
-                v.CurrentOdometer.HasValue ? $"{v.CurrentOdometer:N0} كم" : null))
+            .Select(v =>
+            {
+                last.TryGetValue(v.Id, out var l);
+                return new VehicleRow(v.Id, v.PlateNumber, v.CarName, v.Customer?.Name ?? "", v.Chassis,
+                    v.CurrentOdometer.HasValue ? $"{v.CurrentOdometer:N0} كم" : null,
+                    l?.Date, l?.Id ?? 0);
+            })
             .ToList();
         if (q.Length > 0)
             rows = rows.Where(r => r.Plate.Contains(q, StringComparison.OrdinalIgnoreCase)
                                    || (r.Chassis ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)
                                    || r.Owner.Contains(q, StringComparison.OrdinalIgnoreCase)
                                    || r.CarName.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
-        Grid.ItemsSource = rows.OrderBy(r => r.Plate).ToList();
+        // الأحدث صيانة بالأول؛ اللي ما إلها صيانة بالآخر مرتبة حسب اللوحة
+        Grid.ItemsSource = rows
+            .OrderByDescending(r => r.LastDate.HasValue)
+            .ThenByDescending(r => r.LastDate)
+            .ThenByDescending(r => r.LastKey)
+            .ThenBy(r => r.Plate)
+            .ToList();
     }
 
     private void Search_Changed(object sender, TextChangedEventArgs e)

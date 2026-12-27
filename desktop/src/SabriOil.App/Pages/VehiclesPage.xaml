@@ -17,6 +17,7 @@
                     <DataGridTextColumn Header="العميل" Binding="{Binding Owner}" Width="1.5*"/>
                     <DataGridTextColumn Header="الشاصي" Binding="{Binding Chassis}" Width="1.5*"/>
                     <DataGridTextColumn Header="العداد" Binding="{Binding Odometer}" Width="1*"/>
+                    <DataGridTextColumn Header="آخر صيانة" Binding="{Binding LastDate, StringFormat=yyyy-MM-dd}" Width="1*"/>
                     <DataGridTemplateColumn Header="" Width="300">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
